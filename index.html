@@ -5,25 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#075985">
 <title>Seva Computer Nerad</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#eef6ff;color:#123}
-header{background:linear-gradient(135deg,#075985,#0e7490);color:white;text-align:center;padding:25px 12px;border-radius:0 0 25px 25px}
+header{
+background:linear-gradient(135deg,#075985,#0e7490);
+color:white;text-align:center;padding:25px 12px;
+border-radius:0 0 25px 25px
+}
 header h1{margin:0;font-size:25px}
 header p{margin:8px 0 0}
 .container{max-width:650px;margin:20px auto;padding:12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.card{display:block;text-decoration:none;color:#123;background:white;border-radius:18px;padding:22px 10px;text-align:center;box-shadow:0 4px 14px #00000012;border:1px solid #dce9f5}
+.card{
+display:block;text-decoration:none;color:#123;
+background:white;border-radius:18px;padding:22px 10px;
+text-align:center;box-shadow:0 4px 14px #00000012;
+border:1px solid #dce9f5
+}
 .card .emoji{font-size:35px}
 .card h3{margin:10px 0 5px;font-size:17px}
 .card p{font-size:12px;color:#567;margin:0}
 .card:active{transform:scale(.97)}
-.delivery{margin-top:18px;background:#dcfce7;color:#166534;padding:17px;border-radius:16px;text-align:center}
-.delivery a{display:inline-block;margin-top:10px;background:#16a34a;color:white;padding:11px 18px;border-radius:10px;text-decoration:none}
+.new-card{border:2px solid #0e7490}
+.delivery{
+margin-top:18px;background:#dcfce7;color:#166534;
+padding:17px;border-radius:16px;text-align:center
+}
+.delivery a{
+display:inline-block;margin-top:10px;background:#16a34a;
+color:white;padding:11px 18px;border-radius:10px;
+text-decoration:none
+}
 footer{text-align:center;padding:22px;color:#567;font-size:13px}
 .admin{display:block;text-align:center;margin-top:16px;color:#075985}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -33,6 +52,7 @@ footer{text-align:center;padding:22px;color:#567;font-size:13px}
 </header>
 
 <div class="container">
+
 <div class="grid">
 
 <a class="card" href="./customer.html?category=student">
@@ -71,15 +91,30 @@ footer{text-align:center;padding:22px;color:#567;font-size:13px}
 <p>झेरॉक्स, प्रिंट, लॅमिनेशन, फोटो</p>
 </a>
 
+<a class="card new-card" href="./biodata.html">
+<div class="emoji">💍</div>
+<h3>विवाह बायोडाटा</h3>
+<p>डिझाइन निवडा आणि माहिती पाठवा</p>
+</a>
+
+<a class="card new-card" href="./scan.html">
+<div class="emoji">📄</div>
+<h3>Document Scan / ID Card</h3>
+<p>Front + Back स्कॅन, PDF / JPG</p>
+</a>
+
 </div>
 
 <div class="delivery">
 <h3>🏠 घरपोच सेवा उपलब्ध</h3>
 <p>सेवा तुमच्या दारी, विश्वास आमचा!</p>
-<a href="https://wa.me/919623557142?text=मला%20घरपोच%20सेवा%20पाहिजे" target="_blank">WhatsApp वर संपर्क करा</a>
+<a href="https://wa.me/919623557142?text=मला%20घरपोच%20सेवा%20पाहिजे" target="_blank">
+WhatsApp वर संपर्क करा
+</a>
 </div>
 
 <a class="admin" href="./admin.html">Admin Login</a>
+
 </div>
 
 <footer>
