@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>विवाह बायोडाटा | Seva Computer Nerad</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#172554;font-family:Arial,sans-serif}
+header{background:linear-gradient(135deg,#7e22ce,#db2777);color:white;text-align:center;padding:22px 12px}
+header h2{margin:0}
+.container{max-width:750px;margin:auto;padding:14px}
+.card{background:white;padding:16px;border-radius:15px;margin:14px 0;box-shadow:0 4px 15px #0001}
+input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #cbd5e1;border-radius:9px;font-size:15px}
+label{display:block;margin-top:10px;font-weight:bold}
+button{border:0;padding:13px 18px;border-radius:10px;background:#9333ea;color:white;font-weight:bold;font-size:15px;width:100%;margin-top:12px}
+.designs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.design{border:2px solid #ddd;border-radius:12px;padding:10px;text-align:center;cursor:pointer;min-height:120px}
+.design.active{border:3px solid #9333ea;background:#faf5ff}
+.sample{height:65px;border-radius:8px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:bold}
+.d1{background:#fff1f2;color:#be123c}
+.d2{background:#fef3c7;color:#92400e}
+.d3{background:#dcfce7;color:#166534}
+.d4{background:#ede9fe;color:#5b21b6}
+.d5{background:#dbeafe;color:#1e40af}
+.d6{background:#fce7f3;color:#9d174d}
+.d7{background:#ffedd5;color:#9a3412}
+.d8{background:#ecfccb;color:#3f6212}
+.d9{background:#f3e8ff;color:#6b21a8}
+.d10{background:#e0f2fe;color:#075985}
+.small{font-size:13px;color:#64748b;line-height:1.5}
+#photoPreview{max-width:130px;max-height:150px;display:none;margin:10px auto;border-radius:10px}
+.notice{background:#fff7ed;padding:12px;border-radius:10px;color:#9a3412}
+</style>
+</head>
+<body>
+<header>
+<h2>सेवा कॉम्पुटर नेरड</h2>
+<p>विवाह बायोडाटा सेवा</p>
+</header>
+
+<div class="container">
+<div class="card">
+<h3>1. भाषा निवडा</h3>
+<select id="language">
+<option value="मराठी">मराठी</option>
+<option value="English">English</option>
+</select>
+</div>
+
+<div class="card">
+<h3>2. बायोडाटा डिझाइन निवडा</h3>
+<div class="designs" id="designs">
+<div class="design active" data-id="1"><div class="sample d1">शुभ विवाह</div>डिझाइन 1</div>
+<div class="design" data-id="2"><div class="sample d2">॥ श्री ॥</div>डिझाइन 2</div>
+<div class="design" data-id="3"><div class="sample d3">विवाह परिचय</div>डिझाइन 3</div>
+<div class="design" data-id="4"><div class="sample d4">शुभमंगल</div>डिझाइन 4</div>
+<div class="design" data-id="5"><div class="sample d5">वधू / वर</div>डिझाइन 5</div>
+<div class="design" data-id="6"><div class="sample d6">मंगल परिणय</div>डिझाइन 6</div>
+<div class="design" data-id="7"><div class="sample d7">शुभ विवाह</div>डिझाइन 7</div>
+<div class="design" data-id="8"><div class="sample d8">विवाह बायोडाटा</div>डिझाइन 8</div>
+<div class="design" data-id="9"><div class="sample d9">॥ मंगलम् ॥</div>डिझाइन 9</div>
+<div class="design" data-id="10"><div class="sample d10">विवाह परिचय</div>डिझाइन 10</div>
+</div>
+<p class="small">ही डिझाइन निवडीची नमुना कार्डे आहेत. अंतिम PDF Admin तयार करेल.</p>
+</div>
+
+<div class="card">
+<h3>3. वैयक्तिक माहिती</h3>
+<label>पूर्ण नाव</label>
+<input id="name" required placeholder="पूर्ण नाव">
+
+<label>वधू / वर</label>
+<select id="person">
+<option>वर</option><option>वधू</option>
+</select>
+
+<label>जन्मतारीख</label>
+<input id="dob" type="date">
+
+<label>उंची</label>
+<input id="height" placeholder="उदा. 5 फूट 6 इंच">
+
+<label>शिक्षण</label>
+<input id="education" placeholder="शिक्षण">
+
+<label>व्यवसाय / नोकरी</label>
+<input id="job" placeholder="व्यवसाय">
+
+<label>जात प्रवर्ग</label>
+<select id="caste">
+<option value="">निवडा</option>
+<option>SC</option>
+<option>ST</option>
+<option>OBC</option>
+<option>VJNT</option>
+<option>SBC</option>
+<option>Open</option>
+<option>इतर</option>
+</select>
+
+<div id="devaBox" style="display:none">
+<label>देव (फक्त ST साठी)</label>
+<input id="deva" placeholder="देवाचे नाव">
+</div>
+
+<label>जात / पोटजात</label>
+<input id="subcaste" placeholder="जात / पोटजात">
+
+<label>गोत्र (लागू असल्यास)</label>
+<input id="gotra" placeholder="गोत्र">
+
+<label>रक्तगट</label>
+<input id="blood" placeholder="रक्तगट">
+
+<label>मूळ गाव</label>
+<input id="village" placeholder="गाव, तालुका, जिल्हा">
+
+<label>वडिलांचे नाव</label>
+<input id="father" placeholder="वडिलांचे पूर्ण नाव">
+
+<label>आईचे नाव</label>
+<input id="mother" placeholder="आईचे पूर्ण नाव">
+
+<label>भावंडांची माहिती</label>
+<textarea id="siblings" placeholder="भाऊ, बहीण व त्यांची माहिती"></textarea>
+
+<label>नाते / संदर्भ</label>
+<select id="relation">
+<option value="">निवडा</option>
+<option>बहीण</option>
+<option>भाऊ</option>
+<option>मामकुळ</option>
+<option>इतर</option>
+</select>
+
+<label>मोबाईल नंबर</label>
+<input id="mobile" type="tel" maxlength="10" placeholder="10 अंकी मोबाईल नंबर">
+
+<label>अतिरिक्त माहिती</label>
+<textarea id="extra" placeholder="इतर माहिती"></textarea>
+</div>
+
+<div class="card">
+<h3>4. फोटो निवडा</h3>
+<input type="file" id="photo" accept="image/*">
+<img id="photoPreview" alt="फोटो Preview">
+</div>
+
+<div class="card">
+<h3>5. बायोडाटा शुल्क</h3>
+<select id="price">
+<option value="20">₹20</option>
+<option value="30">₹30</option>
+<option value="40">₹40</option>
+<option value="50">₹50</option>
+<option value="60">₹60</option>
+</select>
+<p class="small">निवडलेले डिझाइन आणि माहिती Admin कडे पाठवली जाईल. PDF Admin तयार करून WhatsApp वर पाठवेल.</p>
+</div>
+
+<div class="card">
+<div class="notice">
+<strong>वयाची अट:</strong> ही विवाह बायोडाटा सेवा फक्त 18 वर्षे किंवा त्याहून अधिक वयाच्या व्यक्तींसाठी आहे.
+</div>
+<label><input type="checkbox" id="adult" style="width:auto"> मी 18 वर्षे किंवा त्याहून अधिक वयाचा/वयाची आहे.</label>
+<label><input type="checkbox" id="consent" style="width:auto"> माझी माहिती व फोटो सेवा तयार करण्यासाठी Seva Computer Nerad ला पाठवण्यास माझी संमती आहे.</label>
+<button id="send">माहिती व फोटो WhatsApp वर पाठवा</button>
+<p id="status" class="small"></p>
+</div>
+</div>
+
+<script>
+let selectedDesign="1";
+const $=id=>document.getElementById(id);
+
+document.querySelectorAll(".design").forEach(el=>{
+ el.addEventListener("click",()=>{
+  document.querySelectorAll(".design").forEach(x=>x.classList.remove("active"));
+  el.classList.add("active");
+  selectedDesign=el.dataset.id;
+ });
+});
+
+$("caste").addEventListener("change",()=>{
+ $("devaBox").style.display=$("caste").value==="ST"?"block":"none";
+});
+
+$("photo").addEventListener("change",()=>{
+ const f=$("photo").files[0];
+ if(!f)return;
+ if(!f.type.startsWith("image/")||f.size>8*1024*1024){
+  alert("8 MB पेक्षा कमी आकाराचा फोटो निवडा.");
+  $("photo").value="";
+  return;
+ }
+ $("photoPreview").src=URL.createObjectURL(f);
+ $("photoPreview").style.display="block";
+});
+
+$("send").addEventListener("click",async()=>{
+ const name=$("name").value.trim();
+ const mobile=$("mobile").value.replace(/\D/g,"");
+ const photo=$("photo").files[0];
+
+ if(!name||mobile.length!==10||!photo){
+  alert("नाव, मोबाईल नंबर आणि फोटो भरा.");
+  return;
+ }
+ if(!$("adult").checked){
+  alert("ही सेवा फक्त 18 वर्षांवरील व्यक्तींसाठी आहे.");
+  return;
+ }
+ if(!$("consent").checked){
+  alert("माहिती पाठवण्यासाठी संमती द्या.");
+  return;
+ }
+
+ const fields=[
+ ["नाव",name],["वधू/वर",$("person").value],
+ ["भाषा",$("language").value],["जन्मतारीख",$("dob").value],
+ ["उंची",$("height").value],["शिक्षण",$("education").value],
+ ["व्यवसाय",$("job").value],["जात प्रवर्ग",$("caste").value],
+ ["देव",$("caste").value==="ST"?$("deva").value:""],
+ ["जात/पोटजात",$("subcaste").value],["गोत्र",$("gotra").value],
+ ["रक्तगट",$("blood").value],["गाव",$("village").value],
+ ["वडील",$("father").value],["आई",$("mother").value],
+ ["भावंडे",$("siblings").value],["नाते/संदर्भ",$("relation").value],
+ ["मोबाईल",mobile],["अतिरिक्त माहिती",$("extra").value],
+ ["डिझाइन नंबर",selectedDesign],["शुल्क","₹"+$("price").value]
+ ];
+
+ const message="विवाह बायोडाटा अर्ज\nसेवा कॉम्पुटर नेरड\n\n"+
+ fields.map(([k,v])=>k+": "+(v||"-")).join("\n")+
+ "\n\nकृपया निवडलेल्या डिझाइननुसार PDF तयार करून द्या.";
+
+ try{
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[photo]})){
+   await navigator.share({
+    title:"विवाह बायोडाटा अर्ज",
+    text:message,
+    files:[photo]
+   });
+   $("status").textContent="Share शीट उघडली. WhatsApp निवडून अर्ज पाठवा.";
+  }else{
+   const url="https://wa.me/919623557142?text="+encodeURIComponent(message);
+   window.open(url,"_blank");
+   $("status").textContent="WhatsApp उघडले. फोटो स्वतः Attach करून पाठवा.";
+  }
+ }catch(e){
+  if(e.name!=="AbortError")alert("पाठवताना अडचण आली. पुन्हा प्रयत्न करा.");
+ }
+});
+</script>
+</body>
+</html>
