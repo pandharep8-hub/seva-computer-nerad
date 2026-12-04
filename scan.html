@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document Scan | Seva Computer Nerad</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eff6ff;font-family:Arial,sans-serif;color:#123}
+header{background:linear-gradient(135deg,#075985,#0e7490);color:white;text-align:center;padding:22px 10px}
+.container{max-width:650px;margin:auto;padding:12px}
+.card{background:white;padding:16px;border-radius:15px;margin:14px 0;box-shadow:0 4px 14px #0001}
+label{display:block;font-weight:bold;margin-top:12px}
+input,select{width:100%;padding:12px;margin-top:7px;border:1px solid #cbd5e1;border-radius:9px}
+button{width:100%;padding:13px;border:0;border-radius:10px;background:#075985;color:white;font-weight:bold;margin-top:10px}
+button.green{background:#16a34a}
+button.orange{background:#ea580c}
+button:disabled{opacity:.5}
+.preview{width:100%;max-height:330px;object-fit:contain;background:#e2e8f0;margin-top:10px}
+#result{width:100%;border:1px solid #ddd;margin-top:12px}
+.small{font-size:13px;color:#64748b;line-height:1.6}
+.notice{background:#fff7ed;color:#9a3412;padding:12px;border-radius:10px;font-size:13px}
+</style>
+</head>
+
+<body>
+<header>
+<h2>सेवा कॉम्पुटर नेरड</h2>
+<p>Document Scan / ID Card</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>1. डॉक्युमेंट प्रकार</h3>
+<select id="docType">
+<option>आधार कार्ड</option>
+<option>PAN कार्ड</option>
+<option>मतदान कार्ड</option>
+<option>Driving Licence</option>
+<option>इतर ID कार्ड</option>
+<option>इतर डॉक्युमेंट</option>
+</select>
+</div>
+
+<div class="card">
+<h3>2. Front फोटो निवडा</h3>
+<input type="file" id="frontFile" accept="image/*" capture="environment">
+<img id="frontPreview" class="preview" alt="Front Preview">
+<button id="cropFront" class="orange" disabled>Front Crop / सरळ करा</button>
+</div>
+
+<div class="card">
+<h3>3. Back फोटो निवडा</h3>
+<input type="file" id="backFile" accept="image/*" capture="environment">
+<img id="backPreview" class="preview" alt="Back Preview">
+<button id="cropBack" class="orange" disabled>Back Crop / सरळ करा</button>
+</div>
+
+<div class="card">
+<h3>4. एकाच A4 पानावर तयार करा</h3>
+<p class="small">Front आणि Back फोटो एका A4 पानावर बाजूबाजूला दिसतील.</p>
+<button id="makePage" class="green">A4 Scan तयार करा</button>
+<canvas id="result" width="1240" height="1754" style="display:none"></canvas>
+
+<label>फाईल प्रकार</label>
+<select id="format">
+<option value="jpg">JPG Image</option>
+<option value="pdf">PDF Document</option>
+</select>
+
+<button id="sendFile" disabled>WhatsApp वर फाईल Share करा</button>
+<p id="status" class="small"></p>
+</div>
+
+<div class="notice">
+ग्राहकाला डाउनलोड बटण दिलेले नाही. Share केल्यावर मोबाईलच्या Share Sheet मधून WhatsApp निवडावे लागेल. काही मोबाईलमध्ये फाईल जोडण्यासाठी स्वतंत्र परवानगी लागू शकते.
+</div>
+
+<div class="notice" style="margin-top:10px">
+आधार, PAN आणि इतर ओळखपत्रे संवेदनशील आहेत. फक्त आवश्यक कागदपत्रे स्कॅन करा आणि काम झाल्यावर शेअर केलेल्या प्रतीही सुरक्षितपणे हटवा.
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+const $=id=>document.getElementById(id);
+
+let frontCropper=null;
+let backCropper=null;
+let frontCanvas=null;
+let backCanvas=null;
+let finalReady=false;
+
+function setupCrop(fileInput,previewId,buttonId,side){
+$(fileInput).addEventListener("change",()=>{
+ const file=$(fileInput).files[0];
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")||file.size>12*1024*1024){
+  alert("12 MB पेक्षा कमी आकाराचा फोटो निवडा.");
+  $(fileInput).value="";
+  return;
+ }
+
+ const url=URL.createObjectURL(file);
+ const preview=$(previewId);
+ preview.src=url;
+ $(buttonId).disabled=false;
+
+ preview.onload=()=>{
+  if(side==="front"){
+   if(frontCropper)frontCropper.destroy();
+   frontCropper=new Cropper(preview,{
+    viewMode:1,
+    autoCropArea:0.9,
+    responsive:true,
+    background:false
+   });
+  }else{
+   if(backCropper)backCropper.destroy();
+   backCropper=new Cropper(preview,{
+    viewMode:1,
+    autoCropArea:0.9,
+    responsive:true,
+    background:false
+   });
+  }
+ };
+});
+}
+
+setupCrop("frontFile","frontPreview","cropFront","front");
+setupCrop("backFile","backPreview","cropBack","back");
+
+$("cropFront").onclick=()=>{
+ if(!frontCropper)return;
+ frontCanvas=frontCropper.getCroppedCanvas({
+  width:1200,height:760,
+  imageSmoothingEnabled:true,
+  imageSmoothingQuality:"high"
+ });
+ $("status").textContent="Front Crop तयार झाला.";
+};
+
+$("cropBack").onclick=()=>{
+ if(!backCropper)return;
+ backCanvas=backCropper.getCroppedCanvas({
+  width:1200,height:760,
+  imageSmoothingEnabled:true,
+  imageSmoothingQuality:"high"
+ });
+ $("status").textContent="Back Crop तयार झाला.";
+};
+
+function drawFit(ctx,img,x,y,w,h){
+ const ratio=Math.min(w/img.width,h/img.height);
+ const dw=img.width*ratio;
+ const dh=img.height*ratio;
+ ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
+}
+
+$("makePage").onclick=()=>{
+ if(!frontCanvas||!backCanvas){
+  alert("Front आणि Back दोन्ही फोटो निवडून Crop करा.");
+  return;
+ }
+
+ const canvas=$("result");
+ const ctx=canvas.getContext("2d");
+
+ ctx.fillStyle="#ffffff";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ ctx.fillStyle="#111827";
+ ctx.textAlign="center";
+ ctx.font="bold 42px Arial";
+ ctx.fillText("DOCUMENT SCAN",620,110);
+
+ ctx.strokeStyle="#94a3b8";
+ ctx.lineWidth=3;
+
+ ctx.strokeRect(70,250,520,950);
+ ctx.strokeRect(650,250,520,950);
+
+ drawFit(ctx,frontCanvas,90,270,480,910);
+ drawFit(ctx,backCanvas,670,270,480,910);
+
+ ctx.font="bold 30px Arial";
+ ctx.fillStyle="#111827";
+ ctx.fillText("FRONT",330,1260);
+ ctx.fillText("BACK",910,1260);
+
+ ctx.font="24px Arial";
+ ctx.fillStyle="#475569";
+ ctx.fillText("Seva Computer Nerad",620,1650);
+
+ canvas.style.display="block";
+ $("sendFile").disabled=false;
+ finalReady=true;
+ $("status").textContent="A4 पान तयार झाले. आता JPG किंवा PDF निवडा.";
+};
+
+async function createFile(){
+ const canvas=$("result");
+ if(!finalReady)return null;
+
+ const format=$("format").value;
+ const data=canvas.toDataURL("image/jpeg",0.95);
+
+ if(format==="jpg"){
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",0.95));
+  return new File([blob],"Document-Scan.jpg",{type:"image/jpeg"});
+ }
+
+ if(!window.jspdf){
+  throw new Error("PDF सुविधा लोड झाली नाही. इंटरनेट तपासा.");
+ }
+
+ const {jsPDF}=window.jspdf;
+ const pdf=new jsPDF("p","mm","a4");
+ pdf.addImage(data,"JPEG",0,0,210,297);
+ const blob=pdf.output("blob");
+
+ return new File([blob],"Document-Scan.pdf",{type:"application/pdf"});
+}
+
+$("sendFile").onclick=async()=>{
+ try{
+  const file=await createFile();
+  if(!file)return;
+
+  const message=
+   "नमस्कार, "+$("docType").value+
+   " चे Front + Back स्कॅन.\nसेवा कॉम्पुटर नेरड.";
+
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+   await navigator.share({
+    title:"Document Scan",
+    text:message,
+    files:[file]
+   });
+   $("status").textContent="Share शीट उघडली. WhatsApp निवडून पाठवा.";
+  }else{
+   await navigator.clipboard.writeText(message);
+   window.open("https://wa.me/919623557142","_blank");
+   $("status").textContent="WhatsApp उघडले. फाईल जोडून संदेश पाठवा.";
+  }
+ }catch(e){
+  if(e.name!=="AbortError"){
+   alert("फाईल Share झाली नाही: "+e.message);
+  }
+ }
+};
+</script>
+</body>
+</html>
