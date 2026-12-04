@@ -6,13 +6,15 @@
 <meta name="theme-color" content="#075985">
 <title>Seva Computer - Admin Panel</title>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#071b3b,#075985,#0ea5e9);color:white;min-height:100vh;padding:15px}
 .container{max-width:1100px;margin:auto}
 .header{text-align:center;padding:18px}
 .header h1{margin:5px;font-size:27px}
-.header p{color:#dbeafe}
+.header p,.small,.folderHint{color:#dbeafe}
 .card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:18px;margin:15px 0;box-shadow:0 8px 25px rgba(0,0,0,.18);backdrop-filter:blur(12px)}
 h2{font-size:20px;margin-top:0}
 input,select,textarea{width:100%;padding:12px;margin:7px 0;border:0;border-radius:10px;background:white;color:#123;font-size:15px}
@@ -29,35 +31,18 @@ button:disabled{opacity:.5}
 .stat{background:rgba(255,255,255,.14);padding:17px;border-radius:14px;text-align:center}
 .stat strong{display:block;font-size:24px;margin-top:8px}
 .hidden{display:none!important}
-.small{font-size:13px;color:#dbeafe}
 .customer{background:rgba(255,255,255,.1);padding:13px;border-radius:12px;margin:10px 0;border:1px solid rgba(255,255,255,.2)}
 .customer p{margin:5px 0}
 .actions{display:flex;flex-wrap:wrap;gap:5px}
-#imagePreview{display:none;max-width:220px;max-height:220px;object-fit:contain;border-radius:12px;margin-top:10px;border:2px solid white}
 label{display:block;margin-top:8px}
 .deliveryBox{background:rgba(0,0,0,.18);padding:14px;border-radius:12px;margin:12px 0}
 .totalBox{background:#dcfce7;color:#14532d;padding:14px;border-radius:12px;font-weight:bold;margin-top:12px;line-height:2}
 .qrInfo{background:rgba(0,0,0,.2);padding:10px;border-radius:10px;margin-top:10px}
-.folderTitle{
-width:100%;
-padding:18px;
-background:linear-gradient(135deg,#fbbf24,#f97316);
-color:#422006;
-font-size:20px;
-border-radius:14px;
-text-align:left;
-}
-.folderContent{
-border-left:3px solid #fbbf24;
-padding-left:8px;
-margin-top:12px;
-}
-.folderHint{font-size:13px;color:#dbeafe}
-@media(max-width:600px){
-body{padding:8px}
-.card{padding:13px}
-.header h1{font-size:23px}
-}
+.folderTitle{width:100%;padding:18px;background:linear-gradient(135deg,#fbbf24,#f97316);color:#422006;font-size:20px;border-radius:14px;text-align:left}
+.folderContent{border-left:3px solid #fbbf24;padding-left:8px;margin-top:12px}
+#imagePreview,#bioPhotoPreview{display:none;max-width:220px;max-height:220px;object-fit:contain;border-radius:12px;margin-top:10px;border:2px solid white}
+#bioPhotoPreview{max-width:180px;max-height:200px}
+@media(max-width:600px){body{padding:8px}.card{padding:13px}.header h1{font-size:23px}}
 </style>
 </head>
 
@@ -87,7 +72,6 @@ body{padding:8px}
 <p class="small">सेवा कॉम्पुटर नेरड - व्यवस्थापन पॅनल</p>
 </div>
 
-<!-- DASHBOARD STATS -->
 <div class="grid">
 <div class="stat">आजचे उत्पन्न<strong id="todayIncome">₹0</strong></div>
 <div class="stat">आजचा खर्च<strong id="todayExpense">₹0</strong></div>
@@ -105,7 +89,6 @@ body{padding:8px}
 
 <div id="customerFolderContent" class="folderContent hidden">
 
-<!-- NEW CUSTOMER -->
 <div class="card">
 <h2>📝 नवीन ग्राहक नोंदणी</h2>
 
@@ -160,7 +143,6 @@ body{padding:8px}
 <p id="customerMsg"></p>
 </div>
 
-<!-- CUSTOMER ANNOUNCEMENT -->
 <div class="card">
 <h2>📢 ग्राहकांना फोटो + संदेश</h2>
 <p class="small">WhatsApp संमती दिलेल्या ग्राहकांसाठी Share सुविधा.</p>
@@ -173,7 +155,6 @@ body{padding:8px}
 <p id="shareInfo"></p>
 </div>
 
-<!-- CUSTOMER LIST -->
 <div class="card">
 <h2>👥 ग्राहक यादी</h2>
 <input id="searchCustomer" placeholder="नाव / मोबाईल / गाव शोधा">
@@ -184,16 +165,71 @@ body{padding:8px}
 <div id="customerList">ग्राहक यादी लोड होत आहे...</div>
 </div>
 
-<!-- WHATSAPP CONSENT LIST -->
 <div class="card">
 <h2>📱 WhatsApp संमती दिलेले ग्राहक</h2>
 <div id="waList">यादी लोड होत आहे...</div>
 </div>
 
 </div>
-<!-- CUSTOMER FOLDER END -->
 
-<!-- EXPENSE OUTSIDE CUSTOMER FOLDER -->
+<!-- BIODATA PDF -->
+<div class="card">
+<h2>📄 बायोडाटा PDF तयार करा</h2>
+<p class="small">ग्राहकाची माहिती आणि फोटो भरून PDF तयार करा.</p>
+
+<input id="bioName" placeholder="पूर्ण नाव">
+<input id="bioMobile" type="tel" maxlength="10" placeholder="ग्राहकाचा WhatsApp मोबाईल नंबर">
+
+<label>जन्मतारीख</label>
+<input id="bioDob" type="date">
+
+<input id="bioHeight" placeholder="उंची उदा. 5 फूट 4 इंच">
+<input id="bioEducation" placeholder="शिक्षण">
+<input id="bioJob" placeholder="नोकरी / व्यवसाय">
+
+<label>जात</label>
+<select id="bioCaste">
+<option value="">जात निवडा</option>
+<option>OPEN</option>
+<option>OBC</option>
+<option>VJNT</option>
+<option>SBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>इतर</option>
+</select>
+
+<input id="bioSubcaste" placeholder="पोटजात">
+
+<div id="bioDevBox" class="hidden">
+<input id="bioDev" placeholder="देव (फक्त ST साठी)">
+</div>
+
+<input id="bioGotra" placeholder="गोत्र">
+<input id="bioVillage" placeholder="गाव">
+<input id="bioFather" placeholder="वडिलांचे नाव">
+<input id="bioMother" placeholder="आईचे नाव">
+<input id="bioSiblings" placeholder="भाऊ / बहीण माहिती">
+<input id="bioBlood" placeholder="रक्तगट">
+<textarea id="bioExtra" placeholder="इतर माहिती"></textarea>
+
+<label>बायोडाटासाठी फोटो निवडा</label>
+<input type="file" id="bioPhoto" accept="image/*">
+<img id="bioPhotoPreview" alt="बायोडाटा फोटो">
+
+<label>
+<input type="checkbox" id="bioAdultConfirm">
+ही माहिती 18 वर्षे किंवा त्यापेक्षा जास्त वयाच्या व्यक्तीची आहे, याची खात्री केली आहे.
+</label>
+
+<div class="actions">
+<button class="purple" id="makeBioPdf">PDF तयार करा</button>
+<button class="green" id="sendBioPdf">WhatsApp वर PDF पाठवा</button>
+</div>
+<p id="bioPdfMsg" class="small">PDF तयार झाल्यावर WhatsApp वर पाठवता येईल.</p>
+</div>
+
+<!-- EXPENSE -->
 <div class="card">
 <h2>💰 खर्च नोंदणी</h2>
 <input id="expenseName" placeholder="खर्चाचे कारण">
@@ -207,7 +243,7 @@ body{padding:8px}
 <p style="text-align:center">
 सेवा कॉम्पुटर नेरड<br>
 WhatsApp: 9623557142<br>
-<a href="https://https://pandharep8-hub.github.io/seva-computer-nerad/" target="_blank" style="color:#fff">माझे App उघडा</a>
+<a href="https://pandharep8-hub.github.io/seva-computer-nerad/" target="_blank" style="color:#fff">माझे App उघडा</a>
 </p>
 </div>
 
@@ -215,7 +251,6 @@ WhatsApp: 9623557142<br>
 </div>
 
 <script type="module">
-
 import {auth,db} from "./firebase-config.js";
 
 import {
@@ -240,6 +275,9 @@ let expenses=[];
 let announcementFile=null;
 let qrFile=null;
 
+let bioPhotoFile=null;
+let bioPdfFile=null;
+
 const today=()=>new Date().toLocaleDateString("en-CA");
 
 const money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{
@@ -260,81 +298,55 @@ return String(value??"").replace(/[&<>"']/g,ch=>({
 })[ch]);
 }
 
-// CUSTOMER FOLDER OPEN/CLOSE
+// CUSTOMER FOLDER
 $("customerFolderBtn").addEventListener("click",()=>{
 const folder=$("customerFolderContent");
 folder.classList.toggle("hidden");
-
-$("folderArrow").textContent=
-folder.classList.contains("hidden")?"▼":"▲";
+$("folderArrow").textContent=folder.classList.contains("hidden")?"▼":"▲";
 });
 
-// QR IMAGE LOAD
+// QR
 async function prepareQRFile(){
 try{
 const response=await fetch("./qr.jpeg",{cache:"no-store"});
 if(!response.ok)throw new Error("qr.jpeg सापडली नाही");
-
 const blob=await response.blob();
-qrFile=new File([blob],"qr.jpeg",{
-type:blob.type||"image/jpeg"
-});
-
-console.log("QR image तयार आहे");
+qrFile=new File([blob],"qr.jpeg",{type:blob.type||"image/jpeg"});
 }catch(e){
 qrFile=null;
 console.warn("QR image load झाली नाही:",e);
 }
 }
 
-// VILLAGE SELECTION
+// VILLAGE
 $("cVillageType").addEventListener("change",()=>{
-$("otherVillageBox").classList.toggle(
-"hidden",
-$("cVillageType").value!=="इतर गाव"
-);
+$("otherVillageBox").classList.toggle("hidden",$("cVillageType").value!=="इतर गाव");
 calculateDelivery();
 });
 
-// DELIVERY CALCULATION
 function calculateDelivery(){
-
 const village=$("cVillageType").value;
 const delivery=$("homeDelivery").value;
 const distance=Number($("distanceKm").value||0);
-
 let charge=0;
 
 if(delivery==="yes"){
-if(village==="नेरड"||village==="पुरड"){
-charge=20;
-}else{
-charge=distance*10;
-}
+if(village==="नेरड"||village==="पुरड")charge=20;
+else charge=distance*10;
 }
 
 const serviceAmount=Number($("cAmount").value||0);
 const total=serviceAmount+charge;
 
-$("distanceBox").classList.toggle(
-"hidden",
-!(delivery==="yes"&&village==="इतर गाव")
-);
-
+$("distanceBox").classList.toggle("hidden",!(delivery==="yes"&&village==="इतर गाव"));
 $("showService").textContent=money(serviceAmount);
 $("showDelivery").textContent=money(charge);
 $("showTotal").textContent=money(total);
 
-if(delivery==="no"){
-$("deliveryInfo").textContent="घरपोच सेवा नाही. शुल्क ₹0";
-}else if(village==="नेरड"){
-$("deliveryInfo").textContent="नेरड घरपोच शुल्क ₹20";
-}else if(village==="पुरड"){
-$("deliveryInfo").textContent="पुरड घरपोच शुल्क ₹20";
-}else{
-$("deliveryInfo").textContent=
-"इतर गाव: "+distance+" KM × ₹10 = "+money(charge);
-}
+if(delivery==="no")$("deliveryInfo").textContent="घरपोच सेवा नाही. शुल्क ₹0";
+else if(village==="नेरड")$("deliveryInfo").textContent="नेरड घरपोच शुल्क ₹20";
+else if(village==="पुरड")$("deliveryInfo").textContent="पुरड घरपोच शुल्क ₹20";
+else $("deliveryInfo").textContent="इतर गाव: "+distance+" KM × ₹10 = "+money(charge);
 
 return {village,delivery:delivery==="yes",distance,charge,total};
 }
@@ -346,7 +358,6 @@ $(id).addEventListener("change",calculateDelivery);
 
 // LOGIN
 $("loginBtn").addEventListener("click",async()=>{
-
 const email=$("email").value.trim();
 const password=$("password").value;
 
@@ -356,10 +367,7 @@ return;
 }
 
 try{
-const result=await signInWithEmailAndPassword(
-auth,email,password
-);
-
+const result=await signInWithEmailAndPassword(auth,email,password);
 if(result.user.email?.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
 await signOut(auth);
 msg("loginMsg","हा Admin Gmail नाही.");
@@ -372,28 +380,20 @@ msg("loginMsg","Login अयशस्वी: "+e.message);
 $("logoutBtn").addEventListener("click",()=>signOut(auth));
 
 onAuthStateChanged(auth,async user=>{
-
 if(user&&user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase()){
-
 $("loginBox").classList.add("hidden");
 $("dashboard").classList.remove("hidden");
-
 await prepareQRFile();
 await loadAll();
-
 }else{
-
 $("loginBox").classList.remove("hidden");
 $("dashboard").classList.add("hidden");
-
 }
 });
 
 // LOAD DATA
 async function loadAll(){
-
 try{
-
 const [cs,es]=await Promise.all([
 getDocs(collection(db,"applications")),
 getDocs(collection(db,"expenses"))
@@ -405,12 +405,9 @@ expenses=es.docs.map(d=>({id:d.id,...d.data()}));
 renderCustomers();
 renderWhatsApp();
 calculateStats();
-
 }catch(e){
-
 console.error(e);
 alert("डेटा लोड झाला नाही: "+e.message);
-
 }
 }
 
@@ -418,54 +415,33 @@ $("refreshBtn").addEventListener("click",loadAll);
 
 // ADD CUSTOMER
 $("addCustomer").addEventListener("click",async()=>{
-
 const name=$("cName").value.trim();
 const mobile=cleanMobile($("cMobile").value);
 const service=$("cService").value.trim();
 const amount=Number($("cAmount").value);
 const villageType=$("cVillageType").value;
 
-const village=villageType==="इतर गाव"
-?$("cOtherVillage").value.trim()
-:villageType;
-
+const village=villageType==="इतर गाव"?$("cOtherVillage").value.trim():villageType;
 const delivery=calculateDelivery();
 
-if(!name||mobile.length!==10||!service||
-!Number.isFinite(amount)||amount<0){
-
+if(!name||mobile.length!==10||!service||!Number.isFinite(amount)||amount<0){
 alert("नाव, योग्य मोबाईल, सेवा आणि रक्कम तपासा.");
 return;
-
 }
-
-if(!village){
-alert("गावाचे नाव भरा.");
-return;
+if(!village){alert("गावाचे नाव भरा.");return;}
+if(villageType==="इतर गाव"&&!$("cOtherVillage").value.trim()){
+alert("इतर गावाचे नाव भरा.");return;
 }
-
-if(villageType==="इतर गाव"&&$("cOtherVillage").value.trim()===""){
-alert("इतर गावाचे नाव भरा.");
-return;
-}
-
 if(delivery.delivery&&villageType==="इतर गाव"&&delivery.distance<=0){
-alert("इतर गावासाठी अंतर KM मध्ये भरा.");
-return;
+alert("इतर गावासाठी अंतर KM मध्ये भरा.");return;
 }
 
 try{
-
 await addDoc(collection(db,"applications"),{
-
-name,
-mobile,
+name,mobile,
 district:$("cDistrict").value.trim(),
 taluka:$("cTaluka").value.trim(),
-village,
-villageType,
-service,
-amount,
+village,villageType,service,amount,
 serviceAmount:amount,
 homeDelivery:delivery.delivery,
 deliveryVillage:villageType,
@@ -473,37 +449,26 @@ distanceKm:delivery.distance,
 deliveryCharge:delivery.charge,
 totalAmount:delivery.total,
 whatsappConsent:$("cConsent").checked,
-status:"pending",
-paid:false,
-paymentStatus:"pending",
+status:"pending",paid:false,paymentStatus:"pending",
 createdAt:serverTimestamp()
-
 });
 
 msg("customerMsg","ग्राहक नोंदणी यशस्वी!");
 
-[
-"cName","cMobile","cDistrict","cTaluka",
-"cOtherVillage","cService","cAmount","distanceKm"
-].forEach(id=>$(id).value="");
-
+["cName","cMobile","cDistrict","cTaluka","cOtherVillage","cService","cAmount","distanceKm"].forEach(id=>$(id).value="");
 $("cVillageType").value="नेरड";
 $("homeDelivery").value="no";
 $("cConsent").checked=false;
 $("otherVillageBox").classList.add("hidden");
-
 calculateDelivery();
 await loadAll();
-
 }catch(e){
 alert("नोंदणी झाली नाही: "+e.message);
 }
-
 });
 
 // EXPENSE
 $("addExpense").addEventListener("click",async()=>{
-
 const name=$("expenseName").value.trim();
 const amount=Number($("expenseAmount").value);
 const date=$("expenseDate").value||today();
@@ -514,46 +479,29 @@ return;
 }
 
 try{
-
-await addDoc(collection(db,"expenses"),{
-name,amount,date,createdAt:serverTimestamp()
-});
-
+await addDoc(collection(db,"expenses"),{name,amount,date,createdAt:serverTimestamp()});
 msg("expenseMsg","खर्च सेव्ह झाला.");
-
 $("expenseName").value="";
 $("expenseAmount").value="";
 $("expenseDate").value="";
-
 await loadAll();
-
 }catch(e){
 alert("खर्च सेव्ह झाला नाही: "+e.message);
 }
-
 });
 
-// DATE FUNCTIONS
+// DATE
 function validDate(value){
-
 if(!value)return null;
-
 try{
-
 if(typeof value.toDate==="function")return value.toDate();
 if(value instanceof Date)return value;
-
 if(typeof value==="string"||typeof value==="number"){
 const d=new Date(value);
 return isNaN(d.getTime())?null:d;
 }
-
 return null;
-
-}catch(e){
-return null;
-}
-
+}catch(e){return null;}
 }
 
 function isToday(value){
@@ -564,15 +512,11 @@ return d&&d.toLocaleDateString("en-CA")===today();
 function isThisMonth(value){
 const d=validDate(value);
 const now=new Date();
-
-return d&&
-d.getMonth()===now.getMonth()&&
-d.getFullYear()===now.getFullYear();
+return d&&d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();
 }
 
 function customerPaid(c){
-return c.paid===true||
-String(c.paymentStatus||"").toLowerCase()==="paid";
+return c.paid===true||String(c.paymentStatus||"").toLowerCase()==="paid";
 }
 
 function customerCompleted(c){
@@ -585,92 +529,52 @@ return Number(c.totalAmount??c.amount??0);
 
 // STATS
 function calculateStats(){
-
-const todayIncome=customers
-.filter(c=>customerPaid(c)&&isToday(c.paidAt||c.createdAt))
-.reduce((s,c)=>s+customerTotal(c),0);
-
-const monthIncome=customers
-.filter(c=>customerPaid(c)&&isThisMonth(c.paidAt||c.createdAt))
-.reduce((s,c)=>s+customerTotal(c),0);
-
-const todayExpense=expenses
-.filter(e=>e.date===today())
-.reduce((s,e)=>s+Number(e.amount||0),0);
-
-const monthExpense=expenses
-.filter(e=>String(e.date||"").startsWith(today().slice(0,7)))
-.reduce((s,e)=>s+Number(e.amount||0),0);
+const todayIncome=customers.filter(c=>customerPaid(c)&&isToday(c.paidAt||c.createdAt)).reduce((s,c)=>s+customerTotal(c),0);
+const monthIncome=customers.filter(c=>customerPaid(c)&&isThisMonth(c.paidAt||c.createdAt)).reduce((s,c)=>s+customerTotal(c),0);
+const todayExpense=expenses.filter(e=>e.date===today()).reduce((s,e)=>s+Number(e.amount||0),0);
+const monthExpense=expenses.filter(e=>String(e.date||"").startsWith(today().slice(0,7))).reduce((s,e)=>s+Number(e.amount||0),0);
 
 $("todayIncome").textContent=money(todayIncome);
 $("todayExpense").textContent=money(todayExpense);
 $("monthIncome").textContent=money(monthIncome);
 $("monthProfit").textContent=money(monthIncome-monthExpense);
-
 }
 
-// BUTTON CREATOR
+// BUTTON
 function makeButton(textValue,cls,callback){
-
 const b=document.createElement("button");
 b.textContent=textValue;
 b.className=cls;
 b.addEventListener("click",callback);
-
 return b;
-
 }
 
-// CUSTOMER PAYMENT MESSAGE
+// CUSTOMER MESSAGE
 function customerPaymentMessage(c){
-
 const paid=customerPaid(c);
 const completed=customerCompleted(c);
 
-let message=
-"नमस्कार "+(c.name||"ग्राहक")+" जी 🙏"+
+let message="नमस्कार "+(c.name||"ग्राहक")+" जी 🙏"+
 "\n\nआपली सेवा: "+(c.service||"-")+"\n";
 
-message+=completed
-?"\n✅ आपले काम पूर्ण झाले आहे.\n"
-:"\n⏳ आपले काम बाकी आहे.\n";
+message+=completed?"\n✅ आपले काम पूर्ण झाले आहे.\n":"\n⏳ आपले काम बाकी आहे.\n";
+message+=paid?"\n✅ आपले पेमेंट मिळाले आहे.\n":"\n⏳ आपले पेमेंट बाकी आहे.\n\n💳 पेमेंट QR कोड:\n"+QR_IMAGE_URL+"\n";
 
-message+=paid
-?"\n✅ आपले पेमेंट यशस्वीरीत्या मिळाले आहे.\n"
-:"\n⏳ आपले पेमेंट बाकी आहे.\n\n💳 पेमेंट QR कोड:\n"+QR_IMAGE_URL+"\n";
-
-message+=
-"\nआमचे Seva Computer App येथे उघडा:\n"+
-APP_LINK+
-"\n\nसेवा कॉम्पुटर नेरड"+
-"\nWhatsApp: 9623557142";
+message+="\nआमचे Seva Computer App येथे उघडा:\n"+APP_LINK+
+"\n\nसेवा कॉम्पुटर नेरड\nWhatsApp: 9623557142";
 
 return message;
-
 }
 
-// SEND QR TO SPECIFIC CUSTOMER
 function sendQRToCustomer(c){
-
 const mobile=cleanMobile(c.mobile);
-
-if(mobile.length!==10){
-alert("मोबाईल नंबर योग्य नाही.");
-return;
-}
-
+if(mobile.length!==10){alert("मोबाईल नंबर योग्य नाही.");return;}
 const message=encodeURIComponent(customerPaymentMessage(c));
-
-window.open(
-"https://wa.me/91"+mobile+"?text="+message,
-"_blank"
-);
-
+window.open("https://wa.me/91"+mobile+"?text="+message,"_blank");
 }
 
 // CUSTOMER LIST
 function renderCustomers(){
-
 const query=$("searchCustomer").value.trim().toLowerCase();
 
 const filtered=customers.filter(c=>[
@@ -685,18 +589,15 @@ return;
 }
 
 filtered.forEach(c=>{
-
 const div=document.createElement("div");
 div.className="customer";
 
 const status=customerCompleted(c)?"काम पूर्ण":"काम बाकी";
 const paid=customerPaid(c)?"पैसे मिळाले":"पैसे बाकी";
-
 const serviceAmount=Number(c.serviceAmount??c.amount??0);
 const deliveryCharge=Number(c.deliveryCharge||0);
 
 const info=document.createElement("div");
-
 info.innerHTML=`
 <p><b>${escapeHTML(c.name||"")}</b></p>
 <p>मोबाईल: ${escapeHTML(c.mobile||"")}</p>
@@ -711,133 +612,72 @@ info.innerHTML=`
 <p><b>एकूण रक्कम: ${money(customerTotal(c))}</b></p>
 <p>काम: ${status} | पेमेंट: ${paid}</p>
 <p>WhatsApp संमती: ${c.whatsappConsent===true?"होय":"नाही"}</p>
-<div class="qrInfo">📲 या ग्राहकाला पेमेंट QR लिंक पाठवण्यासाठी खालील बटण वापरा.</div>
-`;
+<div class="qrInfo">📲 पेमेंट QR लिंक पाठवण्यासाठी बटण वापरा.</div>`;
 
 const actions=document.createElement("div");
 actions.className="actions";
 
-const completeBtn=makeButton(
-customerCompleted(c)?"काम बाकी करा":"काम पूर्ण",
-"blue",
-()=>changeCustomer(c.id,{
-status:customerCompleted(c)?"pending":"completed"
-})
-);
-
-const paidBtn=makeButton(
-customerPaid(c)?"पैसे बाकी करा":"पैसे मिळाले",
-"green",
-()=>togglePayment(c)
-);
-
-const waBtn=makeButton("WhatsApp मजकूर","white",()=>{
-
-const mobile=cleanMobile(c.mobile);
-
-if(mobile.length!==10){
-alert("मोबाईल नंबर योग्य नाही.");
-return;
-}
-
-const text=encodeURIComponent(customerPaymentMessage(c));
-
-window.open(
-"https://wa.me/91"+mobile+"?text="+text,
-"_blank"
-);
-
+const completeBtn=makeButton(customerCompleted(c)?"काम बाकी करा":"काम पूर्ण","blue",()=>{
+changeCustomer(c.id,{status:customerCompleted(c)?"pending":"completed"});
 });
 
-const qrBtn=makeButton(
-"📤 QR + पेमेंट WhatsApp",
-"purple",
-()=>sendQRToCustomer(c)
-);
+const paidBtn=makeButton(customerPaid(c)?"पैसे बाकी करा":"पैसे मिळाले","green",()=>{
+togglePayment(c);
+});
+
+const waBtn=makeButton("WhatsApp मजकूर","white",()=>{
+const mobile=cleanMobile(c.mobile);
+if(mobile.length!==10){alert("मोबाईल नंबर योग्य नाही.");return;}
+window.open("https://wa.me/91"+mobile+"?text="+encodeURIComponent(customerPaymentMessage(c)),"_blank");
+});
+
+const qrBtn=makeButton("📤 QR + पेमेंट WhatsApp","purple",()=>sendQRToCustomer(c));
 
 const deleteBtn=makeButton("Delete","red",async()=>{
-
 if(confirm("हा ग्राहक रेकॉर्ड Delete करायचा आहे का?")){
-
 try{
 await deleteDoc(doc(db,"applications",String(c.id)));
 await loadAll();
-}catch(e){
-alert("Delete अयशस्वी: "+e.message);
+}catch(e){alert("Delete अयशस्वी: "+e.message);}
 }
-
-}
-
 });
 
-actions.append(
-completeBtn,
-paidBtn,
-waBtn,
-qrBtn,
-deleteBtn
-);
-
+actions.append(completeBtn,paidBtn,waBtn,qrBtn,deleteBtn);
 div.append(info,actions);
 $("customerList").append(div);
-
 });
-
 }
 
 // PAYMENT UPDATE
 async function togglePayment(c){
-
 const isPaid=!customerPaid(c);
-
 try{
-
 await updateDoc(doc(db,"applications",String(c.id)),{
 paid:isPaid,
 paymentStatus:isPaid?"paid":"pending",
 paidAt:isPaid?serverTimestamp():null
 });
-
 await loadAll();
-
-alert(isPaid
-?"पैसे मिळाले! Payment Status अपडेट झाला."
-:"Payment पुन्हा बाकी दाखवले."
-);
-
+alert(isPaid?"पैसे मिळाले! Payment Status अपडेट झाला.":"Payment पुन्हा बाकी दाखवले.");
 }catch(e){
 alert("पेमेंट बदल सेव्ह झाला नाही.\n"+e.message);
 }
-
 }
 
-// CHANGE CUSTOMER
 async function changeCustomer(id,data){
-
 try{
-
 await updateDoc(doc(db,"applications",String(id)),data);
 await loadAll();
-
-}catch(e){
-alert("बदल सेव्ह झाला नाही: "+e.message);
-}
-
+}catch(e){alert("बदल सेव्ह झाला नाही: "+e.message);}
 }
 
 $("searchCustomer").addEventListener("input",renderCustomers);
 
 // WHATSAPP LIST
 function renderWhatsApp(){
+const allowed=customers.filter(c=>c.whatsappConsent===true&&cleanMobile(c.mobile).length===10);
 
-const allowed=customers.filter(c=>
-c.whatsappConsent===true&&
-cleanMobile(c.mobile).length===10
-);
-
-$("consentCount").textContent=
-"WhatsApp संमती दिलेले ग्राहक: "+allowed.length;
-
+$("consentCount").textContent="WhatsApp संमती दिलेले ग्राहक: "+allowed.length;
 $("waList").innerHTML="";
 
 if(!allowed.length){
@@ -846,190 +686,379 @@ return;
 }
 
 allowed.forEach(c=>{
-
 const div=document.createElement("div");
 div.className="customer";
-
 const name=document.createElement("b");
 name.textContent=c.name||"";
-
 const p=document.createElement("p");
 p.textContent=c.mobile||"";
-
 div.append(name,p);
 $("waList").append(div);
-
 });
-
 }
 
-// IMAGE PREVIEW
+// ANNOUNCEMENT IMAGE
 $("announcementImage").addEventListener("change",e=>{
-
 announcementFile=e.target.files?.[0]||null;
-
 const preview=$("imagePreview");
 
 if(announcementFile){
-
-if(!announcementFile.type.startsWith("image/")||
-announcementFile.size>10*1024*1024){
-
+if(!announcementFile.type.startsWith("image/")||announcementFile.size>10*1024*1024){
 alert("योग्य Image निवडा. फोटो 10 MB पेक्षा कमी असावा.");
-
 announcementFile=null;
 e.target.value="";
 preview.style.display="none";
 return;
-
 }
-
 preview.src=URL.createObjectURL(announcementFile);
 preview.style.display="block";
-
 }else{
-
 preview.style.display="none";
-
 }
-
 });
 
-// SHARE MESSAGE + IMAGE
+// SHARE ANNOUNCEMENT
 $("shareAllBtn").addEventListener("click",async()=>{
-
 const message=$("announcement").value.trim();
+const allowed=customers.filter(c=>c.whatsappConsent===true&&cleanMobile(c.mobile).length===10);
 
-const allowed=customers.filter(c=>
-c.whatsappConsent===true&&
-cleanMobile(c.mobile).length===10
-);
+if(!allowed.length){alert("WhatsApp संमती दिलेले ग्राहक उपलब्ध नाहीत.");return;}
+if(!message&&!announcementFile){alert("संदेश लिहा किंवा फोटो निवडा.");return;}
 
-if(!allowed.length){
-alert("WhatsApp संमती दिलेले ग्राहक उपलब्ध नाहीत.");
-return;
-}
-
-if(!message&&!announcementFile){
-alert("संदेश लिहा किंवा फोटो निवडा.");
-return;
-}
-
-const shareText=
-(message?message+"\n\n":"")+
-"सेवा कॉम्पुटर नेरड";
+const shareText=(message?message+"\n\n":"")+"सेवा कॉम्पुटर नेरड";
 
 try{
-
 if(announcementFile){
-
-const file=new File(
-[announcementFile],
-announcementFile.name,
-{type:announcementFile.type}
-);
-
-if(!navigator.share||
-!navigator.canShare||
-!navigator.canShare({files:[file]})){
-
+const file=new File([announcementFile],announcementFile.name,{type:announcementFile.type});
+if(!navigator.share||!navigator.canShare||!navigator.canShare({files:[file]})){
 alert("या ब्राउझरमध्ये फोटो Share समर्थित नाही.");
 return;
-
 }
-
-await navigator.share({
-title:"सेवा कॉम्पुटर नेरड",
-text:shareText,
-files:[file]
-});
-
+await navigator.share({title:"सेवा कॉम्पुटर नेरड",text:shareText,files:[file]});
 }else if(navigator.share){
-
-await navigator.share({
-title:"सेवा कॉम्पुटर नेरड",
-text:shareText
-});
-
+await navigator.share({title:"सेवा कॉम्पुटर नेरड",text:shareText});
 }else{
-
 await navigator.clipboard.writeText(shareText);
 alert("संदेश Copy झाला. WhatsApp मध्ये पाठवा.");
 return;
-
 }
 
-$("shareInfo").textContent=
-"Share शीट उघडली. संमती दिलेले ग्राहक: "+
-allowed.length+
-". प्राप्तकर्ते स्वतः निवडा.";
-
+$("shareInfo").textContent="Share शीट उघडली. संमती दिलेले ग्राहक: "+allowed.length+". प्राप्तकर्ते स्वतः निवडा.";
 }catch(e){
-
-if(e.name!=="AbortError"){
-alert("Share अडचण: "+e.message);
+if(e.name!=="AbortError")alert("Share अडचण: "+e.message);
 }
-
-}
-
 });
 
-// CSV DOWNLOAD
+// CSV
 $("csvBtn").addEventListener("click",()=>{
-
-if(!customers.length){
-alert("ग्राहक यादी रिकामी आहे.");
-return;
-}
+if(!customers.length){alert("ग्राहक यादी रिकामी आहे.");return;}
 
 const rows=[
-
-[
-"ग्राहक नाव","मोबाईल","जिल्हा","तालुका","गाव",
-"सेवा","सेवा शुल्क","घरपोच सेवा","घरपोच गाव",
-"अंतर KM","घरपोच शुल्क","एकूण रक्कम",
-"काम स्थिती","पेमेंट","WhatsApp संमती"
-],
-
+["ग्राहक नाव","मोबाईल","जिल्हा","तालुका","गाव","सेवा","सेवा शुल्क","घरपोच सेवा","घरपोच गाव","अंतर KM","घरपोच शुल्क","एकूण रक्कम","काम स्थिती","पेमेंट","WhatsApp संमती"],
 ...customers.map(c=>[
-
-c.name||"",
-c.mobile||"",
-c.district||"",
-c.taluka||"",
-c.village||"",
-c.service||"",
-c.serviceAmount??c.amount??0,
-c.homeDelivery===true?"होय":"नाही",
-c.deliveryVillage||"",
-c.distanceKm||0,
-c.deliveryCharge||0,
-customerTotal(c),
+c.name||"",c.mobile||"",c.district||"",c.taluka||"",c.village||"",
+c.service||"",c.serviceAmount??c.amount??0,
+c.homeDelivery===true?"होय":"नाही",c.deliveryVillage||"",
+c.distanceKm||0,c.deliveryCharge||0,customerTotal(c),
 customerCompleted(c)?"काम पूर्ण":"काम बाकी",
 customerPaid(c)?"पैसे मिळाले":"पैसे बाकी",
 c.whatsappConsent===true?"होय":"नाही"
-
 ])
-
 ];
 
-const csv="\uFEFF"+rows.map(row=>
-row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")
-).join("\n");
-
-const blob=new Blob([csv],{
-type:"text/csv;charset=utf-8;"
-});
-
+const csv="\uFEFF"+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
 const url=URL.createObjectURL(blob);
-
 const a=document.createElement("a");
 a.href=url;
 a.download="Seva-Computer-Customers.csv";
 a.click();
-
 URL.revokeObjectURL(url);
+});
 
+// ==================================
+// BIODATA PDF
+// ==================================
+
+$("bioCaste").addEventListener("change",()=>{
+$("bioDevBox").classList.toggle("hidden",$("bioCaste").value!=="ST");
+bioPdfFile=null;
+});
+
+$("bioPhoto").addEventListener("change",e=>{
+bioPhotoFile=e.target.files?.[0]||null;
+bioPdfFile=null;
+
+const preview=$("bioPhotoPreview");
+
+if(!bioPhotoFile){
+preview.style.display="none";
+return;
+}
+
+if(!bioPhotoFile.type.startsWith("image/")||bioPhotoFile.size>8*1024*1024){
+alert("योग्य फोटो निवडा. फोटो 8 MB पेक्षा कमी असावा.");
+bioPhotoFile=null;
+e.target.value="";
+preview.style.display="none";
+return;
+}
+
+preview.src=URL.createObjectURL(bioPhotoFile);
+preview.style.display="block";
+});
+
+function getBioData(){
+return {
+name:$("bioName").value.trim(),
+mobile:cleanMobile($("bioMobile").value),
+dob:$("bioDob").value,
+height:$("bioHeight").value.trim(),
+education:$("bioEducation").value.trim(),
+job:$("bioJob").value.trim(),
+caste:$("bioCaste").value,
+subcaste:$("bioSubcaste").value.trim(),
+dev:$("bioCaste").value==="ST"?$("bioDev").value.trim():"",
+gotra:$("bioGotra").value.trim(),
+village:$("bioVillage").value.trim(),
+father:$("bioFather").value.trim(),
+mother:$("bioMother").value.trim(),
+siblings:$("bioSiblings").value.trim(),
+blood:$("bioBlood").value.trim(),
+extra:$("bioExtra").value.trim()
+};
+}
+
+function readPhoto(file){
+return new Promise((resolve,reject)=>{
+const reader=new FileReader();
+reader.onload=()=>resolve(reader.result);
+reader.onerror=()=>reject(new Error("फोटो वाचता आला नाही."));
+reader.readAsDataURL(file);
+});
+}
+
+function drawWrappedText(ctx,text,x,y,maxWidth,lineHeight){
+const words=String(text||"-").split(/\s+/);
+let line="";
+
+for(const word of words){
+const test=line?line+" "+word:word;
+
+if(ctx.measureText(test).width>maxWidth&&line){
+ctx.fillText(line,x,y);
+y+=lineHeight;
+line=word;
+}else{
+line=test;
+}
+}
+
+if(line)ctx.fillText(line,x,y);
+return y+lineHeight;
+}
+
+async function createBioPdf(){
+const d=getBioData();
+
+if(!d.name){alert("पूर्ण नाव भरा.");return null;}
+if(!bioPhotoFile){alert("बायोडाटाचा फोटो निवडा.");return null;}
+if(!d.mobile||d.mobile.length!==10){alert("योग्य 10 अंकी WhatsApp नंबर भरा.");return null;}
+if(!$("bioAdultConfirm").checked){
+alert("18 वर्षे किंवा त्यापेक्षा जास्त वयाची खात्री करा.");
+return null;
+}
+
+if(!window.jspdf){
+alert("PDF लायब्ररी लोड झाली नाही. इंटरनेट तपासा.");
+return null;
+}
+
+$("makeBioPdf").disabled=true;
+$("sendBioPdf").disabled=true;
+msg("bioPdfMsg","PDF तयार होत आहे...");
+
+try{
+const photo=await readPhoto(bioPhotoFile);
+
+const canvas=document.createElement("canvas");
+canvas.width=1240;
+canvas.height=1754;
+const ctx=canvas.getContext("2d");
+
+ctx.fillStyle="#fffaf0";
+ctx.fillRect(0,0,1240,1754);
+
+ctx.strokeStyle="#0c4a6e";
+ctx.lineWidth=14;
+ctx.strokeRect(35,35,1170,1684);
+
+ctx.fillStyle="#075985";
+ctx.fillRect(50,50,1140,190);
+
+ctx.fillStyle="#ffffff";
+ctx.textAlign="center";
+ctx.font="bold 58px Arial, sans-serif";
+ctx.fillText("विवाह परिचय",620,135);
+ctx.font="30px Arial, sans-serif";
+ctx.fillText("BIODATA",620,195);
+
+const image=new Image();
+image.src=photo;
+
+await new Promise((resolve,reject)=>{
+image.onload=resolve;
+image.onerror=reject;
+});
+
+const px=850,py=290,pw=300,ph=360;
+ctx.fillStyle="#e0f2fe";
+ctx.fillRect(px-8,py-8,pw+16,ph+16);
+
+const scale=Math.max(pw/image.width,ph/image.height);
+const sw=pw/scale,sh=ph/scale;
+const sx=(image.width-sw)/2;
+const sy=(image.height-sh)/2;
+
+ctx.save();
+ctx.beginPath();
+ctx.rect(px,py,pw,ph);
+ctx.clip();
+ctx.drawImage(image,sx,sy,sw,sh,px,py,pw,ph);
+ctx.restore();
+
+ctx.textAlign="left";
+ctx.fillStyle="#075985";
+ctx.font="bold 42px Arial, sans-serif";
+ctx.fillText(d.name,100,340,700);
+
+const fields=[
+["जन्मतारीख",d.dob],
+["उंची",d.height],
+["शिक्षण",d.education],
+["नोकरी / व्यवसाय",d.job],
+["जात",d.caste],
+["पोटजात",d.subcaste],
+["देव",d.dev],
+["गोत्र",d.gotra],
+["गाव",d.village],
+["वडिलांचे नाव",d.father],
+["आईचे नाव",d.mother],
+["भाऊ / बहीण",d.siblings],
+["रक्तगट",d.blood]
+].filter(item=>item[1]);
+
+let y=430;
+
+for(const [label,value] of fields){
+if(y>1390)break;
+
+ctx.fillStyle="#075985";
+ctx.font="bold 27px Arial, sans-serif";
+ctx.fillText(label+" :",100,y);
+
+ctx.fillStyle="#172554";
+ctx.font="27px Arial, sans-serif";
+ctx.fillText(String(value),390,y,420);
+
+y+=72;
+}
+
+if(d.extra&&y<1450){
+y+=15;
+ctx.fillStyle="#075985";
+ctx.font="bold 30px Arial, sans-serif";
+ctx.fillText("इतर माहिती :",100,y);
+y+=50;
+ctx.fillStyle="#172554";
+ctx.font="26px Arial, sans-serif";
+drawWrappedText(ctx,d.extra,100,y,1030,42);
+}
+
+ctx.fillStyle="#075985";
+ctx.fillRect(50,1580,1140,100);
+ctx.fillStyle="#ffffff";
+ctx.textAlign="center";
+ctx.font="bold 30px Arial, sans-serif";
+ctx.fillText("सेवा कॉम्पुटर नेरड | WhatsApp: 9623557142",620,1640);
+
+const imageData=canvas.toDataURL("image/jpeg",0.94);
+
+const pdf=new window.jspdf.jsPDF({
+orientation:"portrait",
+unit:"mm",
+format:"a4"
+});
+
+pdf.addImage(imageData,"JPEG",0,0,210,297);
+
+const blob=pdf.output("blob");
+const safeName=d.name.replace(/[^\w\u0900-\u097F-]/g,"-");
+
+bioPdfFile=new File(
+[blob],
+"Biodata-"+(safeName||"Customer")+".pdf",
+{type:"application/pdf"}
+);
+
+msg("bioPdfMsg","PDF तयार झाला आहे. आता WhatsApp वर पाठवू शकता.");
+return bioPdfFile;
+
+}catch(e){
+console.error(e);
+alert("PDF तयार झाला नाही: "+e.message);
+msg("bioPdfMsg","PDF तयार करताना अडचण आली.");
+return null;
+
+}finally{
+$("makeBioPdf").disabled=false;
+$("sendBioPdf").disabled=false;
+}
+}
+
+$("makeBioPdf").addEventListener("click",async()=>{
+const file=await createBioPdf();
+if(file){
+const url=URL.createObjectURL(file);
+const a=document.createElement("a");
+a.href=url;
+a.download=file.name;
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+});
+
+$("sendBioPdf").addEventListener("click",async()=>{
+let file=bioPdfFile;
+
+if(!file)file=await createBioPdf();
+if(!file)return;
+
+const d=getBioData();
+
+try{
+if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+await navigator.share({
+title:"बायोडाटा PDF",
+text:"नमस्कार "+d.name+" जी, आपला बायोडाटा PDF.",
+files:[file]
+});
+msg("bioPdfMsg","Share शीट उघडली. WhatsApp निवडून ग्राहकाला पाठवा.");
+}else{
+const url=URL.createObjectURL(file);
+const a=document.createElement("a");
+a.href=url;
+a.download=file.name;
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),5000);
+
+const text=encodeURIComponent("नमस्कार "+d.name+" जी, आपला बायोडाटा PDF तयार आहे. कृपया WhatsApp मध्ये PDF जोडून पाठवत आहे.");
+window.open("https://wa.me/91"+d.mobile+"?text="+text,"_blank");
+msg("bioPdfMsg","PDF डाउनलोड झाला. WhatsApp मध्ये PDF जोडून पाठवा.");
+}
+}catch(e){
+if(e.name!=="AbortError")alert("Share करताना अडचण: "+e.message);
+}
 });
 
 // INITIAL CALCULATION
