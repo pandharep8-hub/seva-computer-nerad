@@ -3,21 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>विवाह बायोडाटा | Seva Computer Nerad</title>
+<meta name="theme-color" content="#7e22ce">
+<title>विवाह बायोडाटा</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f1f5f9;color:#172554;font-family:Arial,sans-serif}
-header{background:linear-gradient(135deg,#7e22ce,#db2777);color:white;text-align:center;padding:22px 12px}
-header h2{margin:0}
-.container{max-width:750px;margin:auto;padding:14px}
-.card{background:white;padding:16px;border-radius:15px;margin:14px 0;box-shadow:0 4px 15px #0001}
+header{background:linear-gradient(135deg,#7e22ce,#db2777);color:white;text-align:center;padding:18px 12px}
+header h2{margin:0;font-size:21px}
+.container{max-width:750px;margin:auto;padding:12px}
+.card{background:white;padding:16px;border-radius:15px;margin:13px 0;box-shadow:0 4px 15px #0001}
 input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #cbd5e1;border-radius:9px;font-size:15px}
 label{display:block;margin-top:10px;font-weight:bold}
 button{border:0;padding:13px 18px;border-radius:10px;background:#9333ea;color:white;font-weight:bold;font-size:15px;width:100%;margin-top:12px}
 .designs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.design{border:2px solid #ddd;border-radius:12px;padding:10px;text-align:center;cursor:pointer;min-height:120px}
+.design{border:2px solid #ddd;border-radius:12px;padding:10px;text-align:center;cursor:pointer;min-height:110px}
 .design.active{border:3px solid #9333ea;background:#faf5ff}
-.sample{height:65px;border-radius:8px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:bold}
+.sample{height:65px;border-radius:8px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:bold}
 .d1{background:#fff1f2;color:#be123c}
 .d2{background:#fef3c7;color:#92400e}
 .d3{background:#dcfce7;color:#166534}
@@ -28,18 +30,21 @@ button{border:0;padding:13px 18px;border-radius:10px;background:#9333ea;color:wh
 .d8{background:#ecfccb;color:#3f6212}
 .d9{background:#f3e8ff;color:#6b21a8}
 .d10{background:#e0f2fe;color:#075985}
-.small{font-size:13px;color:#64748b;line-height:1.5}
+.small{font-size:13px;color:#64748b;line-height:1.6}
 #photoPreview{max-width:130px;max-height:150px;display:none;margin:10px auto;border-radius:10px}
 .notice{background:#fff7ed;padding:12px;border-radius:10px;color:#9a3412}
+.success{color:#166534;font-weight:bold}
 </style>
 </head>
+
 <body>
 <header>
-<h2>सेवा कॉम्पुटर नेरड</h2>
-<p>विवाह बायोडाटा सेवा</p>
+<h2>विवाह बायोडाटा सेवा</h2>
+<p>बायोडाटा अर्ज</p>
 </header>
 
 <div class="container">
+
 <div class="card">
 <h3>1. भाषा निवडा</h3>
 <select id="language">
@@ -62,17 +67,19 @@ button{border:0;padding:13px 18px;border-radius:10px;background:#9333ea;color:wh
 <div class="design" data-id="9"><div class="sample d9">॥ मंगलम् ॥</div>डिझाइन 9</div>
 <div class="design" data-id="10"><div class="sample d10">विवाह परिचय</div>डिझाइन 10</div>
 </div>
-<p class="small">ही डिझाइन निवडीची नमुना कार्डे आहेत. अंतिम PDF Admin तयार करेल.</p>
+<p class="small">तुम्हाला आवडलेले डिझाइन निवडा. Admin ला तुमची निवड दिसेल.</p>
 </div>
 
 <div class="card">
 <h3>3. वैयक्तिक माहिती</h3>
+
 <label>पूर्ण नाव</label>
-<input id="name" required placeholder="पूर्ण नाव">
+<input id="name" placeholder="पूर्ण नाव">
 
 <label>वधू / वर</label>
 <select id="person">
-<option>वर</option><option>वधू</option>
+<option value="वर">वर</option>
+<option value="वधू">वधू</option>
 </select>
 
 <label>जन्मतारीख</label>
@@ -107,7 +114,7 @@ button{border:0;padding:13px 18px;border-radius:10px;background:#9333ea;color:wh
 <label>जात / पोटजात</label>
 <input id="subcaste" placeholder="जात / पोटजात">
 
-<label>गोत्र (लागू असल्यास)</label>
+<label>गोत्र</label>
 <input id="gotra" placeholder="गोत्र">
 
 <label>रक्तगट</label>
@@ -121,19 +128,40 @@ button{border:0;padding:13px 18px;border-radius:10px;background:#9333ea;color:wh
 
 <label>आईचे नाव</label>
 <input id="mother" placeholder="आईचे पूर्ण नाव">
+</div>
 
-<label>भावंडांची माहिती</label>
-<textarea id="siblings" placeholder="भाऊ, बहीण व त्यांची माहिती"></textarea>
+<div class="card">
+<h3>4. भाऊ-बहीण माहिती</h3>
+
+<label>भाऊ किती?</label>
+<input id="brothers" type="number" min="0" max="30" value="0">
+
+<label>बहिणी किती?</label>
+<input id="sisters" type="number" min="0" max="30" value="0">
+
+<label>भाऊ-बहीणींची नावे व सविस्तर माहिती</label>
+<textarea id="siblings" rows="5" placeholder="भाऊ 1 - नाव, शिक्षण, व्यवसाय, विवाह स्थिती
+भाऊ 2 - नाव, शिक्षण, व्यवसाय, विवाह स्थिती
+बहीण 1 - नाव, शिक्षण, व्यवसाय, विवाह स्थिती"></textarea>
+
+<label>मामेकुळ</label>
+<textarea id="mamekul" placeholder="मामेकुळाची माहिती"></textarea>
+
+<label>इतर कुटुंब माहिती</label>
+<textarea id="familyOther" placeholder="कुटुंबातील इतर माहिती"></textarea>
 
 <label>नाते / संदर्भ</label>
 <select id="relation">
 <option value="">निवडा</option>
 <option>बहीण</option>
 <option>भाऊ</option>
-<option>मामकुळ</option>
+<option>मामेकुळ</option>
 <option>इतर</option>
 </select>
+</div>
 
+<div class="card">
+<h3>5. संपर्क माहिती</h3>
 <label>मोबाईल नंबर</label>
 <input id="mobile" type="tel" maxlength="10" placeholder="10 अंकी मोबाईल नंबर">
 
@@ -142,13 +170,14 @@ button{border:0;padding:13px 18px;border-radius:10px;background:#9333ea;color:wh
 </div>
 
 <div class="card">
-<h3>4. फोटो निवडा</h3>
+<h3>6. फोटो निवडा</h3>
 <input type="file" id="photo" accept="image/*">
 <img id="photoPreview" alt="फोटो Preview">
+<p class="small">फोटो Firebase मध्ये सेव्ह होणार नाही. तो WhatsApp द्वारे Admin कडे पाठवायचा आहे.</p>
 </div>
 
 <div class="card">
-<h3>5. बायोडाटा शुल्क</h3>
+<h3>7. बायोडाटा शुल्क</h3>
 <select id="price">
 <option value="20">₹20</option>
 <option value="30">₹30</option>
@@ -156,100 +185,158 @@ button{border:0;padding:13px 18px;border-radius:10px;background:#9333ea;color:wh
 <option value="50">₹50</option>
 <option value="60">₹60</option>
 </select>
-<p class="small">निवडलेले डिझाइन आणि माहिती Admin कडे पाठवली जाईल. PDF Admin तयार करून WhatsApp वर पाठवेल.</p>
 </div>
 
 <div class="card">
 <div class="notice">
-<strong>वयाची अट:</strong> ही विवाह बायोडाटा सेवा फक्त 18 वर्षे किंवा त्याहून अधिक वयाच्या व्यक्तींसाठी आहे.
+<strong>वयाची अट:</strong> ही सेवा फक्त 18 वर्षे किंवा त्याहून अधिक वयाच्या व्यक्तींसाठी आहे.
 </div>
+
 <label><input type="checkbox" id="adult" style="width:auto"> मी 18 वर्षे किंवा त्याहून अधिक वयाचा/वयाची आहे.</label>
-<label><input type="checkbox" id="consent" style="width:auto"> माझी माहिती व फोटो सेवा तयार करण्यासाठी Seva Computer Nerad ला पाठवण्यास माझी संमती आहे.</label>
-<button id="send">माहिती व फोटो WhatsApp वर पाठवा</button>
+
+<label><input type="checkbox" id="consent" style="width:auto"> माझी माहिती सेवा तयार करण्यासाठी Admin कडे पाठवण्यास माझी संमती आहे.</label>
+
+<button id="send">बायोडाटा अर्ज सबमिट करा</button>
 <p id="status" class="small"></p>
 </div>
+
 </div>
 
-<script>
-let selectedDesign="1";
+<script type="module">
+import {db} from "./firebase-config.js";
+import {
+collection,addDoc,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
 const $=id=>document.getElementById(id);
+let selectedDesign="1";
+let savedApplicationId="";
 
 document.querySelectorAll(".design").forEach(el=>{
- el.addEventListener("click",()=>{
-  document.querySelectorAll(".design").forEach(x=>x.classList.remove("active"));
-  el.classList.add("active");
-  selectedDesign=el.dataset.id;
- });
+el.addEventListener("click",()=>{
+document.querySelectorAll(".design").forEach(x=>x.classList.remove("active"));
+el.classList.add("active");
+selectedDesign=el.dataset.id;
+});
 });
 
 $("caste").addEventListener("change",()=>{
- $("devaBox").style.display=$("caste").value==="ST"?"block":"none";
+$("devaBox").style.display=$("caste").value==="ST"?"block":"none";
 });
 
 $("photo").addEventListener("change",()=>{
- const f=$("photo").files[0];
- if(!f)return;
- if(!f.type.startsWith("image/")||f.size>8*1024*1024){
-  alert("8 MB पेक्षा कमी आकाराचा फोटो निवडा.");
-  $("photo").value="";
-  return;
- }
- $("photoPreview").src=URL.createObjectURL(f);
- $("photoPreview").style.display="block";
+const f=$("photo").files[0];
+if(!f)return;
+
+if(!f.type.startsWith("image/")||f.size>8*1024*1024){
+alert("योग्य फोटो निवडा. 8 MB पेक्षा कमी असावा.");
+$("photo").value="";
+return;
+}
+
+$("photoPreview").src=URL.createObjectURL(f);
+$("photoPreview").style.display="block";
 });
 
+function getData(){
+return {
+name:$("name").value.trim(),
+person:$("person").value,
+language:$("language").value,
+dob:$("dob").value,
+height:$("height").value.trim(),
+education:$("education").value.trim(),
+job:$("job").value.trim(),
+caste:$("caste").value,
+dev:$("caste").value==="ST"?$("deva").value.trim():"",
+subcaste:$("subcaste").value.trim(),
+gotra:$("gotra").value.trim(),
+blood:$("blood").value.trim(),
+village:$("village").value.trim(),
+father:$("father").value.trim(),
+mother:$("mother").value.trim(),
+brothers:Number($("brothers").value||0),
+sisters:Number($("sisters").value||0),
+siblings:$("siblings").value.trim(),
+mamekul:$("mamekul").value.trim(),
+familyOther:$("familyOther").value.trim(),
+relation:$("relation").value,
+mobile:$("mobile").value.replace(/\D/g,""),
+extra:$("extra").value.trim(),
+design:selectedDesign,
+price:Number($("price").value),
+status:"new",
+createdAt:serverTimestamp()
+};
+}
+
 $("send").addEventListener("click",async()=>{
- const name=$("name").value.trim();
- const mobile=$("mobile").value.replace(/\D/g,"");
- const photo=$("photo").files[0];
+const photo=$("photo").files[0];
+const data=getData();
 
- if(!name||mobile.length!==10||!photo){
-  alert("नाव, मोबाईल नंबर आणि फोटो भरा.");
-  return;
- }
- if(!$("adult").checked){
-  alert("ही सेवा फक्त 18 वर्षांवरील व्यक्तींसाठी आहे.");
-  return;
- }
- if(!$("consent").checked){
-  alert("माहिती पाठवण्यासाठी संमती द्या.");
-  return;
- }
+if(!data.name||data.mobile.length!==10){
+alert("पूर्ण नाव आणि योग्य 10 अंकी मोबाईल नंबर भरा.");
+return;
+}
+if(!$("adult").checked){
+alert("ही सेवा फक्त 18 वर्षांवरील व्यक्तींसाठी आहे.");
+return;
+}
+if(!$("consent").checked){
+alert("माहिती पाठवण्यासाठी संमती द्या.");
+return;
+}
+if(!photo){
+alert("फोटो निवडा.");
+return;
+}
+if(data.brothers<0||data.sisters<0||data.brothers>30||data.sisters>30){
+alert("भाऊ-बहीणींची संख्या तपासा.");
+return;
+}
 
- const fields=[
- ["नाव",name],["वधू/वर",$("person").value],
- ["भाषा",$("language").value],["जन्मतारीख",$("dob").value],
- ["उंची",$("height").value],["शिक्षण",$("education").value],
- ["व्यवसाय",$("job").value],["जात प्रवर्ग",$("caste").value],
- ["देव",$("caste").value==="ST"?$("deva").value:""],
- ["जात/पोटजात",$("subcaste").value],["गोत्र",$("gotra").value],
- ["रक्तगट",$("blood").value],["गाव",$("village").value],
- ["वडील",$("father").value],["आई",$("mother").value],
- ["भावंडे",$("siblings").value],["नाते/संदर्भ",$("relation").value],
- ["मोबाईल",mobile],["अतिरिक्त माहिती",$("extra").value],
- ["डिझाइन नंबर",selectedDesign],["शुल्क","₹"+$("price").value]
- ];
+$("send").disabled=true;
+$("status").textContent="माहिती सेव्ह होत आहे...";
 
- const message="विवाह बायोडाटा अर्ज\nसेवा कॉम्पुटर नेरड\n\n"+
- fields.map(([k,v])=>k+": "+(v||"-")).join("\n")+
- "\n\nकृपया निवडलेल्या डिझाइननुसार PDF तयार करून द्या.";
+try{
+const docRef=await addDoc(collection(db,"biodataApplications"),data);
+savedApplicationId=docRef.id;
 
- try{
-  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[photo]})){
-   await navigator.share({
-    title:"विवाह बायोडाटा अर्ज",
-    text:message,
-    files:[photo]
-   });
-   $("status").textContent="Share शीट उघडली. WhatsApp निवडून अर्ज पाठवा.";
-  }else{
-   const url="https://wa.me/919623557142?text="+encodeURIComponent(message);
-   window.open(url,"_blank");
-   $("status").textContent="WhatsApp उघडले. फोटो स्वतः Attach करून पाठवा.";
-  }
- }catch(e){
-  if(e.name!=="AbortError")alert("पाठवताना अडचण आली. पुन्हा प्रयत्न करा.");
- }
+const message=
+"नवीन विवाह बायोडाटा अर्ज\n"+
+"अर्ज क्रमांक: "+docRef.id+
+"\nनाव: "+data.name+
+"\nमोबाईल: "+data.mobile+
+"\nनिवडलेले डिझाइन: "+data.design+
+"\n\nकृपया हा फोटो या अर्जासाठी वापरा.";
+
+try{
+if(navigator.share&&navigator.canShare&&navigator.canShare({files:[photo]})){
+await navigator.share({
+title:"बायोडाटा फोटो",
+text:message,
+files:[photo]
+});
+$("status").textContent="माहिती सेव्ह झाली. Share शीटमधून WhatsApp निवडून फोटो पाठवा. अर्ज क्रमांक: "+docRef.id;
+}else{
+window.open("https://wa.me/919623557142?text="+encodeURIComponent(message),"_blank");
+$("status").textContent="माहिती सेव्ह झाली. WhatsApp मध्ये फोटो Attach करून पाठवा. अर्ज क्रमांक: "+docRef.id;
+}
+}catch(shareError){
+if(shareError.name==="AbortError"){
+$("status").textContent="माहिती सेव्ह झाली. फोटो पाठवणे बाकी आहे. अर्ज क्रमांक: "+docRef.id;
+}else{
+$("status").textContent="माहिती सेव्ह झाली; फोटो WhatsApp वर स्वतंत्रपणे पाठवा. अर्ज क्रमांक: "+docRef.id;
+}
+}
+
+}catch(e){
+console.error(e);
+$("status").textContent="माहिती सेव्ह झाली नाही: "+e.message;
+alert("Firebase मध्ये माहिती सेव्ह झाली नाही. Firestore Rules तपासा.");
+}finally{
+$("send").disabled=false;
+}
 });
 </script>
 </body>
