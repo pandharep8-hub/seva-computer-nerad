@@ -4,299 +4,177 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#075985">
-<title>Seva Computer Nerad | शोधा जोडी</title>
+<title>Seva Computer Nerad</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#e0f2fe,#fdf2f8);color:#172554}
-header{background:linear-gradient(120deg,#075985,#7c3aed);color:white;text-align:center;padding:25px 12px}
-header h1{margin:0;font-size:27px}
-header p{margin:8px 0 0}
-.container{max-width:850px;margin:20px auto;padding:15px}
-.card{background:white;padding:20px;border-radius:18px;box-shadow:0 8px 25px #0002;margin-bottom:18px}
-h2{color:#075985;margin-top:0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-label{font-weight:bold;font-size:14px;display:block;margin:10px 0 5px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;background:#fff}
-textarea{min-height:85px}
-button{border:0;border-radius:10px;padding:13px 18px;background:#075985;color:white;font-size:16px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.6}
-.full{width:100%;margin-top:18px}
-.designs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.design{border:2px solid #cbd5e1;padding:13px;border-radius:12px;text-align:center;cursor:pointer}
-.design.selected{border-color:#7c3aed;background:#f3e8ff}
-.note{font-size:13px;color:#475569;line-height:1.6}
-#message{font-weight:bold;margin-top:12px}
-footer{text-align:center;padding:20px;color:#475569}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.container{padding:10px}.card{padding:15px}}
+body{margin:0;font-family:Arial,sans-serif;background:#f0f5fc;color:#172554}
+header{background:linear-gradient(135deg,#063970,#0786b7);color:white;padding:24px 15px;text-align:center}
+header h1{font-size:25px;margin:5px}
+header p{margin:7px}
+.contact{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.contact a{color:white;text-decoration:none;background:#ffffff25;padding:9px 14px;border-radius:20px}
+.container{max-width:1000px;margin:auto;padding:15px}
+.banner{background:linear-gradient(120deg,#dbeafe,#e0f2fe);border-radius:18px;padding:20px;margin:15px 0;text-align:center}
+.banner h2{color:#075985}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.service{background:white;border-radius:17px;padding:20px 10px;text-align:center;box-shadow:0 5px 15px #00000012;border:1px solid #e2e8f0;cursor:pointer}
+.service:active{transform:scale(.97)}
+.symbol{font-size:37px;margin-bottom:9px}
+.service h3{font-size:16px;margin:5px 0;color:#075985}
+.service p{font-size:12px;color:#64748b;margin:5px}
+#details{display:none;background:white;padding:18px;margin-top:18px;border-radius:17px;box-shadow:0 5px 18px #00000012}
+.item{border-bottom:1px solid #e2e8f0;padding:12px 0}
+.price{color:#087e43;font-weight:bold}
+button{background:#075985;color:white;border:0;padding:12px 17px;border-radius:9px;font-weight:bold;cursor:pointer}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #cbd5e1;border-radius:8px}
+footer{text-align:center;background:#082f49;color:white;padding:22px;margin-top:25px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
 
 <header>
-<h1>🌸 Seva Computer Nerad 🌸</h1>
-<p>शोधा जोडी | विवाह परिचय सेवा</p>
-<p>आपला Biodata स्वतः तयार करा</p>
+<h1>सेवा कॉम्प्युटर नेरड</h1>
+<p>आपल्या गावातील सर्व डिजिटल सेवा एकाच ठिकाणी</p>
+<div class="contact">
+<a href="https://wa.me/919623557142">WhatsApp: 9623557142</a>
+<a href="https://pandharep8-hub.github.io/seva-computer-nerad/">Website</a>
+</div>
 </header>
 
 <div class="container">
-<form id="bioForm">
-
-<div class="card">
-<h2>👤 वैयक्तिक माहिती</h2>
-<div class="grid">
-<div>
-<label>वधू / वर</label>
-<select id="gender" required>
-<option value="">निवडा</option>
-<option>वर</option>
-<option>वधू</option>
-</select>
-</div>
-<div>
-<label>पूर्ण नाव</label>
-<input id="name" required placeholder="पूर्ण नाव">
-</div>
-<div>
-<label>जन्मतारीख</label>
-<input id="dob" type="date" required>
-</div>
-<div>
-<label>वय</label>
-<input id="age" type="number" min="18" max="100" required placeholder="वय">
-</div>
-<div>
-<label>उंची</label>
-<input id="height" placeholder="उदा. 5 फूट 6 इंच">
-</div>
-<div>
-<label>शिक्षण</label>
-<input id="education" placeholder="शिक्षण">
-</div>
-<div>
-<label>व्यवसाय</label>
-<input id="occupation" placeholder="व्यवसाय">
-</div>
-<div>
-<label>उत्पन्न (ऐच्छिक)</label>
-<input id="income" placeholder="मासिक / वार्षिक">
-</div>
-</div>
+<div class="banner">
+<h2>आपले स्वागत आहे!</h2>
+<p>सरकारी योजना, कार्ड, रिचार्ज, Resume आणि Bio-data सेवा उपलब्ध.</p>
+<p><b>कागदपत्रे WhatsApp वर पाठवा.</b></p>
 </div>
 
-<div class="card">
-<h2>🏡 कुटुंबाची माहिती</h2>
+<h2>आमच्या सेवा निवडा</h2>
 <div class="grid">
-<div>
-<label>वडिलांचे नाव</label>
-<input id="father">
-</div>
-<div>
-<label>आईचे नाव</label>
-<input id="mother">
-</div>
-<div>
-<label>भाऊ किती?</label>
-<input id="brothers" type="number" min="0" value="0">
-</div>
-<div>
-<label>बहिणी किती?</label>
-<input id="sisters" type="number" min="0" value="0">
-</div>
-<div>
-<label>मूळ गाव</label>
-<input id="village">
-</div>
-<div>
-<label>तालुका</label>
-<input id="taluka">
-</div>
-<div>
-<label>जिल्हा</label>
-<input id="district">
-</div>
-<div>
-<label>कुटुंबाविषयी माहिती</label>
-<input id="family">
-</div>
-</div>
+<div class="service" onclick="show('महिला योजना')"><div class="symbol">👩</div><h3>महिला योजना</h3><p>महिलांसाठी योजना व फॉर्म</p></div>
+<div class="service" onclick="show('शेतकरी योजना')"><div class="symbol">🌾</div><h3>शेतकरी योजना</h3><p>शेतकऱ्यांसाठी सेवा</p></div>
+<div class="service" onclick="show('विद्यार्थी योजना')"><div class="symbol">🎓</div><h3>विद्यार्थी योजना</h3><p>शिष्यवृत्ती व फॉर्म</p></div>
+<div class="service" onclick="show('सर्व कार्ड')"><div class="symbol">🪪</div><h3>सर्व कार्ड</h3><p>विविध कार्ड सेवा</p></div>
+<div class="service" onclick="show('Recharge & Bill')"><div class="symbol">📱</div><h3>Recharge & Bill</h3><p>मोबाईल व वीज बिल</p></div>
+<div class="service" onclick="show('Bio-data')"><div class="symbol">📄</div><h3>Bio-data</h3><p>20 आकर्षक डिझाइन्स</p></div>
+<div class="service" onclick="show('Resume')"><div class="symbol">💼</div><h3>Resume</h3><p>20 आकर्षक डिझाइन्स</p></div>
+<div class="service" onclick="show('इतर डिजिटल सेवा')"><div class="symbol">🖨️</div><h3>इतर डिजिटल सेवा</h3><p>Xerox, Print, Lamination</p></div>
 </div>
 
-<div class="card">
-<h2>📋 इतर माहिती</h2>
-<div class="grid">
-<div>
-<label>धर्म (ऐच्छिक)</label>
-<input id="religion">
-</div>
-<div>
-<label>जात / प्रवर्ग (ऐच्छिक)</label>
-<input id="caste">
-</div>
-<div>
-<label>गोत्र / देवक (ऐच्छिक)</label>
-<input id="devak">
-</div>
-<div>
-<label>मामेकुळ (ऐच्छिक)</label>
-<input id="mamakul">
-</div>
-</div>
-<label>अपेक्षित जोडीदाराविषयी माहिती</label>
-<textarea id="expectation" placeholder="अपेक्षा लिहा"></textarea>
-</div>
-
-<div class="card">
-<h2>📞 संपर्क माहिती</h2>
-<div class="grid">
-<div>
+<div id="details">
+<button onclick="closeDetails()">← मागे जा</button>
+<h2 id="heading"></h2>
+<div id="list"></div>
+<h3>सेवेसाठी अर्ज करा</h3>
+<form id="requestForm" onsubmit="sendRequest(event)">
+<label>ग्राहकाचे नाव</label>
+<input id="customer" required>
 <label>मोबाईल नंबर</label>
-<input id="mobile" type="tel" maxlength="10" required placeholder="10 अंकी मोबाईल नंबर">
-</div>
-<div>
-<label>WhatsApp नंबर (ऐच्छिक)</label>
-<input id="whatsapp" type="tel" maxlength="10">
-</div>
-</div>
-<label>फोटो निवडा (ऐच्छिक)</label>
-<input id="photo" type="file" accept="image/*">
-<p class="note">फक्त स्वतःचा किंवा संबंधित व्यक्तीच्या संमतीने दिलेला फोटो अपलोड करा.</p>
-</div>
-
-<div class="card">
-<h2>🎨 Biodata डिझाईन निवडा</h2>
-<p class="note">प्रत्येक डिझाईनची किंमत ₹20 ते ₹60 दरम्यान आहे. अंतिम PDF Admin तयार करून देईल.</p>
-<div class="designs" id="designList"></div>
-<input type="hidden" id="design" required>
-</div>
-
-<div class="card">
-<label>
-<input type="checkbox" id="consent" required style="width:auto">
-मी दिलेली माहिती योग्य असून ती Biodata तयार करण्यासाठी वापरण्यास संमती देतो / देते.
-</label>
-<button class="full" id="submitBtn" type="submit">माहिती Admin कडे पाठवा</button>
-<p id="message"></p>
-</div>
-
+<input id="phone" type="tel" required>
+<label>गाव</label>
+<input id="village" required>
+<label>कागदपत्रांची माहिती</label>
+<textarea id="documents" placeholder="आवश्यक कागदपत्रांची माहिती"></textarea>
+<button type="submit">WhatsApp वर अर्ज पाठवा</button>
 </form>
 </div>
 
+<div class="banner">
+<h3>घरपोच सेवा उपलब्ध</h3>
+<p>नेरड ₹20 | पुरड ₹20 | इतर गाव ₹10 प्रति किलोमीटर</p>
+<p>UPI QR आणि रोख पेमेंट सुविधा नियोजित</p>
+</div>
+</div>
+
 <footer>
-<strong>Seva Computer Nerad</strong><br>
-WhatsApp: 9623557142
+<h3>सेवा कॉम्प्युटर नेरड</h3>
+<p>संपर्क: 9623557142</p>
+<p>आपली सेवा, आमचे कर्तव्य</p>
 </footer>
 
-<script type="module">
-import {db,storage} from "./firebase-config.js";
-import {collection,addDoc,serverTimestamp}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import {ref,uploadBytes,getDownloadURL}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+<script>
+const services={
+"महिला योजना":[
+["महिला शेतकरी प्रमाणपत्र","₹50"],
+["लाडकी बहीण eKYC","₹50"],
+["महिला संबंधित सर्व फॉर्म","₹100 पासून"]],
+"शेतकरी योजना":[
+["PM किसान नवीन नोंदणी","₹200"],
+["नमो शेतकरी नोंदणी","दर विचारावा"],
+["MahaDBT 2.0","₹70"],
+["खरीप पीक विमा","₹100"],
+["रब्बी पीक विमा","₹100"]],
+"विद्यार्थी योजना":[
+["शिष्यवृत्ती फॉर्म","दर विचारावा"],
+["विद्यार्थी संबंधित सर्व योजना","दर विचारावा"]],
+"सर्व कार्ड":[
+["ABHA कार्ड","₹50"],
+["e-Shram कार्ड","₹50"],
+["PAN कार्ड","₹250"],
+["Voting कार्ड","₹100"],
+["Ayushman कार्ड","₹50"],
+["Aadhaar संबंधित सेवा","₹50"],
+["Maha ID कार्ड","₹50"]],
+"Recharge & Bill":[
+["Jio Recharge","प्लॅननुसार"],
+["Vi Recharge","प्लॅननुसार"],
+["BSNL Recharge","प्लॅननुसार"],
+["Airtel Recharge","प्लॅननुसार"],
+["Electricity Bill","बिलानुसार"]],
+"Bio-data":[
+["साधा वैयक्तिक Bio-data","दर विचारावा"],
+["मराठी Bio-data","दर विचारावा"],
+["इंग्रजी Bio-data","दर विचारावा"],
+["फोटोसह Bio-data","दर विचारावा"],
+["20 डिझाइन्स उपलब्ध",""]],
+"Resume":[
+["Fresher Resume","दर विचारावा"],
+["Experienced Resume","दर विचारावा"],
+["मराठी Resume","दर विचारावा"],
+["English Resume","दर विचारावा"],
+["20 डिझाइन्स उपलब्ध",""]],
+"इतर डिजिटल सेवा":[
+["Black & White Xerox","₹5"],
+["Colour Xerox","₹10"],
+["Print","₹10"],
+["Colour Print","₹20"],
+["A4 Lamination","₹30"],
+["ID Card Lamination","₹10"],
+["Passport Photo 12 Copies","₹70"]]
+};
 
-const designs=[
-["Design 1",20],["Design 2",20],["Design 3",30],["Design 4",30],
-["Design 5",30],["Design 6",30],["Design 7",40],["Design 8",40],
-["Design 9",40],["Design 10",40],["Design 11",40],["Design 12",50],
-["Design 13",50],["Design 14",50],["Design 15",50],["Design 16",50],
-["Design 17",60],["Design 18",60],["Design 19",60],["Design 20",60]
-];
-
-const designList=document.getElementById("designList");
-designs.forEach((d,i)=>{
- const div=document.createElement("div");
- div.className="design";
- div.textContent=d[0]+" - ₹"+d[1];
- div.onclick=()=>{
-  document.querySelectorAll(".design").forEach(x=>x.classList.remove("selected"));
-  div.classList.add("selected");
-  document.getElementById("design").value=d[0];
- };
- designList.appendChild(div);
-});
-
-const $=id=>document.getElementById(id);
-$("dob").max=new Date().toISOString().split("T")[0];
-
-$("dob").addEventListener("change",()=>{
- const birth=new Date($("dob").value);
- const today=new Date();
- let age=today.getFullYear()-birth.getFullYear();
- const m=today.getMonth()-birth.getMonth();
- if(m<0||(m===0&&today.getDate()<birth.getDate()))age--;
- $("age").value=age;
-});
-
-$("bioForm").addEventListener("submit",async e=>{
+function show(name){
+ document.getElementById("details").style.display="block";
+ document.getElementById("heading").textContent=name;
+ const list=document.getElementById("list");
+ list.innerHTML="";
+ (services[name]||[]).forEach(s=>{
+  const div=document.createElement("div");
+  div.className="item";
+  const strong=document.createElement("b");
+  strong.textContent=s[0];
+  const price=document.createElement("span");
+  price.className="price";
+  price.textContent=" — "+s[1];
+  div.append(strong,price);
+  list.appendChild(div);
+ });
+ document.getElementById("details").scrollIntoView({behavior:"smooth"});
+}
+function closeDetails(){
+ document.getElementById("details").style.display="none";
+}
+function sendRequest(e){
  e.preventDefault();
- const msg=$("message");
- const btn=$("submitBtn");
- const age=Number($("age").value);
- const mobile=$("mobile").value.trim();
- const design=$("design").value;
-
- if(age<18){msg.textContent="वय किमान 18 वर्षे असणे आवश्यक आहे.";return;}
- if(!/^[0-9]{10}$/.test(mobile)){msg.textContent="योग्य 10 अंकी मोबाईल नंबर भरा.";return;}
- if(!design){msg.textContent="कृपया Biodata डिझाईन निवडा.";return;}
-
- btn.disabled=true;
- msg.textContent="माहिती सेव्ह होत आहे...";
-
- try{
-  let photoURL="";
-  const file=$("photo").files[0];
-
-  if(file){
-   if(file.size>5*1024*1024)throw new Error("फोटो 5 MB पेक्षा कमी असावा.");
-   const safeName=Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-   const fileRef=ref(storage,"biodataPhotos/"+safeName);
-   await uploadBytes(fileRef,file);
-   photoURL=await getDownloadURL(fileRef);
-  }
-
-  const selected=designs.find(d=>d[0]===design);
-
-  const data={
-   gender:$("gender").value,
-   name:$("name").value.trim(),
-   dob:$("dob").value,
-   age,
-   height:$("height").value.trim(),
-   education:$("education").value.trim(),
-   occupation:$("occupation").value.trim(),
-   income:$("income").value.trim(),
-   father:$("father").value.trim(),
-   mother:$("mother").value.trim(),
-   brothers:Number($("brothers").value||0),
-   sisters:Number($("sisters").value||0),
-   village:$("village").value.trim(),
-   taluka:$("taluka").value.trim(),
-   district:$("district").value.trim(),
-   family:$("family").value.trim(),
-   religion:$("religion").value.trim(),
-   caste:$("caste").value.trim(),
-   devak:$("devak").value.trim(),
-   mamakul:$("mamakul").value.trim(),
-   expectation:$("expectation").value.trim(),
-   mobile,
-   whatsapp:$("whatsapp").value.trim(),
-   photoURL,
-   design,
-   price:selected[1],
-   status:"pending",
-   createdAt:serverTimestamp()
-  };
-
-  await addDoc(collection(db,"biodataApplications"),data);
-  msg.textContent="आपली माहिती यशस्वीरीत्या पाठवली आहे. Admin आपल्याशी संपर्क करेल.";
-  $("bioForm").reset();
-  document.querySelectorAll(".design").forEach(x=>x.classList.remove("selected"));
- }catch(err){
-  console.error(err);
-  msg.textContent="त्रुटी: "+err.message;
- }finally{
-  btn.disabled=false;
- }
-});
+ const message=
+ "Seva Computer Nerad अर्ज%0A"+
+ "सेवा: "+document.getElementById("heading").textContent+"%0A"+
+ "नाव: "+document.getElementById("customer").value+"%0A"+
+ "मोबाईल: "+document.getElementById("phone").value+"%0A"+
+ "गाव: "+document.getElementById("village").value+"%0A"+
+ "कागदपत्रे: "+document.getElementById("documents").value;
+ window.open("https://wa.me/919623557142?text="+encodeURIComponent(message),"_blank");
+}
 </script>
 </body>
 </html>
