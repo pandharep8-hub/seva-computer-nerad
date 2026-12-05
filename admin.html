@@ -165,7 +165,8 @@ async function createBioPdf(){
   let c=canvas.getContext("2d"),n=Math.max(1,Math.min(20,Number(d.design)||1)),th=designThemes[n-1];
   c.fillStyle=th[1];c.fillRect(0,0,1240,1754);
   c.strokeStyle=th[0];c.lineWidth=n%3===0?18:10;c.strokeRect(35,35,1170,1684);
-  c.strokeStyle=th[0];c.lineWidth=3;c.strokeRect(55,55,1130,1644);\n  c.save();c.strokeStyle=th[0];c.lineWidth=5;for(let yy=95;yy<1660;yy+=70){c.beginPath();c.arc(78,yy,9,0,Math.PI*2);c.stroke();c.beginPath();c.arc(1162,yy,9,0,Math.PI*2);c.stroke();}c.restore();
+  c.strokeStyle=th[0];c.lineWidth=3;c.strokeRect(55,55,1130,1644);
+  c.save();c.strokeStyle=th[0];c.lineWidth=5;for(let yy=95;yy<1660;yy+=70){c.beginPath();c.arc(78,yy,9,0,Math.PI*2);c.stroke();c.beginPath();c.arc(1162,yy,9,0,Math.PI*2);c.stroke();}c.restore();
   c.fillStyle=th[0];c.fillRect(50,50,1140,n%4===0?210:190);
   c.fillStyle="#fff";c.textAlign="center";c.font="bold 58px Arial";c.fillText("विवाह परिचय",620,135);c.font="30px Arial";c.fillText("BIODATA",620,200);
   const deco=ornaments.find(o=>o[0]===$("bioOrnament").value)||ornaments[0];
