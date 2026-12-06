@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#075985">
 <title>Seva Computer Nerad Admin</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#eef4ff;color:#172554}
@@ -31,11 +32,30 @@ button:disabled{opacity:.5}
 .status{padding:7px 10px;border-radius:8px;background:#eff6ff;margin:5px 0;display:inline-block;font-size:13px}
 section{scroll-margin-top:10px}
 hr{border:0;border-top:1px solid #e2e8f0;margin:18px 0}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}.nav{grid-template-columns:repeat(4,1fr)}}
+.design-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.design{border:2px solid #dbeafe;border-radius:12px;padding:9px;text-align:center;background:#f8fafc}
+.design.selected{border-color:#15803d;background:#f0fdf4}
+.preview{height:115px;border:1px solid #cbd5e1;border-radius:7px;background:white;padding:8px;text-align:left;overflow:hidden}
+.preview .line{height:5px;background:#cbd5e1;margin:7px 0;border-radius:5px}
+.preview .heading{height:13px;width:75%;background:#075985;margin:3px 0 10px;border-radius:3px}
+.preview.simple .heading{background:#334155}
+.preview.simple .line:nth-child(3){width:85%}
+.preview.simple .line:nth-child(4){width:65%}
+.preview.simple .line:nth-child(5){width:90%}
+.design input{width:auto;margin:8px}
+.design-name{font-weight:bold;font-size:14px;margin:7px 0}
+.price{font-weight:bold;color:#075985;font-size:17px}
+.sibling{background:#f8fafc;border:1px solid #dbeafe;border-radius:10px;padding:10px;margin:9px 0}
+.sibling h4{margin:0 0 7px}
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(4,1fr)}
+ .nav{grid-template-columns:repeat(4,1fr)}
+ .design-grid{grid-template-columns:repeat(4,1fr)}
+}
 </style>
 </head>
-<body>
 
+<body>
 <header>
 <h1>🌸 सेवा कॉम्प्युटर नेरड 🌸</h1>
 <p>Admin Management Dashboard</p>
@@ -88,37 +108,28 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:18px 0}
 
 <section id="customers" class="card tab">
 <h2>👥 ग्राहक नोंदणी</h2>
-
 <div class="item">
 <h3 id="customerFormTitle">नवीन ग्राहक नोंदणी</h3>
 <label>ग्राहकाचे पूर्ण नाव</label>
 <input id="custName" placeholder="पूर्ण नाव">
-
 <label>मोबाईल नंबर</label>
 <input id="custMobile" type="tel" maxlength="10" placeholder="10 अंकी मोबाईल नंबर">
-
 <label>गाव निवडा</label>
 <select id="custVillage">
 <option value="">गाव निवडा</option>
-<option>नेरड</option>
-<option>पुराड</option>
-<option>इतर गाव</option>
+<option>नेरड</option><option>पुराड</option><option>इतर गाव</option>
 </select>
-
 <label>पत्ता</label>
-<textarea id="custAddress" placeholder="ग्राहकाचा पूर्ण पत्ता"></textarea>
-
+<textarea id="custAddress"></textarea>
 <label>WhatsApp मेसेज पाठवण्याची परवानगी</label>
 <select id="custConsent">
 <option value="yes">होय, परवानगी आहे</option>
 <option value="no">नाही</option>
 </select>
-
 <button class="green" id="saveCustomer">ग्राहक नोंदणी जतन करा</button>
 <button class="gray hidden" id="cancelCustomerEdit">Edit रद्द करा</button>
 <p id="customerMsg"></p>
 </div>
-
 <hr>
 <h3>नोंदणीकृत ग्राहक</h3>
 <input id="customerSearch" placeholder="नाव किंवा मोबाईल शोधा">
@@ -127,13 +138,18 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:18px 0}
 
 <section id="applications" class="card tab hidden">
 <h2>📋 ग्राहकांचे अर्ज</h2>
-<div id="applicationList">लोड होत आहे...</div>
+<div id="applicationList"></div>
 </section>
 
 <section id="biodata" class="card tab hidden">
 <h2>📄 Biodata विभाग</h2>
 <div class="item">
 <h3>नवीन Biodata तयार करा</h3>
+
+<label>डिझाइन निवडा</label>
+<div id="bioDesigns" class="design-grid"></div>
+<p id="bioSelectedPrice" class="price">डिझाइन निवडा</p>
+
 <label>पूर्ण नाव</label><input id="bioName">
 <label>जन्मतारीख</label><input id="bioDob" type="date">
 <label>जन्म वेळ</label><input id="bioBirthTime">
@@ -146,13 +162,25 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:18px 0}
 <label>वार्षिक उत्पन्न</label><input id="bioIncome">
 <label>वडिलांचे नाव</label><input id="bioFather">
 <label>आईचे नाव</label><input id="bioMother">
-<label>भाऊ / बहीण माहिती</label><textarea id="bioSiblings"></textarea>
+
+<hr>
+<h3>भावांची माहिती</h3>
+<div id="brothersList"></div>
+<button type="button" class="green" id="addBrother">+ भाऊ जोडा</button>
+
+<hr>
+<h3>बहिणींची माहिती</h3>
+<div id="sistersList"></div>
+<button type="button" class="green" id="addSister">+ बहीण जोडा</button>
+
 <label>पत्ता</label><textarea id="bioAddress"></textarea>
 <label>मोबाईल</label><input id="bioMobile">
 <label>इतर माहिती</label><textarea id="bioOther"></textarea>
+
 <button class="green" id="saveBio">Biodata जतन करा</button>
 <button class="gray" id="clearBio">फॉर्म रिकामा करा</button>
 </div>
+
 <h3>ग्राहकांचे Biodata अर्ज</h3>
 <div id="biodataList"></div>
 <hr>
@@ -164,6 +192,11 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:18px 0}
 <h2>💼 Resume विभाग</h2>
 <div class="item">
 <h3>नवीन Resume तयार करा</h3>
+
+<label>साधे Resume डिझाइन निवडा</label>
+<div id="resumeDesigns" class="design-grid"></div>
+<p id="resumeSelectedPrice" class="price">डिझाइन निवडा</p>
+
 <label>पूर्ण नाव</label><input id="resName">
 <label>मोबाईल</label><input id="resMobile">
 <label>Email</label><input id="resEmail" type="email">
@@ -174,6 +207,7 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:18px 0}
 <label>कौशल्ये</label><textarea id="resSkills"></textarea>
 <label>भाषा</label><input id="resLanguages">
 <label>जन्मतारीख</label><input id="resDob" type="date">
+
 <button class="green" id="saveResume">Resume जतन करा</button>
 <button class="gray" id="clearResume">फॉर्म रिकामा करा</button>
 </div>
@@ -209,7 +243,6 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:18px 0}
 <p>एकूण जमा: <b id="reportIncome">₹0</b></p>
 <p>एकूण खर्च: <b id="reportExpense">₹0</b></p>
 <p>शिल्लक: <b id="reportBalance">₹0</b></p>
-<p class="small">हा रिपोर्ट Admin Panel मधील पेमेंट व खर्च नोंदींवर आधारित आहे.</p>
 </section>
 
 </div>
@@ -217,11 +250,9 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:18px 0}
 
 <script type="module">
 import {auth,db} from "./firebase-config.js";
-
 import {
  signInWithEmailAndPassword,onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
 import {
  collection,getDocs,addDoc,doc,updateDoc,deleteDoc,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -229,10 +260,24 @@ import {
 const ADMIN="pandharep8@gmail.com";
 const APP_LINK="https://pandharep8-hub.github.io/seva-computer-nerad/";
 const CONTACT="9623557142";
-
 const $=id=>document.getElementById(id);
-let customers=[],payments=[],expenses=[];
-let editingCustomerId=null;
+
+let customers=[],payments=[],expenses=[],editingCustomerId=null;
+let selectedBioDesign=null,selectedResumeDesign=null;
+let brothers=[],sisters=[];
+
+const bioDesignData=[
+ ["Biodata 01",20],["Biodata 02",20],["Biodata 03",30],["Biodata 04",30],
+ ["Biodata 05",40],["Biodata 06",40],["Biodata 07",40],["Biodata 08",40],
+ ["Biodata 09",50],["Biodata 10",50],["Biodata 11",30],["Biodata 12",30],
+ ["Biodata 13",40],["Biodata 14",40],["Biodata 15",50],["Biodata 16",20],
+ ["Biodata 17",30],["Biodata 18",40],["Biodata 19",50],["Biodata 20",50]
+];
+const resumeDesignData=[
+ ["Resume 01",50],["Resume 02",60],["Resume 03",70],["Resume 04",80],
+ ["Resume 05",90],["Resume 06",60],["Resume 07",70],["Resume 08",80],
+ ["Resume 09",90],["Resume 10",100]
+];
 
 function safe(v){
  return String(v??"").replace(/[&<>"']/g,c=>({
@@ -259,21 +304,17 @@ window.openTab=id=>{
 };
 
 $("loginBtn").onclick=async()=>{
- const email=getVal("email").toLowerCase();
- const password=$("password").value;
+ const email=getVal("email").toLowerCase(),password=$("password").value;
  if(!email||!password){$("loginMsg").textContent="Gmail आणि Password भरा.";return}
  $("loginBtn").disabled=true;
- $("loginMsg").textContent="Login होत आहे...";
  try{
   const r=await signInWithEmailAndPassword(auth,email,password);
   if(r.user.email?.toLowerCase()!==ADMIN){
-   await signOut(auth);
-   $("loginMsg").textContent="हा Admin Gmail नाही.";
+   await signOut(auth);$("loginMsg").textContent="हा Admin Gmail नाही.";
   }
  }catch(e){$("loginMsg").textContent="Login त्रुटी: "+e.message}
  finally{$("loginBtn").disabled=false}
 };
-
 $("logoutBtn").onclick=()=>signOut(auth);
 $("refreshBtn").onclick=loadAll;
 
@@ -294,7 +335,83 @@ async function readCollection(name){
  return s.docs.map(d=>({id:d.id,...d.data()}));
 }
 
-/* ग्राहक नोंदणी आणि Edit */
+/* डिझाइन कार्ड तयार करणे */
+function renderDesigns(target,data,type){
+ const box=$(target);box.innerHTML="";
+ data.forEach((item,index)=>{
+  const [name,price]=item;
+  const card=document.createElement("div");
+  card.className="design";
+  card.innerHTML=`
+   <div class="preview ${type==="resume"?"simple":""}">
+    <div class="heading"></div>
+    <div class="line" style="width:95%"></div>
+    <div class="line" style="width:75%"></div>
+    <div class="line" style="width:88%"></div>
+    <div class="line" style="width:60%"></div>
+    <div class="line" style="width:82%"></div>
+   </div>
+   <div class="design-name">${name}</div>
+   <div class="price">${money(price)}</div>
+   <label><input type="radio" name="${type}Design" value="${index}"> निवडा</label>`;
+  const radio=card.querySelector("input");
+  radio.onchange=()=>{
+   box.querySelectorAll(".design").forEach(x=>x.classList.remove("selected"));
+   card.classList.add("selected");
+   if(type==="bio"){
+    selectedBioDesign={name,price};
+    $("bioSelectedPrice").textContent=name+" - "+money(price);
+   }else{
+    selectedResumeDesign={name,price};
+    $("resumeSelectedPrice").textContent=name+" - "+money(price);
+   }
+  };
+  box.appendChild(card);
+ });
+}
+renderDesigns("bioDesigns",bioDesignData,"bio");
+renderDesigns("resumeDesigns",resumeDesignData,"resume");
+
+/* भाऊ-बहिणींसाठी स्वतंत्र फॉर्म */
+function renderSiblings(type){
+ const list=type==="brother"?brothers:sisters;
+ const box=$(type==="brother"?"brothersList":"sistersList");
+ box.innerHTML="";
+ list.forEach((person,index)=>{
+  const div=document.createElement("div");
+  div.className="sibling";
+  div.innerHTML=`
+   <h4>${type==="brother"?"भाऊ":"बहीण"} ${index+1}</h4>
+   <label>नाव</label><input data-field="name" value="${safe(person.name)}" placeholder="पूर्ण नाव">
+   <label>वय</label><input data-field="age" value="${safe(person.age)}" type="number" placeholder="वय">
+   <label>शिक्षण</label><input data-field="education" value="${safe(person.education)}" placeholder="शिक्षण">
+   <label>नोकरी / व्यवसाय</label><input data-field="job" value="${safe(person.job)}" placeholder="नोकरी / व्यवसाय">
+   <label>वैवाहिक स्थिती</label>
+   <select data-field="marital">
+    <option value="">निवडा</option>
+    <option ${person.marital==="अविवाहित"?"selected":""}>अविवाहित</option>
+    <option ${person.marital==="विवाहित"?"selected":""}>विवाहित</option>
+   </select>
+   <button type="button" class="red">ही नोंद काढा</button>`;
+  div.querySelectorAll("[data-field]").forEach(input=>{
+   input.oninput=()=>{list[index][input.dataset.field]=input.value};
+   input.onchange=()=>{list[index][input.dataset.field]=input.value};
+  });
+  div.querySelector("button").onclick=()=>{
+   list.splice(index,1);renderSiblings(type);
+  };
+  box.appendChild(div);
+ });
+}
+$("addBrother").onclick=()=>{
+ brothers.push({name:"",age:"",education:"",job:"",marital:""});
+ renderSiblings("brother");
+};
+$("addSister").onclick=()=>{
+ sisters.push({name:"",age:"",education:"",job:"",marital:""});
+ renderSiblings("sister");
+};
+
 function resetCustomerForm(){
  editingCustomerId=null;
  clearFields(["custName","custMobile","custVillage","custAddress"]);
@@ -302,52 +419,28 @@ function resetCustomerForm(){
  $("saveCustomer").textContent="ग्राहक नोंदणी जतन करा";
  $("customerFormTitle").textContent="नवीन ग्राहक नोंदणी";
  $("cancelCustomerEdit").classList.add("hidden");
- $("customerMsg").textContent="";
 }
-
 $("cancelCustomerEdit").onclick=resetCustomerForm;
 
 $("saveCustomer").onclick=async()=>{
- const name=getVal("custName");
- const mobile=getVal("custMobile");
- const village=$("custVillage").value;
- const address=getVal("custAddress");
+ const name=getVal("custName"),mobile=getVal("custMobile");
+ const village=$("custVillage").value,address=getVal("custAddress");
  const consent=$("custConsent").value;
-
- if(!name||!mobile||!village){
-  alert("नाव, मोबाईल आणि गाव भरा.");
-  return;
- }
- if(!/^[6-9]\d{9}$/.test(mobile)){
-  alert("योग्य 10 अंकी मोबाईल नंबर भरा.");
-  return;
- }
-
+ if(!name||!mobile||!village){alert("नाव, मोबाईल आणि गाव भरा.");return}
+ if(!/^[6-9]\d{9}$/.test(mobile)){alert("योग्य 10 अंकी मोबाईल नंबर भरा.");return}
  $("saveCustomer").disabled=true;
  try{
-  const data={
-   name,mobile,village,address,
-   whatsappConsent:consent,
-   updatedAt:serverTimestamp()
-  };
-
+  const data={name,mobile,village,address,whatsappConsent:consent,updatedAt:serverTimestamp()};
   if(editingCustomerId){
    await updateDoc(doc(db,"customers",editingCustomerId),data);
    alert("ग्राहकाची माहिती अपडेट झाली.");
   }else{
-   await addDoc(collection(db,"customers"),{
-    ...data,createdAt:serverTimestamp()
-   });
+   await addDoc(collection(db,"customers"),{...data,createdAt:serverTimestamp()});
    alert("नवीन ग्राहक नोंदणी झाली.");
   }
-
-  resetCustomerForm();
-  await loadAll();
- }catch(e){
-  alert("माहिती जतन झाली नाही: "+e.message);
- }finally{
-  $("saveCustomer").disabled=false;
- }
+  resetCustomerForm();await loadAll();
+ }catch(e){alert("माहिती जतन झाली नाही: "+e.message)}
+ finally{$("saveCustomer").disabled=false}
 };
 
 function editCustomer(c){
@@ -357,11 +450,9 @@ function editCustomer(c){
  $("custVillage").value=c.village||"";
  $("custAddress").value=c.address||"";
  $("custConsent").value=c.whatsappConsent||"yes";
-
  $("saveCustomer").textContent="बदल जतन करा";
- $("customerFormTitle").textContent="✏️ ग्राहकाची माहिती Edit करा";
+ $("customerFormTitle").textContent="ग्राहकाची माहिती Edit करा";
  $("cancelCustomerEdit").classList.remove("hidden");
- $("customerMsg").textContent="ग्राहकाची माहिती बदलून जतन करा.";
  $("customers").scrollIntoView({behavior:"smooth"});
 }
 
@@ -369,320 +460,231 @@ async function removeRecord(collectionName,id){
  if(!confirm("ही नोंद कायमची Delete करायची आहे का?"))return;
  try{
   await deleteDoc(doc(db,collectionName,id));
-  if(collectionName==="customers"&&editingCustomerId===id)resetCustomerForm();
-  await loadAll();
-  alert("नोंद Delete झाली.");
+  await loadAll();alert("नोंद Delete झाली.");
  }catch(e){alert("Delete करता आले नाही: "+e.message)}
 }
 
-function showCustomers(){
- const box=$("customerList");
- const search=getVal("customerSearch").toLowerCase();
- box.innerHTML="";
+function openWhatsApp(number,message){
+ let n=String(number||"").replace(/\D/g,"");
+ if(n.length===10)n="91"+n;
+ if(n.length!==12||!n.startsWith("91")){alert("योग्य मोबाईल नंबर उपलब्ध नाही.");return}
+ window.open("https://wa.me/"+n+"?text="+encodeURIComponent(message),"_blank");
+}
 
+function showCustomers(){
+ const box=$("customerList"),search=getVal("customerSearch").toLowerCase();
+ box.innerHTML="";
  const filtered=customers.filter(c=>
   String(c.name||"").toLowerCase().includes(search)||
   String(c.mobile||"").includes(search)
  );
-
  if(!filtered.length){box.textContent="ग्राहक नोंद उपलब्ध नाही.";return}
-
  filtered.forEach(c=>{
-  const div=document.createElement("div");
-  div.className="item";
+  const div=document.createElement("div");div.className="item";
   div.innerHTML=`
    <h3>${safe(c.name)}</h3>
    <p>मोबाईल: ${safe(c.mobile)}</p>
    <p>गाव: ${safe(c.village)}</p>
    <p>पत्ता: ${safe(c.address||"-")}</p>
-   <p>WhatsApp परवानगी: ${c.whatsappConsent==="yes"?"होय":"नाही"}</p>
-  `;
-
+   <p>WhatsApp परवानगी: ${c.whatsappConsent==="yes"?"होय":"नाही"}</p>`;
   const edit=document.createElement("button");
-  edit.className="orange";
-  edit.textContent="✏️ Edit";
-  edit.onclick=()=>editCustomer(c);
+  edit.className="orange";edit.textContent="✏️ Edit";edit.onclick=()=>editCustomer(c);
   div.appendChild(edit);
 
   if(c.whatsappConsent==="yes"){
    const w=document.createElement("button");
-   w.className="green";
-   w.textContent="WhatsApp स्वागत मेसेज";
+   w.className="green";w.textContent="WhatsApp माहिती पाठवा";
    w.onclick=()=>{
     const msg=`नमस्कार ${c.name}! 🙏
 
-Seva Computer Nerad मध्ये आपले स्वागत आहे.
+आपली Seva Computer Nerad येथे ग्राहक नोंदणी झाली आहे.
 
-🌐 App लिंक:
+ग्राहकाचे नाव: ${c.name}
+मोबाईल: ${c.mobile}
+गाव: ${c.village}
+
+आपल्या कामाच्या माहितीसाठी आमच्याशी संपर्क साधा.
+
+🌐 App Link:
 ${APP_LINK}
 
 📞 संपर्क: ${CONTACT}
 
-धन्यवाद!`;
-    window.open("https://wa.me/91"+c.mobile+"?text="+encodeURIComponent(msg),"_blank");
+सेवा कॉम्प्युटर नेरड 🙏`;
+    openWhatsApp(c.mobile,msg);
    };
    div.appendChild(w);
   }
-
   const del=document.createElement("button");
-  del.className="red";
-  del.textContent="Delete";
+  del.className="red";del.textContent="Delete";
   del.onclick=()=>removeRecord("customers",c.id);
   div.appendChild(del);
-
   box.appendChild(div);
  });
 }
 $("customerSearch").oninput=showCustomers;
 
-/* WhatsApp मेसेज */
+/* अर्जांची माहिती आणि WhatsApp */
 function sendWhatsApp(d,type){
- const name=customerName(d);
- let number=String(customerPhone(d)).replace(/\D/g,"");
- if(number.length===10)number="91"+number;
- if(number.length!==12||!number.startsWith("91")){
-  alert("योग्य मोबाईल नंबर उपलब्ध नाही.");
-  return;
- }
- if(d.whatsappConsent==="no"){
-  alert("ग्राहकाने WhatsApp परवानगी दिलेली नाही.");
-  return;
- }
-
- const amount=amountOf(d);
- const paid=paidOf(d);
+ const name=customerName(d),amount=amountOf(d),paid=paidOf(d);
  const balance=Math.max(0,amount-paid);
- let msg="";
+ let msg=`नमस्कार ${name}! 🙏
 
- if(type==="work"){
-  msg=`नमस्कार ${name}! 🙏
-
-आपले Seva Computer Nerad येथील काम पूर्ण झाले आहे.
-
-कामाची स्थिती: पूर्ण
-एकूण रक्कम: ${money(amount)}
-
-🌐 आमची App लिंक:
-${APP_LINK}
-
-📞 संपर्क: ${CONTACT}
-
-सेवा कॉम्प्युटर नेरड 🙏`;
- }else if(type==="payment"){
-  msg=`नमस्कार ${name}! 🙏
-
-आपले पेमेंट प्राप्त झाले आहे.
-
-पेमेंट स्थिती: पूर्ण
+Seva Computer Nerad
+कामाची स्थिती: ${workOf(d)==="completed"?"पूर्ण":"प्रगतीत"}
+पेमेंट स्थिती: ${paymentOf(d)==="paid"?"पूर्ण":"बाकी"}
 एकूण रक्कम: ${money(amount)}
 मिळालेले पेमेंट: ${money(paid)}
 बाकी रक्कम: ${money(balance)}
 
-🌐 Seva Computer Nerad App:
+🌐 App Link:
 ${APP_LINK}
 
 📞 संपर्क: ${CONTACT}
 
 धन्यवाद!`;
- }else{
-  msg=`नमस्कार ${name}! 🙏
-
-आपले काम आणि पेमेंट दोन्ही पूर्ण झाले आहेत.
-
-कामाची स्थिती: पूर्ण
-पेमेंट स्थिती: पूर्ण
-एकूण रक्कम: ${money(amount)}
-मिळालेले पेमेंट: ${money(paid)}
-बाकी रक्कम: ${money(balance)}
-
-🌐 App लिंक:
-${APP_LINK}
-
-📞 संपर्क: ${CONTACT}
-
-सेवा कॉम्प्युटर नेरड 🙏`;
- }
-
- window.open("https://wa.me/"+number+"?text="+encodeURIComponent(msg),"_blank");
+ if(type==="work")msg=msg.replace("आपले","आपले");
+ openWhatsApp(customerPhone(d),msg);
 }
 
 async function setWorkStatus(col,id,status){
  try{
-  await updateDoc(doc(db,col,id),{
-   workStatus:status,status,updatedAt:serverTimestamp()
-  });
+  await updateDoc(doc(db,col,id),{workStatus:status,status,updatedAt:serverTimestamp()});
   await loadAll();
  }catch(e){alert("कामाची स्थिती बदलली नाही: "+e.message)}
 }
-
 async function setPaymentStatus(col,id,status,d){
  try{
   const amount=amountOf(d);
   await updateDoc(doc(db,col,id),{
-   paymentStatus:status,
-   paidAmount:status==="paid"?amount:0,
-   updatedAt:serverTimestamp()
+   paymentStatus:status,paidAmount:status==="paid"?amount:0,updatedAt:serverTimestamp()
   });
   await loadAll();
  }catch(e){alert("Payment स्थिती बदलली नाही: "+e.message)}
 }
 
 function showApplications(target,items,kind){
- const box=$(target);
- box.innerHTML="";
+ const box=$(target);box.innerHTML="";
  if(!items.length){box.textContent="अद्याप नोंद उपलब्ध नाही.";return}
-
  items.forEach(d=>{
-  const div=document.createElement("div");
-  div.className="item";
-  const name=customerName(d),amount=amountOf(d),paid=paidOf(d);
-
+  const div=document.createElement("div");div.className="item";
   div.innerHTML=`
-   <h3>${safe(name)}</h3>
+   <h3>${safe(customerName(d))}</h3>
    <p>मोबाईल: ${safe(customerPhone(d)||"-")}</p>
-   <p>एकूण रक्कम: <b>${money(amount)}</b></p>
-   <p>मिळालेले पैसे: <b>${money(paid)}</b></p>
-   <p>बाकी रक्कम: <b>${money(Math.max(0,amount-paid))}</b></p>
+   <p>सेवा: ${safe(d.service||d.work||kind)}</p>
+   <p>एकूण रक्कम: <b>${money(amountOf(d))}</b></p>
+   <p>मिळालेले पैसे: <b>${money(paidOf(d))}</b></p>
+   <p>बाकी रक्कम: <b>${money(Math.max(0,amountOf(d)-paidOf(d)))}</b></p>
    <span class="status">काम: ${workOf(d)==="completed"?"पूर्ण":"बाकी"}</span>
-   <span class="status">Payment: ${paymentOf(d)==="paid"?"पूर्ण":"बाकी"}</span>
-  `;
-
-  const col=kind==="biodata"?"biodataApplications":
-   kind==="resume"?"resumeApplications":"applications";
-
+   <span class="status">Payment: ${paymentOf(d)==="paid"?"पूर्ण":"बाकी"}</span>`;
+  const col=kind==="biodata"?"biodataApplications":kind==="resume"?"resumeApplications":"applications";
   const ws=document.createElement("select");
   ws.innerHTML='<option value="pending">काम बाकी</option><option value="completed">काम पूर्ण</option>';
   ws.value=workOf(d);
-
-  const wb=document.createElement("button");
-  wb.className="green";
-  wb.textContent="काम स्थिती जतन";
+  const wb=document.createElement("button");wb.className="green";wb.textContent="काम स्थिती जतन";
   wb.onclick=()=>setWorkStatus(col,d.id,ws.value);
-
   const ps=document.createElement("select");
   ps.innerHTML='<option value="unpaid">Payment बाकी</option><option value="paid">Payment पूर्ण</option>';
   ps.value=paymentOf(d);
-
-  const pb=document.createElement("button");
-  pb.className="purple";
-  pb.textContent="Payment स्थिती जतन";
+  const pb=document.createElement("button");pb.className="purple";pb.textContent="Payment स्थिती जतन";
   pb.onclick=()=>setPaymentStatus(col,d.id,ps.value,d);
-
   div.append(ws,wb,ps,pb);
 
-  const customer=customers.find(c=>c.mobile&&c.mobile===customerPhone(d));
-  const allowed=d.whatsappConsent==="yes"||
-   (d.whatsappConsent!=="no"&&customer?.whatsappConsent==="yes");
-
+  const linked=customers.find(c=>c.mobile&&c.mobile===customerPhone(d));
+  const allowed=d.whatsappConsent==="yes"||(d.whatsappConsent!=="no"&&linked?.whatsappConsent==="yes");
   if(allowed){
-   if(workOf(d)==="completed"){
-    const b=document.createElement("button");
-    b.className="green";
-    b.textContent="काम पूर्ण WhatsApp";
-    b.onclick=()=>sendWhatsApp(d,"work");
-    div.appendChild(b);
-   }
-   if(paymentOf(d)==="paid"){
-    const b=document.createElement("button");
-    b.className="orange";
-    b.textContent="Payment पूर्ण WhatsApp";
-    b.onclick=()=>sendWhatsApp(d,"payment");
-    div.appendChild(b);
-   }
-   if(workOf(d)==="completed"&&paymentOf(d)==="paid"){
-    const b=document.createElement("button");
-    b.className="purple";
-    b.textContent="दोन्ही पूर्ण मेसेज";
-    b.onclick=()=>sendWhatsApp(d,"both");
-    div.appendChild(b);
-   }
+   const w=document.createElement("button");w.className="green";
+   w.textContent="WhatsApp माहिती पाठवा";w.onclick=()=>sendWhatsApp(d,"info");
+   div.appendChild(w);
   }else{
-   const note=document.createElement("p");
-   note.className="small";
-   note.textContent="WhatsApp परवानगी उपलब्ध नाही.";
-   div.appendChild(note);
+   const note=document.createElement("p");note.className="small";
+   note.textContent="WhatsApp परवानगी उपलब्ध नाही.";div.appendChild(note);
   }
-
-  const del=document.createElement("button");
-  del.className="red";
-  del.textContent="अर्ज Delete";
-  del.onclick=()=>removeRecord(col,d.id);
-  div.appendChild(del);
+  const del=document.createElement("button");del.className="red";del.textContent="अर्ज Delete";
+  del.onclick=()=>removeRecord(col,d.id);div.appendChild(del);
   box.appendChild(div);
  });
 }
 
-/* Biodata आणि Resume */
+/* Biodata आणि Resume फॉर्म */
 const bioFields=[
  "bioName","bioDob","bioBirthTime","bioBirthPlace","bioHeight","bioCaste",
  "bioBlood","bioEducation","bioJob","bioIncome","bioFather","bioMother",
- "bioSiblings","bioAddress","bioMobile","bioOther"
+ "bioAddress","bioMobile","bioOther"
 ];
 const resFields=[
  "resName","resMobile","resEmail","resAddress","resObjective",
  "resEducation","resExperience","resSkills","resLanguages","resDob"
 ];
 
-$("clearBio").onclick=()=>clearFields(bioFields);
-$("clearResume").onclick=()=>clearFields(resFields);
+$("clearBio").onclick=()=>{
+ clearFields(bioFields);brothers=[];sisters=[];
+ renderSiblings("brother");renderSiblings("sister");
+ selectedBioDesign=null;$("bioSelectedPrice").textContent="डिझाइन निवडा";
+ document.querySelectorAll('input[name="bioDesign"]').forEach(x=>x.checked=false);
+ document.querySelectorAll("#bioDesigns .design").forEach(x=>x.classList.remove("selected"));
+};
+$("clearResume").onclick=()=>{
+ clearFields(resFields);selectedResumeDesign=null;
+ $("resumeSelectedPrice").textContent="डिझाइन निवडा";
+ document.querySelectorAll('input[name="resumeDesign"]').forEach(x=>x.checked=false);
+ document.querySelectorAll("#resumeDesigns .design").forEach(x=>x.classList.remove("selected"));
+};
 
 $("saveBio").onclick=async()=>{
  const name=getVal("bioName");
  if(!name){alert("Biodata साठी नाव भरा.");return}
+ if(!selectedBioDesign){alert("Biodata डिझाइन निवडा.");return}
  const data={};
  bioFields.forEach(id=>data[id.replace("bio","").toLowerCase()]=getVal(id));
+ data.brothers=brothers;
+ data.sisters=sisters;
+ data.designName=selectedBioDesign.name;
+ data.designPrice=selectedBioDesign.price;
+ data.price=selectedBioDesign.price;
  try{
-  await addDoc(collection(db,"biodataDocuments"),{
-   ...data,name,createdAt:serverTimestamp()
-  });
-  clearFields(bioFields);
-  await loadAll();
-  alert("Biodata जतन झाले.");
+  await addDoc(collection(db,"biodataDocuments"),{...data,name,createdAt:serverTimestamp()});
+  $("clearBio").click();await loadAll();alert("Biodata जतन झाले.");
  }catch(e){alert("Biodata जतन झाले नाही: "+e.message)}
 };
 
 $("saveResume").onclick=async()=>{
  const name=getVal("resName");
  if(!name){alert("Resume साठी नाव भरा.");return}
+ if(!selectedResumeDesign){alert("Resume डिझाइन निवडा.");return}
  const data={};
  resFields.forEach(id=>data[id.replace("res","").toLowerCase()]=getVal(id));
+ data.designName=selectedResumeDesign.name;
+ data.designPrice=selectedResumeDesign.price;
+ data.price=selectedResumeDesign.price;
  try{
-  await addDoc(collection(db,"resumeDocuments"),{
-   ...data,name,createdAt:serverTimestamp()
-  });
-  clearFields(resFields);
-  await loadAll();
-  alert("Resume जतन झाला.");
+  await addDoc(collection(db,"resumeDocuments"),{...data,name,createdAt:serverTimestamp()});
+  $("clearResume").click();await loadAll();alert("Resume जतन झाला.");
  }catch(e){alert("Resume जतन झाला नाही: "+e.message)}
 };
 
 function printDocument(title,data,fields){
- const rows=fields.map(([label,key])=>
-  `<tr><th>${safe(label)}</th><td>${safe(data[key]||"-")}</td></tr>`
- ).join("");
-
- const html=`<!DOCTYPE html><html lang="mr"><head>
- <meta charset="UTF-8"><title>${safe(title)}</title>
- <style>
+ const rows=fields.map(([label,key])=>{
+  let value=data[key]??"-";
+  if(Array.isArray(value)){
+   value=value.map((p,i)=>`${i+1}. ${p.name||"-"} | वय: ${p.age||"-"} | शिक्षण: ${p.education||"-"} | व्यवसाय: ${p.job||"-"} | ${p.marital||"-"}`).join("<br>");
+  }
+  return `<tr><th>${safe(label)}</th><td>${Array.isArray(data[key])?value:safe(value)}</td></tr>`;
+ }).join("");
+ const html=`<!DOCTYPE html><html lang="mr"><head><meta charset="UTF-8">
+ <title>${safe(title)}</title><style>
  body{font-family:Arial,sans-serif;padding:25px;color:#172554}
  h1{text-align:center;color:#075985}
  table{width:100%;border-collapse:collapse;margin-top:20px}
- th,td{border:1px solid #aaa;padding:10px;text-align:left}
+ th,td{border:1px solid #aaa;padding:10px;text-align:left;vertical-align:top}
  th{width:35%;background:#eff6ff}
- .foot{text-align:center;margin-top:35px}
  </style></head><body>
- <h1>सेवा कॉम्प्युटर नेरड</h1>
- <h2 style="text-align:center">${safe(title)}</h2>
- <table>${rows}</table>
- <div class="foot">Seva Computer Nerad | ${CONTACT}</div>
- <script>window.onload=()=>window.print()<\/script>
- </body></html>`;
-
+ <h1>सेवा कॉम्प्युटर नेरड</h1><h2 style="text-align:center">${safe(title)}</h2>
+ <table>${rows}</table><p style="text-align:center;margin-top:30px">Seva Computer Nerad | ${CONTACT}</p>
+ <script>window.onload=()=>window.print()<\/script></body></html>`;
  const w=window.open("","_blank");
  if(!w){alert("Popup परवानगी द्या.");return}
- w.document.open();
- w.document.write(html);
- w.document.close();
+ w.document.open();w.document.write(html);w.document.close();
 }
 
 const bioPrintFields=[
@@ -690,121 +692,71 @@ const bioPrintFields=[
  ["जन्म ठिकाण","birthplace"],["उंची","height"],["जात / धर्म","caste"],
  ["रक्तगट","blood"],["शिक्षण","education"],["व्यवसाय","job"],
  ["उत्पन्न","income"],["वडिलांचे नाव","father"],["आईचे नाव","mother"],
- ["भाऊ / बहीण","siblings"],["पत्ता","address"],["मोबाईल","mobile"],
- ["इतर","other"]
+ ["भावांची माहिती","brothers"],["बहिणींची माहिती","sisters"],
+ ["पत्ता","address"],["मोबाईल","mobile"],["इतर","other"],
+ ["निवडलेले डिझाइन","designName"],["डिझाइन किंमत","designPrice"]
 ];
-
 const resumePrintFields=[
  ["पूर्ण नाव","name"],["मोबाईल","mobile"],["Email","email"],
  ["पत्ता","address"],["Career Objective","objective"],
  ["शिक्षण","education"],["अनुभव","experience"],
- ["कौशल्ये","skills"],["भाषा","languages"],["जन्मतारीख","dob"]
+ ["कौशल्ये","skills"],["भाषा","languages"],["जन्मतारीख","dob"],
+ ["निवडलेले डिझाइन","designName"],["डिझाइन किंमत","designPrice"]
 ];
 
 function showDocuments(target,items,collectionName,type){
- const box=$(target);
- box.innerHTML="";
+ const box=$(target);box.innerHTML="";
  if(!items.length){box.textContent="अद्याप तयार केलेले दस्तऐवज नाहीत.";return}
-
  items.forEach(d=>{
-  const div=document.createElement("div");
-  div.className="item";
-  div.innerHTML=`<h3>${safe(d.name||"नाव नाही")}</h3>`;
-
-  const print=document.createElement("button");
-  print.className="green";
-  print.textContent="PDF / Print";
-  print.onclick=()=>printDocument(
-   type==="bio"?"Biodata":"Resume",
-   d,type==="bio"?bioPrintFields:resumePrintFields
-  );
-
-  const del=document.createElement("button");
-  del.className="red";
-  del.textContent="Delete";
+  const div=document.createElement("div");div.className="item";
+  div.innerHTML=`<h3>${safe(d.name||"नाव नाही")}</h3>
+   <p>डिझाइन: ${safe(d.designName||"-")}</p>
+   <p>किंमत: ${money(d.designPrice||d.price)}</p>`;
+  const print=document.createElement("button");print.className="green";print.textContent="PDF / Print";
+  print.onclick=()=>printDocument(type==="bio"?"Biodata":"Resume",d,type==="bio"?bioPrintFields:resumePrintFields);
+  const del=document.createElement("button");del.className="red";del.textContent="Delete";
   del.onclick=()=>removeRecord(collectionName,d.id);
-
-  div.append(print,del);
-  box.appendChild(div);
+  div.append(print,del);box.appendChild(div);
  });
 }
 
 /* पेमेंट आणि खर्च */
 $("savePayment").onclick=async()=>{
- const name=getVal("payName");
- const amount=Number($("payAmount").value);
- const mobile=getVal("payMobile");
-
+ const name=getVal("payName"),amount=Number($("payAmount").value),mobile=getVal("payMobile");
  if(!name||!amount||amount<=0){alert("नाव आणि योग्य रक्कम भरा.");return}
  try{
-  await addDoc(collection(db,"payments"),{
-   name,mobile,amount,method:$("payMethod").value,
-   createdAt:serverTimestamp()
-  });
-  clearFields(["payName","payMobile","payAmount"]);
-  await loadAll();
-  alert("पेमेंट नोंद झाली.");
+  await addDoc(collection(db,"payments"),{name,mobile,amount,method:$("payMethod").value,createdAt:serverTimestamp()});
+  clearFields(["payName","payMobile","payAmount"]);await loadAll();alert("पेमेंट नोंद झाली.");
  }catch(e){alert("पेमेंट जतन झाले नाही: "+e.message)}
 };
-
 $("saveExpense").onclick=async()=>{
- const name=getVal("expenseName");
- const amount=Number($("expenseAmount").value);
- const date=$("expenseDate").value;
-
+ const name=getVal("expenseName"),amount=Number($("expenseAmount").value),date=$("expenseDate").value;
  if(!name||!amount||amount<=0||!date){alert("सर्व माहिती भरा.");return}
  try{
-  await addDoc(collection(db,"expenses"),{
-   name,amount,date,createdAt:serverTimestamp()
-  });
-  clearFields(["expenseName","expenseAmount","expenseDate"]);
-  await loadAll();
-  alert("खर्च नोंद झाली.");
+  await addDoc(collection(db,"expenses"),{name,amount,date,createdAt:serverTimestamp()});
+  clearFields(["expenseName","expenseAmount","expenseDate"]);await loadAll();alert("खर्च नोंद झाली.");
  }catch(e){alert("खर्च जतन झाला नाही: "+e.message)}
 };
 
 function showPayments(){
- const box=$("paymentList");
- box.innerHTML="";
+ const box=$("paymentList");box.innerHTML="";
  if(!payments.length){box.textContent="पेमेंट नोंद उपलब्ध नाही.";return}
-
  payments.forEach(p=>{
-  const div=document.createElement("div");
-  div.className="item";
-  div.innerHTML=`
-   <h3>${safe(p.name)}</h3>
-   <p>मोबाईल: ${safe(p.mobile||"-")}</p>
-   <p>रक्कम: <b>${money(p.amount)}</b></p>
-   <p>प्रकार: ${safe(p.method||"-")}</p>`;
-
-  const del=document.createElement("button");
-  del.className="red";
-  del.textContent="पेमेंट Delete";
-  del.onclick=()=>removeRecord("payments",p.id);
-  div.appendChild(del);
-  box.appendChild(div);
+  const div=document.createElement("div");div.className="item";
+  div.innerHTML=`<h3>${safe(p.name)}</h3><p>मोबाईल: ${safe(p.mobile||"-")}</p>
+   <p>रक्कम: <b>${money(p.amount)}</b></p><p>प्रकार: ${safe(p.method||"-")}</p>`;
+  const del=document.createElement("button");del.className="red";del.textContent="पेमेंट Delete";
+  del.onclick=()=>removeRecord("payments",p.id);div.appendChild(del);box.appendChild(div);
  });
 }
-
 function showExpenses(){
- const box=$("expenseList");
- box.innerHTML="";
+ const box=$("expenseList");box.innerHTML="";
  if(!expenses.length){box.textContent="खर्च नोंद उपलब्ध नाही.";return}
-
  expenses.forEach(x=>{
-  const div=document.createElement("div");
-  div.className="item";
-  div.innerHTML=`
-   <h3>${safe(x.name)}</h3>
-   <p>रक्कम: <b>${money(x.amount)}</b></p>
-   <p>दिनांक: ${safe(x.date||"-")}</p>`;
-
-  const del=document.createElement("button");
-  del.className="red";
-  del.textContent="खर्च Delete";
-  del.onclick=()=>removeRecord("expenses",x.id);
-  div.appendChild(del);
-  box.appendChild(div);
+  const div=document.createElement("div");div.className="item";
+  div.innerHTML=`<h3>${safe(x.name)}</h3><p>रक्कम: <b>${money(x.amount)}</b></p><p>दिनांक: ${safe(x.date||"-")}</p>`;
+  const del=document.createElement("button");del.className="red";del.textContent="खर्च Delete";
+  del.onclick=()=>removeRecord("expenses",x.id);div.appendChild(del);box.appendChild(div);
  });
 }
 
@@ -821,28 +773,19 @@ async function loadAll(){
    readCollection("biodataDocuments"),
    readCollection("resumeDocuments")
   ]);
-
-  customers=cust;
-  payments=pays;
-  expenses=exps;
-
+  customers=cust;payments=pays;expenses=exps;
   showCustomers();
   showApplications("applicationList",apps,"application");
   showApplications("biodataList",bios,"biodata");
   showApplications("resumeList",resApps,"resume");
   showDocuments("bioDocuments",bioDocs,"biodataDocuments","bio");
   showDocuments("resumeDocuments",resDocs,"resumeDocuments","resume");
-  showPayments();
-  showExpenses();
+  showPayments();showExpenses();
 
   $("total").textContent=apps.length+bios.length+resApps.length;
-
   const income=pays.reduce((a,x)=>a+Number(x.amount||x.price||0),0);
   const cost=exps.reduce((a,x)=>a+Number(x.amount||0),0);
-  const appBalance=[...apps,...bios,...resApps].reduce(
-   (a,x)=>a+Math.max(0,amountOf(x)-paidOf(x)),0
-  );
-
+  const appBalance=[...apps,...bios,...resApps].reduce((a,x)=>a+Math.max(0,amountOf(x)-paidOf(x)),0);
   $("paid").textContent=money(income);
   $("unpaid").textContent=money(appBalance);
   $("expenseTotal").textContent=money(cost);
@@ -850,7 +793,6 @@ async function loadAll(){
   $("reportExpense").textContent=money(cost);
   $("reportBalance").textContent=money(income-cost);
   $("statusMsg").textContent="माहिती अपडेट झाली.";
-
  }catch(e){
   $("statusMsg").textContent="डेटाबेस त्रुटी: "+e.message;
  }
