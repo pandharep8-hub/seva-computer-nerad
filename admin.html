@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#075985">
-<title>Seva Computer Nerad | Admin</title>
-
+<title>Seva Computer Nerad Admin</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#eef4ff;color:#172554}
@@ -13,9 +12,9 @@ header{background:linear-gradient(120deg,#063970,#075985,#7c3aed);color:white;pa
 header h1{margin:0;font-size:24px}
 .container{max-width:1100px;margin:auto;padding:14px}
 .card{background:white;border-radius:16px;padding:17px;margin:13px 0;box-shadow:0 5px 20px #00000012}
-input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;margin:7px 0 13px;font-size:15px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;margin:7px 0 13px;font-size:15px}
+textarea{min-height:75px}
 button{border:0;border-radius:9px;padding:11px 14px;background:#075985;color:white;font-weight:bold;margin:4px;cursor:pointer}
-button:disabled{opacity:.5}
 .red{background:#dc2626}.green{background:#15803d}.purple{background:#7c3aed}.gray{background:#475569}.orange{background:#ea580c}
 .hidden{display:none!important}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
@@ -33,8 +32,8 @@ section{scroll-margin-top:10px}
 @media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}.nav{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
-
 <body>
+
 <header>
 <h1>🌸 सेवा कॉम्प्युटर नेरड 🌸</h1>
 <p>Admin Management Dashboard</p>
@@ -69,7 +68,6 @@ section{scroll-margin-top:10px}
 <div class="stat">बाकी पेमेंट<b id="unpaid">₹0</b></div>
 <div class="stat">एकूण खर्च<b id="expenseTotal">₹0</b></div>
 </div>
-
 <p id="statusMsg"></p>
 <button id="refreshBtn">↻ Refresh</button>
 </div>
@@ -77,6 +75,7 @@ section{scroll-margin-top:10px}
 <div class="card">
 <h3>विभाग निवडा</h3>
 <div class="nav">
+<button onclick="openTab('customers')">👥 ग्राहक नोंदणी</button>
 <button onclick="openTab('applications')">📋 ग्राहक अर्ज</button>
 <button onclick="openTab('biodata')">📄 Biodata</button>
 <button onclick="openTab('resume')">💼 Resume</button>
@@ -86,7 +85,42 @@ section{scroll-margin-top:10px}
 </div>
 </div>
 
-<section id="applications" class="card tab">
+<section id="customers" class="card tab">
+<h2>👥 नवीन ग्राहक नोंदणी</h2>
+
+<label>ग्राहकाचे पूर्ण नाव</label>
+<input id="custName" placeholder="पूर्ण नाव">
+
+<label>मोबाईल नंबर</label>
+<input id="custMobile" type="tel" maxlength="10" placeholder="10 अंकी मोबाईल नंबर">
+
+<label>गाव निवडा</label>
+<select id="custVillage">
+<option value="">गाव निवडा</option>
+<option>नेरड</option>
+<option>पुराड</option>
+<option>इतर गाव</option>
+</select>
+
+<label>पत्ता</label>
+<textarea id="custAddress" placeholder="ग्राहकाचा पूर्ण पत्ता"></textarea>
+
+<label>WhatsApp मेसेज पाठवण्याची परवानगी</label>
+<select id="custConsent">
+<option value="yes">होय, परवानगी आहे</option>
+<option value="no">नाही</option>
+</select>
+
+<button class="green" id="saveCustomer">ग्राहक नोंदणी जतन करा</button>
+<p id="customerMsg"></p>
+
+<hr>
+<h3>नोंदणीकृत ग्राहक</h3>
+<input id="customerSearch" placeholder="नाव किंवा मोबाईल शोधा">
+<div id="customerList">लोड होत आहे...</div>
+</section>
+
+<section id="applications" class="card tab hidden">
 <h2>📋 ग्राहकांचे अर्ज</h2>
 <div id="applicationList">लोड होत आहे...</div>
 </section>
@@ -109,9 +143,7 @@ section{scroll-margin-top:10px}
 <input id="payAmount" type="number" min="1" placeholder="रक्कम">
 <label>पेमेंट प्रकार</label>
 <select id="payMethod">
-<option>Cash</option>
-<option>UPI</option>
-<option>Bank</option>
+<option>Cash</option><option>UPI</option><option>Bank</option>
 </select>
 <button id="savePayment" class="green">पेमेंट जतन करा</button>
 <div id="paymentList"></div>
@@ -134,7 +166,7 @@ section{scroll-margin-top:10px}
 <p>एकूण जमा: <b id="reportIncome">₹0</b></p>
 <p>एकूण खर्च: <b id="reportExpense">₹0</b></p>
 <p>शिल्लक: <b id="reportBalance">₹0</b></p>
-<p class="small">हा रिपोर्ट Admin Panel मधील नोंदींवर आधारित आहे.</p>
+<p class="small">हा रिपोर्ट Admin Panel मधील पेमेंट व खर्च नोंदींवर आधारित आहे.</p>
 </section>
 
 </div>
@@ -159,7 +191,7 @@ const APP_LINK="https://pandharep8-hub.github.io/seva-computer-nerad/";
 const CONTACT="9623557142";
 
 const $=id=>document.getElementById(id);
-let payments=[],expenses=[];
+let customers=[],payments=[],expenses=[];
 
 function safe(v){
  return String(v??"").replace(/[&<>"']/g,c=>({
@@ -173,20 +205,28 @@ function money(v){
 }
 
 function amountOf(d){
- return Number(d.amount ?? d.price ?? 0) || 0;
+ return Number(d.amount ?? d.price ?? 0)||0;
 }
 
 function paidOf(d){
- return Number(d.paidAmount ?? 0) || 0;
+ return Number(d.paidAmount ?? 0)||0;
+}
+
+function customerName(d){
+ return d.name||d.customerName||d.customer||"नाव उपलब्ध नाही";
+}
+
+function customerPhone(d){
+ return d.mobile||d.phone||d.whatsapp||"";
 }
 
 function workOf(d){
- return d.workStatus || d.status || "pending";
+ return d.workStatus||d.status||"pending";
 }
 
 function paymentOf(d){
  if(d.paymentStatus) return d.paymentStatus;
- return paidOf(d)>=amountOf(d) && amountOf(d)>0 ? "paid":"unpaid";
+ return paidOf(d)>=amountOf(d)&&amountOf(d)>0?"paid":"unpaid";
 }
 
 window.openTab=id=>{
@@ -240,58 +280,158 @@ async function readCollection(name){
  return s.docs.map(d=>({id:d.id,...d.data()}));
 }
 
-function customerName(d){
- return d.name||d.customerName||d.customer||"नाव उपलब्ध नाही";
+/* ग्राहक नोंदणी */
+$("saveCustomer").onclick=async()=>{
+ const name=$("custName").value.trim();
+ const mobile=$("custMobile").value.trim();
+ const village=$("custVillage").value;
+ const address=$("custAddress").value.trim();
+ const consent=$("custConsent").value;
+
+ if(!name||!mobile||!village){
+  alert("नाव, मोबाईल आणि गाव भरा.");
+  return;
+ }
+
+ if(!/^[6-9]\d{9}$/.test(mobile)){
+  alert("योग्य 10 अंकी मोबाईल नंबर भरा.");
+  return;
+ }
+
+ $("saveCustomer").disabled=true;
+ $("customerMsg").textContent="नोंदणी होत आहे...";
+
+ try{
+  await addDoc(collection(db,"customers"),{
+   name,mobile,village,address,
+   whatsappConsent:consent,
+   createdAt:serverTimestamp()
+  });
+
+  $("custName").value="";
+  $("custMobile").value="";
+  $("custVillage").value="";
+  $("custAddress").value="";
+  $("custConsent").value="yes";
+
+  $("customerMsg").textContent="ग्राहक नोंदणी यशस्वी झाली.";
+  await loadAll();
+
+ }catch(e){
+  $("customerMsg").textContent="नोंदणी अयशस्वी: "+e.message;
+ }finally{
+  $("saveCustomer").disabled=false;
+ }
+};
+
+function showCustomers(){
+ const box=$("customerList");
+ const search=$("customerSearch").value.trim().toLowerCase();
+ box.innerHTML="";
+
+ const filtered=customers.filter(c=>
+  String(c.name||"").toLowerCase().includes(search)||
+  String(c.mobile||"").includes(search)
+ );
+
+ if(!filtered.length){
+  box.textContent="ग्राहक नोंद उपलब्ध नाही.";
+  return;
+ }
+
+ filtered.forEach(c=>{
+  const div=document.createElement("div");
+  div.className="item";
+
+  div.innerHTML=`
+   <h3>${safe(c.name)}</h3>
+   <p>मोबाईल: ${safe(c.mobile)}</p>
+   <p>गाव: ${safe(c.village)}</p>
+   <p>पत्ता: ${safe(c.address||"-")}</p>
+   <p>WhatsApp परवानगी: ${c.whatsappConsent==="yes"?"होय":"नाही"}</p>
+  `;
+
+  if(c.whatsappConsent==="yes"){
+   const btn=document.createElement("button");
+   btn.className="green";
+   btn.textContent="WhatsApp स्वागत मेसेज";
+
+   btn.onclick=()=>{
+    const msg=`नमस्कार ${c.name}! 🙏
+
+Seva Computer Nerad मध्ये आपले स्वागत आहे.
+
+आमच्या डिजिटल सेवांसाठी संपर्क करा.
+
+🌐 App लिंक:
+${APP_LINK}
+
+📞 संपर्क: ${CONTACT}
+
+धन्यवाद!`;
+
+    window.open(
+     "https://wa.me/91"+c.mobile+"?text="+encodeURIComponent(msg),
+     "_blank"
+    );
+   };
+
+   div.appendChild(btn);
+  }
+
+  box.appendChild(div);
+ });
 }
 
-function customerPhone(d){
- return d.mobile||d.phone||d.whatsapp||"";
-}
+$("customerSearch").oninput=showCustomers;
 
+/* WhatsApp मेसेज */
 function sendWhatsApp(d,type){
  const name=customerName(d);
+ const number=String(customerPhone(d)).replace(/\D/g,"");
+
+ if(number.length<10){
+  alert("योग्य मोबाईल नंबर उपलब्ध नाही.");
+  return;
+ }
+
+ if(d.whatsappConsent==="no"){
+  alert("या ग्राहकाने WhatsApp मेसेजसाठी परवानगी दिलेली नाही.");
+  return;
+ }
+
  const amount=amountOf(d);
  const paid=paidOf(d);
  const balance=Math.max(0,amount-paid);
 
- const number=String(customerPhone(d)).replace(/\D/g,"");
-
- if(number.length<10){
-  alert("या ग्राहकाचा योग्य मोबाईल नंबर उपलब्ध नाही.");
-  return;
- }
-
- let message="";
+ let msg="";
 
  if(type==="work"){
-  message=
-`नमस्कार ${name}! 🙏
+  msg=`नमस्कार ${name}! 🙏
 
 आपले Seva Computer Nerad येथील काम पूर्ण झाले आहे.
 
-✅ कामाची स्थिती: पूर्ण
-💰 एकूण रक्कम: ${money(amount)}
+कामाची स्थिती: पूर्ण
+एकूण रक्कम: ${money(amount)}
 
 🌐 आमची App लिंक:
 ${APP_LINK}
 
 📞 संपर्क: ${CONTACT}
 
-सेवा कॉम्प्युटर नेरड
-आपली डिजिटल सेवा, आपल्या दारी!`;
+सेवा कॉम्प्युटर नेरड`;
  }
 
  if(type==="payment"){
-  message=
-`नमस्कार ${name}! 🙏
+  msg=`नमस्कार ${name}! 🙏
 
 आपले Payment प्राप्त झाले आहे.
 
-✅ कामाची स्थिती: ${workOf(d)==="completed"?"पूर्ण":"बाकी"}
-✅ Payment स्थिती: ${paymentOf(d)==="paid"?"पूर्ण":"बाकी"}
+कामाची स्थिती: ${workOf(d)==="completed"?"पूर्ण":"बाकी"}
+Payment स्थिती: ${paymentOf(d)==="paid"?"पूर्ण":"बाकी"}
 
-💰 एकूण रक्कम: ${money(amount)}
-💵 मिळालेले पैसे: ${money(paid)}
+एकूण रक्कम: ${money(amount)}
+मिळालेले पैसे: ${money(paid)}
 बाकी रक्कम: ${money(balance)}
 
 🌐 आमची App लिंक:
@@ -303,16 +443,15 @@ ${APP_LINK}
  }
 
  if(type==="both"){
-  message=
-`नमस्कार ${name}! 🙏
+  msg=`नमस्कार ${name}! 🙏
 
-आपले Seva Computer Nerad येथील काम आणि Payment दोन्ही पूर्ण झाले आहेत.
+आपले काम आणि Payment दोन्ही पूर्ण झाले आहेत.
 
-✅ कामाची स्थिती: पूर्ण
-✅ Payment स्थिती: पूर्ण
+कामाची स्थिती: पूर्ण
+Payment स्थिती: पूर्ण
 
-💰 एकूण रक्कम: ${money(amount)}
-💵 मिळालेले पैसे: ${money(paid)}
+एकूण रक्कम: ${money(amount)}
+मिळालेले पैसे: ${money(paid)}
 बाकी रक्कम: ${money(balance)}
 
 🌐 आमची App लिंक:
@@ -320,12 +459,11 @@ ${APP_LINK}
 
 📞 संपर्क: ${CONTACT}
 
-सेवा कॉम्प्युटर नेरड
-आपली डिजिटल सेवा, आपल्या दारी! 🙏`;
+सेवा कॉम्प्युटर नेरड 🙏`;
  }
 
  window.open(
-  "https://wa.me/91"+number+"?text="+encodeURIComponent(message),
+  "https://wa.me/91"+number+"?text="+encodeURIComponent(msg),
   "_blank"
  );
 }
@@ -346,14 +484,11 @@ async function setWorkStatus(col,id,status){
 async function setPaymentStatus(col,id,status,d){
  try{
   const amount=amountOf(d);
-  const paid=status==="paid"?amount:0;
-
   await updateDoc(doc(db,col,id),{
    paymentStatus:status,
-   paidAmount:paid,
+   paidAmount:status==="paid"?amount:0,
    updatedAt:serverTimestamp()
   });
-
   await loadAll();
  }catch(e){
   alert("Payment स्थिती बदलली नाही: "+e.message);
@@ -393,10 +528,6 @@ function showList(target,items,kind){
   if(kind==="application"||kind==="biodata"){
    const col=kind==="biodata"?"biodataApplications":"applications";
 
-   const workLabel=document.createElement("p");
-   workLabel.textContent="कामाची स्थिती:";
-   div.appendChild(workLabel);
-
    const workSelect=document.createElement("select");
    workSelect.innerHTML=`
     <option value="pending">काम बाकी</option>
@@ -407,13 +538,9 @@ function showList(target,items,kind){
 
    const workBtn=document.createElement("button");
    workBtn.className="green";
-   workBtn.textContent="कामाची स्थिती जतन करा";
+   workBtn.textContent="काम स्थिती जतन करा";
    workBtn.onclick=()=>setWorkStatus(col,d.id,workSelect.value);
    div.appendChild(workBtn);
-
-   const payLabel=document.createElement("p");
-   payLabel.textContent="Payment स्थिती:";
-   div.appendChild(payLabel);
 
    const paySelect=document.createElement("select");
    paySelect.innerHTML=`
@@ -429,24 +556,37 @@ function showList(target,items,kind){
    payBtn.onclick=()=>setPaymentStatus(col,d.id,paySelect.value,d);
    div.appendChild(payBtn);
 
-   const msgWork=document.createElement("button");
-   msgWork.className="green";
-   msgWork.textContent="काम पूर्ण WhatsApp";
-   msgWork.onclick=()=>sendWhatsApp(d,"work");
-   div.appendChild(msgWork);
+   const consent=d.whatsappConsent;
+   const customer=customers.find(c=>
+    c.mobile&&c.mobile===customerPhone(d)
+   );
+   const allowed=consent==="yes"||(consent!=="no"&&customer?.whatsappConsent==="yes");
 
-   const msgPay=document.createElement("button");
-   msgPay.className="orange";
-   msgPay.textContent="Payment WhatsApp";
-   msgPay.onclick=()=>sendWhatsApp(d,"payment");
-   div.appendChild(msgPay);
+   if(allowed){
+    const w1=document.createElement("button");
+    w1.className="green";
+    w1.textContent="काम पूर्ण WhatsApp";
+    w1.onclick=()=>sendWhatsApp(d,"work");
+    div.appendChild(w1);
 
-   if(workOf(d)==="completed"&&paymentOf(d)==="paid"){
-    const both=document.createElement("button");
-    both.className="purple";
-    both.textContent="काम + Payment पूर्ण मेसेज";
-    both.onclick=()=>sendWhatsApp(d,"both");
-    div.appendChild(both);
+    const w2=document.createElement("button");
+    w2.className="orange";
+    w2.textContent="Payment WhatsApp";
+    w2.onclick=()=>sendWhatsApp(d,"payment");
+    div.appendChild(w2);
+
+    if(workOf(d)==="completed"&&paymentOf(d)==="paid"){
+     const w3=document.createElement("button");
+     w3.className="purple";
+     w3.textContent="दोन्ही पूर्ण मेसेज";
+     w3.onclick=()=>sendWhatsApp(d,"both");
+     div.appendChild(w3);
+    }
+   }else{
+    const note=document.createElement("p");
+    note.className="small";
+    note.textContent="WhatsApp परवानगी उपलब्ध नाही.";
+    div.appendChild(note);
    }
   }
 
@@ -458,16 +598,19 @@ async function loadAll(){
  $("statusMsg").textContent="माहिती लोड होत आहे...";
 
  try{
-  const [apps,bios,pays,exps]=await Promise.all([
+  const [apps,bios,cust,pays,exps]=await Promise.all([
    readCollection("applications"),
    readCollection("biodataApplications"),
+   readCollection("customers"),
    readCollection("payments"),
    readCollection("expenses")
   ]);
 
+  customers=cust;
   payments=pays;
   expenses=exps;
 
+  showCustomers();
   showList("applicationList",apps,"application");
   showList("biodataList",bios,"biodata");
   showList("paymentList",pays,"payment");
@@ -480,14 +623,13 @@ async function loadAll(){
   const income=pays.reduce((a,x)=>a+Number(x.amount||x.price||0),0);
   const cost=exps.reduce((a,x)=>a+Number(x.amount||0),0);
 
-  const appBalance=[...apps,...bios].reduce((a,x)=>{
-   return a+Math.max(0,amountOf(x)-paidOf(x));
-  },0);
+  const appBalance=[...apps,...bios].reduce((a,x)=>
+   a+Math.max(0,amountOf(x)-paidOf(x)),0
+  );
 
   $("paid").textContent=money(income);
   $("unpaid").textContent=money(appBalance);
   $("expenseTotal").textContent=money(cost);
-
   $("reportIncome").textContent=money(income);
   $("reportExpense").textContent=money(cost);
   $("reportBalance").textContent=money(income-cost);
@@ -510,17 +652,14 @@ $("savePayment").onclick=async()=>{
 
  try{
   await addDoc(collection(db,"payments"),{
-   name,
-   amount,
+   name,amount,
    method:$("payMethod").value,
    createdAt:serverTimestamp()
   });
-
   $("payName").value="";
   $("payAmount").value="";
   await loadAll();
   alert("पेमेंट नोंद झाली.");
-
  }catch(e){
   alert("पेमेंट जतन झाले नाही: "+e.message);
  }
@@ -541,12 +680,10 @@ $("saveExpense").onclick=async()=>{
    name,amount,date,
    createdAt:serverTimestamp()
   });
-
   $("expenseName").value="";
   $("expenseAmount").value="";
   await loadAll();
   alert("खर्च नोंद झाली.");
-
  }catch(e){
   alert("खर्च जतन झाला नाही: "+e.message);
  }
