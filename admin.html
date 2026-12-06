@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#075985">
 <title>Seva Computer Nerad | Admin</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#eef4ff;color:#172554}
@@ -12,14 +13,14 @@ header{background:linear-gradient(120deg,#063970,#075985,#7c3aed);color:white;pa
 header h1{margin:0;font-size:24px}
 .container{max-width:1100px;margin:auto;padding:14px}
 .card{background:white;border-radius:16px;padding:17px;margin:13px 0;box-shadow:0 5px 20px #00000012}
-input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;margin:7px 0 13px;font-size:15px}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;margin:7px 0 13px;font-size:15px}
 button{border:0;border-radius:9px;padding:11px 14px;background:#075985;color:white;font-weight:bold;margin:4px;cursor:pointer}
 button:disabled{opacity:.5}
-.red{background:#dc2626}.green{background:#15803d}.purple{background:#7c3aed}.gray{background:#475569}
+.red{background:#dc2626}.green{background:#15803d}.purple{background:#7c3aed}.gray{background:#475569}.orange{background:#ea580c}
 .hidden{display:none!important}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .stat{background:#eff6ff;padding:15px;border-radius:12px;text-align:center}
-.stat b{font-size:23px;color:#075985;display:block;margin-top:7px}
+.stat b{font-size:22px;color:#075985;display:block;margin-top:7px}
 .nav{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .nav button{margin:0;padding:14px 5px}
 .item{border:1px solid #dbeafe;border-radius:12px;padding:13px;margin:10px 0}
@@ -27,12 +28,13 @@ button:disabled{opacity:.5}
 .small{font-size:12px;color:#64748b}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row button{flex:1}
+.status{padding:7px 10px;border-radius:8px;background:#eff6ff;margin:5px 0;display:inline-block;font-size:13px}
 section{scroll-margin-top:10px}
 @media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}.nav{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
-<body>
 
+<body>
 <header>
 <h1>🌸 सेवा कॉम्प्युटर नेरड 🌸</h1>
 <p>Admin Management Dashboard</p>
@@ -63,10 +65,11 @@ section{scroll-margin-top:10px}
 
 <div class="grid">
 <div class="stat">एकूण अर्ज<b id="total">0</b></div>
-<div class="stat">एकूण पेमेंट<b id="paid">₹0</b></div>
+<div class="stat">जमा पेमेंट<b id="paid">₹0</b></div>
 <div class="stat">बाकी पेमेंट<b id="unpaid">₹0</b></div>
 <div class="stat">एकूण खर्च<b id="expenseTotal">₹0</b></div>
 </div>
+
 <p id="statusMsg"></p>
 <button id="refreshBtn">↻ Refresh</button>
 </div>
@@ -95,7 +98,7 @@ section{scroll-margin-top:10px}
 
 <section id="resume" class="card tab hidden">
 <h2>💼 Resume अर्ज</h2>
-<div id="resumeList">Resume अर्जांची नोंद येथे दिसेल.</div>
+<div id="resumeList">Resume साठी स्वतंत्र Collection जोडलेले नाही.</div>
 </section>
 
 <section id="payments" class="card tab hidden">
@@ -103,10 +106,12 @@ section{scroll-margin-top:10px}
 <label>ग्राहकाचे नाव</label>
 <input id="payName" placeholder="ग्राहकाचे नाव">
 <label>रक्कम</label>
-<input id="payAmount" type="number" min="0" placeholder="रक्कम">
+<input id="payAmount" type="number" min="1" placeholder="रक्कम">
 <label>पेमेंट प्रकार</label>
 <select id="payMethod">
-<option>Cash</option><option>UPI</option><option>Bank</option>
+<option>Cash</option>
+<option>UPI</option>
+<option>Bank</option>
 </select>
 <button id="savePayment" class="green">पेमेंट जतन करा</button>
 <div id="paymentList"></div>
@@ -117,7 +122,7 @@ section{scroll-margin-top:10px}
 <label>खर्चाचे नाव</label>
 <input id="expenseName" placeholder="उदा. स्टेशनरी">
 <label>रक्कम</label>
-<input id="expenseAmount" type="number" min="0" placeholder="रक्कम">
+<input id="expenseAmount" type="number" min="1" placeholder="रक्कम">
 <label>दिनांक</label>
 <input id="expenseDate" type="date">
 <button id="saveExpense" class="purple">खर्च जतन करा</button>
@@ -129,7 +134,7 @@ section{scroll-margin-top:10px}
 <p>एकूण जमा: <b id="reportIncome">₹0</b></p>
 <p>एकूण खर्च: <b id="reportExpense">₹0</b></p>
 <p>शिल्लक: <b id="reportBalance">₹0</b></p>
-<p class="small">हा रिपोर्ट या Admin Panel मधील जतन केलेल्या नोंदींवर आधारित आहे.</p>
+<p class="small">हा रिपोर्ट Admin Panel मधील नोंदींवर आधारित आहे.</p>
 </section>
 
 </div>
@@ -137,24 +142,52 @@ section{scroll-margin-top:10px}
 
 <script type="module">
 import {auth,db} from "./firebase-config.js";
+
 import {
- signInWithEmailAndPassword,onAuthStateChanged,signOut
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
 import {
- collection,getDocs,addDoc,doc,updateDoc,deleteDoc,
- query,orderBy,serverTimestamp
+ collection,getDocs,addDoc,doc,updateDoc,
+ serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const ADMIN="pandharep8@gmail.com";
+const APP_LINK="https://pandharep8-hub.github.io/seva-computer-nerad/";
+const CONTACT="9623557142";
+
 const $=id=>document.getElementById(id);
 let payments=[],expenses=[];
 
 function safe(v){
  return String(v??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
  })[c]);
 }
-function money(v){return "₹"+(Number(v)||0).toLocaleString("en-IN")}
+
+function money(v){
+ return "₹"+(Number(v)||0).toLocaleString("en-IN");
+}
+
+function amountOf(d){
+ return Number(d.amount ?? d.price ?? 0) || 0;
+}
+
+function paidOf(d){
+ return Number(d.paidAmount ?? 0) || 0;
+}
+
+function workOf(d){
+ return d.workStatus || d.status || "pending";
+}
+
+function paymentOf(d){
+ if(d.paymentStatus) return d.paymentStatus;
+ return paidOf(d)>=amountOf(d) && amountOf(d)>0 ? "paid":"unpaid";
+}
 
 window.openTab=id=>{
  document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));
@@ -165,18 +198,28 @@ window.openTab=id=>{
 $("loginBtn").onclick=async()=>{
  const email=$("email").value.trim().toLowerCase();
  const password=$("password").value;
- if(!email||!password){$("loginMsg").textContent="Gmail आणि Password भरा.";return;}
+
+ if(!email||!password){
+  $("loginMsg").textContent="Gmail आणि Password भरा.";
+  return;
+ }
+
  $("loginBtn").disabled=true;
  $("loginMsg").textContent="Login होत आहे...";
+
  try{
   const r=await signInWithEmailAndPassword(auth,email,password);
   if(r.user.email?.toLowerCase()!==ADMIN){
    await signOut(auth);
    $("loginMsg").textContent="हा Admin Gmail नाही.";
   }
- }catch(e){$("loginMsg").textContent="Login त्रुटी: "+e.message;}
- finally{$("loginBtn").disabled=false;}
+ }catch(e){
+  $("loginMsg").textContent="Login त्रुटी: "+e.message;
+ }finally{
+  $("loginBtn").disabled=false;
+ }
 };
+
 $("logoutBtn").onclick=()=>signOut(auth);
 $("refreshBtn").onclick=loadAll;
 
@@ -196,42 +239,224 @@ async function readCollection(name){
  const s=await getDocs(collection(db,name));
  return s.docs.map(d=>({id:d.id,...d.data()}));
 }
+
+function customerName(d){
+ return d.name||d.customerName||d.customer||"नाव उपलब्ध नाही";
+}
+
+function customerPhone(d){
+ return d.mobile||d.phone||d.whatsapp||"";
+}
+
+function sendWhatsApp(d,type){
+ const name=customerName(d);
+ const amount=amountOf(d);
+ const paid=paidOf(d);
+ const balance=Math.max(0,amount-paid);
+
+ const number=String(customerPhone(d)).replace(/\D/g,"");
+
+ if(number.length<10){
+  alert("या ग्राहकाचा योग्य मोबाईल नंबर उपलब्ध नाही.");
+  return;
+ }
+
+ let message="";
+
+ if(type==="work"){
+  message=
+`नमस्कार ${name}! 🙏
+
+आपले Seva Computer Nerad येथील काम पूर्ण झाले आहे.
+
+✅ कामाची स्थिती: पूर्ण
+💰 एकूण रक्कम: ${money(amount)}
+
+🌐 आमची App लिंक:
+${APP_LINK}
+
+📞 संपर्क: ${CONTACT}
+
+सेवा कॉम्प्युटर नेरड
+आपली डिजिटल सेवा, आपल्या दारी!`;
+ }
+
+ if(type==="payment"){
+  message=
+`नमस्कार ${name}! 🙏
+
+आपले Payment प्राप्त झाले आहे.
+
+✅ कामाची स्थिती: ${workOf(d)==="completed"?"पूर्ण":"बाकी"}
+✅ Payment स्थिती: ${paymentOf(d)==="paid"?"पूर्ण":"बाकी"}
+
+💰 एकूण रक्कम: ${money(amount)}
+💵 मिळालेले पैसे: ${money(paid)}
+बाकी रक्कम: ${money(balance)}
+
+🌐 आमची App लिंक:
+${APP_LINK}
+
+📞 संपर्क: ${CONTACT}
+
+सेवा कॉम्प्युटर नेरड`;
+ }
+
+ if(type==="both"){
+  message=
+`नमस्कार ${name}! 🙏
+
+आपले Seva Computer Nerad येथील काम आणि Payment दोन्ही पूर्ण झाले आहेत.
+
+✅ कामाची स्थिती: पूर्ण
+✅ Payment स्थिती: पूर्ण
+
+💰 एकूण रक्कम: ${money(amount)}
+💵 मिळालेले पैसे: ${money(paid)}
+बाकी रक्कम: ${money(balance)}
+
+🌐 आमची App लिंक:
+${APP_LINK}
+
+📞 संपर्क: ${CONTACT}
+
+सेवा कॉम्प्युटर नेरड
+आपली डिजिटल सेवा, आपल्या दारी! 🙏`;
+ }
+
+ window.open(
+  "https://wa.me/91"+number+"?text="+encodeURIComponent(message),
+  "_blank"
+ );
+}
+
+async function setWorkStatus(col,id,status){
+ try{
+  await updateDoc(doc(db,col,id),{
+   workStatus:status,
+   status:status,
+   updatedAt:serverTimestamp()
+  });
+  await loadAll();
+ }catch(e){
+  alert("कामाची स्थिती बदलली नाही: "+e.message);
+ }
+}
+
+async function setPaymentStatus(col,id,status,d){
+ try{
+  const amount=amountOf(d);
+  const paid=status==="paid"?amount:0;
+
+  await updateDoc(doc(db,col,id),{
+   paymentStatus:status,
+   paidAmount:paid,
+   updatedAt:serverTimestamp()
+  });
+
+  await loadAll();
+ }catch(e){
+  alert("Payment स्थिती बदलली नाही: "+e.message);
+ }
+}
+
 function showList(target,items,kind){
- $(target).innerHTML="";
- if(!items.length){$(target).textContent="अद्याप नोंद उपलब्ध नाही.";return;}
+ const box=$(target);
+ box.innerHTML="";
+
+ if(!items.length){
+  box.textContent="अद्याप नोंद उपलब्ध नाही.";
+  return;
+ }
+
  items.forEach(d=>{
   const div=document.createElement("div");
   div.className="item";
-  const name=d.name||d.customerName||d.customer||"नाव उपलब्ध नाही";
-  div.innerHTML="<h3>"+safe(name)+"</h3>";
-  const p=document.createElement("p");
-  p.textContent="मोबाईल: "+(d.mobile||d.phone||"-")+
-   " | रक्कम: "+money(d.amount||d.price)+
-   " | स्थिती: "+(d.status||"pending");
-  div.appendChild(p);
+
+  const name=customerName(d);
+  const amount=amountOf(d);
+  const paid=paidOf(d);
+  const balance=Math.max(0,amount-paid);
+
+  div.innerHTML=`
+   <h3>${safe(name)}</h3>
+   <p>मोबाईल: ${safe(customerPhone(d)||"-")}</p>
+   <p>एकूण रक्कम: <b>${money(amount)}</b></p>
+   <p>मिळालेले पैसे: <b>${money(paid)}</b></p>
+   <p>बाकी रक्कम: <b>${money(balance)}</b></p>
+   <p>
+    <span class="status">काम: ${workOf(d)==="completed"?"पूर्ण":"बाकी"}</span>
+    <span class="status">Payment: ${paymentOf(d)==="paid"?"पूर्ण":"बाकी"}</span>
+   </p>
+  `;
+
   if(kind==="application"||kind==="biodata"){
-   const b=document.createElement("button");
-   b.textContent="पूर्ण झाले";
-   b.onclick=()=>setStatus(kind==="biodata"?"biodataApplications":"applications",d.id,"completed");
-   div.appendChild(b);
-   const w=document.createElement("button");
-   w.className="green";w.textContent="WhatsApp";
-   w.onclick=()=>{
-    const n=String(d.mobile||d.phone||d.whatsapp||"").replace(/\D/g,"");
-    if(n.length<10){alert("योग्य मोबाईल नंबर नाही.");return;}
-    window.open("https://wa.me/91"+n+"?text="+encodeURIComponent("नमस्कार "+name+", Seva Computer Nerad शी संपर्क साधल्याबद्दल धन्यवाद."));
-   };
-   div.appendChild(w);
+   const col=kind==="biodata"?"biodataApplications":"applications";
+
+   const workLabel=document.createElement("p");
+   workLabel.textContent="कामाची स्थिती:";
+   div.appendChild(workLabel);
+
+   const workSelect=document.createElement("select");
+   workSelect.innerHTML=`
+    <option value="pending">काम बाकी</option>
+    <option value="completed">काम पूर्ण</option>
+   `;
+   workSelect.value=workOf(d);
+   div.appendChild(workSelect);
+
+   const workBtn=document.createElement("button");
+   workBtn.className="green";
+   workBtn.textContent="कामाची स्थिती जतन करा";
+   workBtn.onclick=()=>setWorkStatus(col,d.id,workSelect.value);
+   div.appendChild(workBtn);
+
+   const payLabel=document.createElement("p");
+   payLabel.textContent="Payment स्थिती:";
+   div.appendChild(payLabel);
+
+   const paySelect=document.createElement("select");
+   paySelect.innerHTML=`
+    <option value="unpaid">Payment बाकी</option>
+    <option value="paid">Payment पूर्ण</option>
+   `;
+   paySelect.value=paymentOf(d);
+   div.appendChild(paySelect);
+
+   const payBtn=document.createElement("button");
+   payBtn.className="purple";
+   payBtn.textContent="Payment स्थिती जतन करा";
+   payBtn.onclick=()=>setPaymentStatus(col,d.id,paySelect.value,d);
+   div.appendChild(payBtn);
+
+   const msgWork=document.createElement("button");
+   msgWork.className="green";
+   msgWork.textContent="काम पूर्ण WhatsApp";
+   msgWork.onclick=()=>sendWhatsApp(d,"work");
+   div.appendChild(msgWork);
+
+   const msgPay=document.createElement("button");
+   msgPay.className="orange";
+   msgPay.textContent="Payment WhatsApp";
+   msgPay.onclick=()=>sendWhatsApp(d,"payment");
+   div.appendChild(msgPay);
+
+   if(workOf(d)==="completed"&&paymentOf(d)==="paid"){
+    const both=document.createElement("button");
+    both.className="purple";
+    both.textContent="काम + Payment पूर्ण मेसेज";
+    both.onclick=()=>sendWhatsApp(d,"both");
+    div.appendChild(both);
+   }
   }
-  $(target).appendChild(div);
+
+  box.appendChild(div);
  });
 }
-async function setStatus(col,id,status){
- try{await updateDoc(doc(db,col,id),{status});await loadAll();}
- catch(e){alert("अपडेट अयशस्वी: "+e.message);}
-}
+
 async function loadAll(){
  $("statusMsg").textContent="माहिती लोड होत आहे...";
+
  try{
   const [apps,bios,pays,exps]=await Promise.all([
    readCollection("applications"),
@@ -239,48 +464,92 @@ async function loadAll(){
    readCollection("payments"),
    readCollection("expenses")
   ]);
-  payments=pays;expenses=exps;
+
+  payments=pays;
+  expenses=exps;
+
   showList("applicationList",apps,"application");
   showList("biodataList",bios,"biodata");
   showList("paymentList",pays,"payment");
   showList("expenseList",exps,"expense");
+
   $("resumeList").textContent="Resume साठी स्वतंत्र Collection जोडलेले नाही.";
+
   $("total").textContent=apps.length+bios.length;
+
   const income=pays.reduce((a,x)=>a+Number(x.amount||x.price||0),0);
   const cost=exps.reduce((a,x)=>a+Number(x.amount||0),0);
+
+  const appBalance=[...apps,...bios].reduce((a,x)=>{
+   return a+Math.max(0,amountOf(x)-paidOf(x));
+  },0);
+
   $("paid").textContent=money(income);
-  $("unpaid").textContent=money(0);
+  $("unpaid").textContent=money(appBalance);
   $("expenseTotal").textContent=money(cost);
+
   $("reportIncome").textContent=money(income);
   $("reportExpense").textContent=money(cost);
   $("reportBalance").textContent=money(income-cost);
+
   $("statusMsg").textContent="माहिती अपडेट झाली.";
- }catch(e){$("statusMsg").textContent="डेटाबेस त्रुटी: "+e.message;}
+
+ }catch(e){
+  $("statusMsg").textContent="डेटाबेस त्रुटी: "+e.message;
+ }
 }
+
 $("savePayment").onclick=async()=>{
- const name=$("payName").value.trim(),amount=Number($("payAmount").value);
- if(!name||!amount||amount<0){alert("नाव आणि योग्य रक्कम भरा.");return;}
+ const name=$("payName").value.trim();
+ const amount=Number($("payAmount").value);
+
+ if(!name||!amount||amount<=0){
+  alert("नाव आणि योग्य रक्कम भरा.");
+  return;
+ }
+
  try{
   await addDoc(collection(db,"payments"),{
-   name,amount,method:$("payMethod").value,
+   name,
+   amount,
+   method:$("payMethod").value,
    createdAt:serverTimestamp()
   });
-  $("payName").value="";$("payAmount").value="";
-  await loadAll();alert("पेमेंट नोंद झाली.");
- }catch(e){alert("पेमेंट जतन झाले नाही: "+e.message);}
+
+  $("payName").value="";
+  $("payAmount").value="";
+  await loadAll();
+  alert("पेमेंट नोंद झाली.");
+
+ }catch(e){
+  alert("पेमेंट जतन झाले नाही: "+e.message);
+ }
 };
+
 $("saveExpense").onclick=async()=>{
  const name=$("expenseName").value.trim();
  const amount=Number($("expenseAmount").value);
  const date=$("expenseDate").value;
- if(!name||!amount||amount<=0||!date){alert("सर्व माहिती भरा.");return;}
+
+ if(!name||!amount||amount<=0||!date){
+  alert("सर्व माहिती भरा.");
+  return;
+ }
+
  try{
   await addDoc(collection(db,"expenses"),{
-   name,amount,date,createdAt:serverTimestamp()
+   name,amount,date,
+   createdAt:serverTimestamp()
   });
-  $("expenseName").value="";$("expenseAmount").value="";
-  await loadAll();alert("खर्च नोंद झाली.");
- }catch(e){alert("खर्च जतन झाला नाही: "+e.message);}
+
+  $("expenseName").value="";
+  $("expenseAmount").value="";
+  await loadAll();
+  alert("खर्च नोंद झाली.");
+
+ }catch(e){
+  alert("खर्च जतन झाला नाही: "+e.message);
+ }
 };
 </script>
 </body>
