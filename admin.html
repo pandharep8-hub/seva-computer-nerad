@@ -4,39 +4,38 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#075985">
-<title>Seva Computer - Admin Panel</title>
-
+<title>Seva Computer Nerad | Admin</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#e0f2fe,#f5f3ff);color:#172554}
-header{background:linear-gradient(120deg,#075985,#7c3aed);color:white;text-align:center;padding:22px 12px}
-header h1{margin:0}
-.container{max-width:1000px;margin:20px auto;padding:12px}
-.card{background:white;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 6px 22px #0002}
-input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;margin:7px 0 13px;font-size:16px}
-button{border:0;border-radius:9px;padding:11px 15px;background:#075985;color:white;font-weight:bold;font-size:14px;margin:4px;cursor:pointer}
+body{margin:0;font-family:Arial,sans-serif;background:#eef4ff;color:#172554}
+header{background:linear-gradient(120deg,#063970,#075985,#7c3aed);color:white;padding:22px 15px;text-align:center}
+header h1{margin:0;font-size:24px}
+.container{max-width:1100px;margin:auto;padding:14px}
+.card{background:white;border-radius:16px;padding:17px;margin:13px 0;box-shadow:0 5px 20px #00000012}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;margin:7px 0 13px;font-size:15px}
+button{border:0;border-radius:9px;padding:11px 14px;background:#075985;color:white;font-weight:bold;margin:4px;cursor:pointer}
 button:disabled{opacity:.5}
-.red{background:#dc2626}
-.green{background:#15803d}
-.purple{background:#7c3aed}
-.gray{background:#475569}
+.red{background:#dc2626}.green{background:#15803d}.purple{background:#7c3aed}.gray{background:#475569}
 .hidden{display:none!important}
-.application{border:1px solid #dbeafe;padding:14px;border-radius:12px;margin:12px 0}
-.application h3{margin:0 0 8px;color:#075985}
-.small{font-size:13px;color:#64748b}
-.status{font-weight:bold}
-#details{line-height:1.8}
-#details img{max-width:160px;max-height:190px;object-fit:cover;border-radius:10px}
-.row{display:flex;gap:10px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#eff6ff;padding:15px;border-radius:12px;text-align:center}
+.stat b{font-size:23px;color:#075985;display:block;margin-top:7px}
+.nav{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.nav button{margin:0;padding:14px 5px}
+.item{border:1px solid #dbeafe;border-radius:12px;padding:13px;margin:10px 0}
+.item h3{margin:0 0 7px;color:#075985}
+.small{font-size:12px;color:#64748b}
+.row{display:flex;gap:8px;flex-wrap:wrap}
 .row button{flex:1}
-#message{font-weight:bold}
+section{scroll-margin-top:10px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}.nav{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
-
 <body>
+
 <header>
-<h1>🌸 Seva Computer Nerad 🌸</h1>
-<p>Admin Dashboard | शोधा जोडी</p>
+<h1>🌸 सेवा कॉम्प्युटर नेरड 🌸</h1>
+<p>Admin Management Dashboard</p>
 </header>
 
 <div class="container">
@@ -52,305 +51,236 @@ button:disabled{opacity:.5}
 </div>
 
 <div id="dashboard" class="hidden">
+
 <div class="card">
 <div class="row">
-<div style="flex:1">
+<div style="flex:2">
 <h2>Admin Dashboard</h2>
 <p id="adminEmail" class="small"></p>
 </div>
 <button id="logoutBtn" class="red">Logout</button>
 </div>
-<h3>एकूण अर्ज: <span id="total">0</span></h3>
-<button id="refreshBtn">अर्ज Refresh करा</button>
-<p id="listMsg"></p>
+
+<div class="grid">
+<div class="stat">एकूण अर्ज<b id="total">0</b></div>
+<div class="stat">एकूण पेमेंट<b id="paid">₹0</b></div>
+<div class="stat">बाकी पेमेंट<b id="unpaid">₹0</b></div>
+<div class="stat">एकूण खर्च<b id="expenseTotal">₹0</b></div>
+</div>
+<p id="statusMsg"></p>
+<button id="refreshBtn">↻ Refresh</button>
 </div>
 
 <div class="card">
-<h2>📋 ग्राहकांचे Biodata अर्ज</h2>
-<div id="applications"></div>
+<h3>विभाग निवडा</h3>
+<div class="nav">
+<button onclick="openTab('applications')">📋 ग्राहक अर्ज</button>
+<button onclick="openTab('biodata')">📄 Biodata</button>
+<button onclick="openTab('resume')">💼 Resume</button>
+<button onclick="openTab('payments')">💰 पेमेंट</button>
+<button onclick="openTab('expenses')">🧾 खर्च</button>
+<button onclick="openTab('reports')">📊 रिपोर्ट</button>
+</div>
 </div>
 
-<div class="card hidden" id="detailCard">
-<h2>📄 Biodata माहिती</h2>
-<div id="details"></div>
-<div class="row">
-<button id="pdfBtn" class="purple">PDF / Print तयार करा</button>
-<button id="whatsappBtn" class="green">WhatsApp संदेश</button>
-</div>
-<div class="row">
-<button id="completeBtn" class="green">अर्ज पूर्ण करा</button>
-<button id="pendingBtn" class="gray">प्रलंबित ठेवा</button>
-<button id="deleteBtn" class="red">अर्ज Delete करा</button>
-</div>
-<p id="actionMsg"></p>
-</div>
+<section id="applications" class="card tab">
+<h2>📋 ग्राहकांचे अर्ज</h2>
+<div id="applicationList">लोड होत आहे...</div>
+</section>
+
+<section id="biodata" class="card tab hidden">
+<h2>📄 Biodata अर्ज</h2>
+<div id="biodataList">लोड होत आहे...</div>
+</section>
+
+<section id="resume" class="card tab hidden">
+<h2>💼 Resume अर्ज</h2>
+<div id="resumeList">Resume अर्जांची नोंद येथे दिसेल.</div>
+</section>
+
+<section id="payments" class="card tab hidden">
+<h2>💰 पेमेंट नोंदणी</h2>
+<label>ग्राहकाचे नाव</label>
+<input id="payName" placeholder="ग्राहकाचे नाव">
+<label>रक्कम</label>
+<input id="payAmount" type="number" min="0" placeholder="रक्कम">
+<label>पेमेंट प्रकार</label>
+<select id="payMethod">
+<option>Cash</option><option>UPI</option><option>Bank</option>
+</select>
+<button id="savePayment" class="green">पेमेंट जतन करा</button>
+<div id="paymentList"></div>
+</section>
+
+<section id="expenses" class="card tab hidden">
+<h2>🧾 खर्च नोंदणी</h2>
+<label>खर्चाचे नाव</label>
+<input id="expenseName" placeholder="उदा. स्टेशनरी">
+<label>रक्कम</label>
+<input id="expenseAmount" type="number" min="0" placeholder="रक्कम">
+<label>दिनांक</label>
+<input id="expenseDate" type="date">
+<button id="saveExpense" class="purple">खर्च जतन करा</button>
+<div id="expenseList"></div>
+</section>
+
+<section id="reports" class="card tab hidden">
+<h2>📊 आर्थिक रिपोर्ट</h2>
+<p>एकूण जमा: <b id="reportIncome">₹0</b></p>
+<p>एकूण खर्च: <b id="reportExpense">₹0</b></p>
+<p>शिल्लक: <b id="reportBalance">₹0</b></p>
+<p class="small">हा रिपोर्ट या Admin Panel मधील जतन केलेल्या नोंदींवर आधारित आहे.</p>
+</section>
+
 </div>
 </div>
 
 <script type="module">
 import {auth,db} from "./firebase-config.js";
-
 import {
- signInWithEmailAndPassword,
- onAuthStateChanged,
- signOut
+ signInWithEmailAndPassword,onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
 import {
- collection,getDocs,doc,updateDoc,deleteDoc,query,orderBy
+ collection,getDocs,addDoc,doc,updateDoc,deleteDoc,
+ query,orderBy,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const ADMIN_EMAIL="pandharep8@gmail.com";
+const ADMIN="pandharep8@gmail.com";
 const $=id=>document.getElementById(id);
+let payments=[],expenses=[];
 
-let selectedId=null;
-let selectedData=null;
-
-function safe(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
+function safe(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  })[c]);
 }
+function money(v){return "₹"+(Number(v)||0).toLocaleString("en-IN")}
+
+window.openTab=id=>{
+ document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));
+ $(id).classList.remove("hidden");
+ $(id).scrollIntoView({behavior:"smooth"});
+};
 
 $("loginBtn").onclick=async()=>{
- const email=$("email").value.trim();
+ const email=$("email").value.trim().toLowerCase();
  const password=$("password").value;
-
- if(!email||!password){
-  $("loginMsg").textContent="Gmail आणि Password भरा.";
-  return;
- }
-
+ if(!email||!password){$("loginMsg").textContent="Gmail आणि Password भरा.";return;}
  $("loginBtn").disabled=true;
  $("loginMsg").textContent="Login होत आहे...";
-
  try{
-  const result=await signInWithEmailAndPassword(auth,email,password);
-
-  if(result.user.email?.toLowerCase()!==ADMIN_EMAIL){
+  const r=await signInWithEmailAndPassword(auth,email,password);
+  if(r.user.email?.toLowerCase()!==ADMIN){
    await signOut(auth);
    $("loginMsg").textContent="हा Admin Gmail नाही.";
   }
- }catch(e){
-  $("loginMsg").textContent="Login अयशस्वी: "+e.message;
- }finally{
-  $("loginBtn").disabled=false;
- }
+ }catch(e){$("loginMsg").textContent="Login त्रुटी: "+e.message;}
+ finally{$("loginBtn").disabled=false;}
 };
-
 $("logoutBtn").onclick=()=>signOut(auth);
-$("refreshBtn").onclick=loadApplications;
+$("refreshBtn").onclick=loadAll;
 
 onAuthStateChanged(auth,async user=>{
- if(user&&user.email?.toLowerCase()===ADMIN_EMAIL){
+ if(user&&user.email?.toLowerCase()===ADMIN){
   $("loginBox").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
   $("adminEmail").textContent=user.email;
-  await loadApplications();
+  await loadAll();
  }else{
   $("loginBox").classList.remove("hidden");
   $("dashboard").classList.add("hidden");
  }
 });
 
-async function loadApplications(){
- $("listMsg").textContent="अर्ज लोड होत आहेत...";
- $("applications").innerHTML="";
-
- try{
-  const q=query(collection(db,"biodataApplications"),orderBy("createdAt","desc"));
-  const snapshot=await getDocs(q);
-
-  $("total").textContent=snapshot.size;
-
-  if(snapshot.empty){
-   $("applications").textContent="अद्याप कोणताही अर्ज आलेला नाही.";
-   $("listMsg").textContent="";
-   return;
-  }
-
-  snapshot.forEach(item=>{
-   const d=item.data();
-   const div=document.createElement("div");
-   div.className="application";
-
-   const title=document.createElement("h3");
-   title.textContent=(d.gender||"")+" - "+(d.name||"नाव नाही");
-
-   const info=document.createElement("p");
-   info.textContent="मोबाईल: "+(d.mobile||"-")+
-    " | डिझाईन: "+(d.design||"-")+
-    " | किंमत: ₹"+(d.price||"-");
-
-   const status=document.createElement("p");
-   status.className="status";
-   status.textContent="स्थिती: "+(d.status||"pending");
-
-   const btn=document.createElement("button");
-   btn.textContent="माहिती पहा";
-   btn.onclick=()=>showDetails(item.id,d);
-
-   div.append(title,info,status,btn);
-   $("applications").appendChild(div);
-  });
-
-  $("listMsg").textContent="अर्ज लोड झाले.";
- }catch(e){
-  $("listMsg").textContent="त्रुटी: "+e.message;
- }
+async function readCollection(name){
+ const s=await getDocs(collection(db,name));
+ return s.docs.map(d=>({id:d.id,...d.data()}));
 }
-
-function showDetails(id,d){
- selectedId=id;
- selectedData=d;
-
- const fields=[
- ["नाव",d.name],["वधू / वर",d.gender],["जन्मतारीख",d.dob],
- ["वय",d.age],["उंची",d.height],["शिक्षण",d.education],
- ["व्यवसाय",d.occupation],["उत्पन्न",d.income],
- ["वडील",d.father],["आई",d.mother],
- ["भाऊ",d.brothers],["बहिणी",d.sisters],
- ["गाव",d.village],["तालुका",d.taluka],["जिल्हा",d.district],
- ["कुटुंब माहिती",d.family],["धर्म",d.religion],
- ["जात",d.caste],["गोत्र / देवक",d.devak],
- ["मामेकुळ",d.mamakul],["अपेक्षित जोडीदार",d.expectation],
- ["मोबाईल",d.mobile],["WhatsApp",d.whatsapp],
- ["डिझाईन",d.design],["किंमत","₹"+(d.price||0)],
- ["स्थिती",d.status]
- ];
-
- let html="";
- if(d.photoURL){
-  html+='<p><img src="'+safe(d.photoURL)+'" alt="ग्राहकाचा फोटो"></p>';
- }
-
- fields.forEach(([label,value])=>{
-  if(value!==undefined&&value!==null&&value!==""){
-   html+='<p><b>'+safe(label)+':</b> '+safe(value)+'</p>';
+function showList(target,items,kind){
+ $(target).innerHTML="";
+ if(!items.length){$(target).textContent="अद्याप नोंद उपलब्ध नाही.";return;}
+ items.forEach(d=>{
+  const div=document.createElement("div");
+  div.className="item";
+  const name=d.name||d.customerName||d.customer||"नाव उपलब्ध नाही";
+  div.innerHTML="<h3>"+safe(name)+"</h3>";
+  const p=document.createElement("p");
+  p.textContent="मोबाईल: "+(d.mobile||d.phone||"-")+
+   " | रक्कम: "+money(d.amount||d.price)+
+   " | स्थिती: "+(d.status||"pending");
+  div.appendChild(p);
+  if(kind==="application"||kind==="biodata"){
+   const b=document.createElement("button");
+   b.textContent="पूर्ण झाले";
+   b.onclick=()=>setStatus(kind==="biodata"?"biodataApplications":"applications",d.id,"completed");
+   div.appendChild(b);
+   const w=document.createElement("button");
+   w.className="green";w.textContent="WhatsApp";
+   w.onclick=()=>{
+    const n=String(d.mobile||d.phone||d.whatsapp||"").replace(/\D/g,"");
+    if(n.length<10){alert("योग्य मोबाईल नंबर नाही.");return;}
+    window.open("https://wa.me/91"+n+"?text="+encodeURIComponent("नमस्कार "+name+", Seva Computer Nerad शी संपर्क साधल्याबद्दल धन्यवाद."));
+   };
+   div.appendChild(w);
   }
+  $(target).appendChild(div);
  });
-
- $("details").innerHTML=html;
- $("detailCard").classList.remove("hidden");
- $("actionMsg").textContent="";
- $("detailCard").scrollIntoView({behavior:"smooth"});
 }
-
-function makePrintPage(d){
- const fields=[
- ["नाव",d.name],["वधू / वर",d.gender],["जन्मतारीख",d.dob],
- ["वय",d.age],["उंची",d.height],["शिक्षण",d.education],
- ["व्यवसाय",d.occupation],["उत्पन्न",d.income],
- ["वडील",d.father],["आई",d.mother],
- ["भाऊ",d.brothers],["बहिणी",d.sisters],
- ["मूळ गाव",d.village],["तालुका",d.taluka],
- ["जिल्हा",d.district],["कुटुंब माहिती",d.family],
- ["धर्म",d.religion],["जात",d.caste],
- ["गोत्र / देवक",d.devak],["मामेकुळ",d.mamakul],
- ["अपेक्षा",d.expectation],["संपर्क",d.mobile]
- ];
-
- const palettes=[
- ["#7c2d12","#fff7ed"],["#075985","#eff6ff"],
- ["#6b21a8","#faf5ff"],["#166534","#f0fdf4"],
- ["#9d174d","#fdf2f8"]
- ];
- const n=Number((d.design||"Design 1").replace("Design ",""))||1;
- const colors=palettes[(n-1)%palettes.length];
-
- let rows=fields.filter(x=>x[1]!==undefined&&x[1]!==null&&x[1]!=="")
- .map(x=>'<tr><th>'+safe(x[0])+'</th><td>'+safe(x[1])+'</td></tr>').join("");
-
- const photo=d.photoURL?
- '<img class="photo" src="'+safe(d.photoURL)+'">':"";
-
- return `<!DOCTYPE html>
- <html lang="mr"><head><meta charset="UTF-8">
- <title>Biodata - ${safe(d.name)}</title>
- <style>
- *{box-sizing:border-box}
- body{font-family:Arial,sans-serif;margin:0;padding:25px;background:white;color:#222}
- .sheet{max-width:750px;margin:auto;border:8px double ${colors[0]};padding:20px;background:${colors[1]}}
- h1{text-align:center;color:${colors[0]};margin:8px}
- .subtitle{text-align:center;margin-bottom:20px}
- .photo{display:block;max-width:130px;max-height:160px;object-fit:cover;margin:10px auto;border:3px solid ${colors[0]};border-radius:8px}
- table{width:100%;border-collapse:collapse;margin-top:15px}
- th,td{border:1px solid ${colors[0]};padding:9px;text-align:left}
- th{width:35%;color:${colors[0]};background:#ffffff}
- .footer{text-align:center;margin-top:25px;color:${colors[0]};font-weight:bold}
- @media print{body{padding:0}.sheet{max-width:none;min-height:95vh}}
- </style></head><body>
- <div class="sheet">
- <h1>॥ शुभ विवाह ॥</h1>
- <h1>विवाह परिचय पत्र</h1>
- <p class="subtitle">Seva Computer Nerad</p>
- ${photo}
- <table>${rows}</table>
- <div class="footer">Seva Computer Nerad | 9623557142</div>
- </div>
- <script>window.onload=()=>{setTimeout(()=>window.print(),700)};<\/script>
- </body></html>`;
+async function setStatus(col,id,status){
+ try{await updateDoc(doc(db,col,id),{status});await loadAll();}
+ catch(e){alert("अपडेट अयशस्वी: "+e.message);}
 }
-
-$("pdfBtn").onclick=()=>{
- if(!selectedData)return;
- const win=window.open("","_blank");
- if(!win){
-  $("actionMsg").textContent="Popup परवानगी द्या आणि पुन्हा प्रयत्न करा.";
-  return;
- }
- win.document.open();
- win.document.write(makePrintPage(selectedData));
- win.document.close();
-};
-
-$("whatsappBtn").onclick=()=>{
- if(!selectedData)return;
- const d=selectedData;
- const number=String(d.whatsapp||d.mobile||"").replace(/\D/g,"");
- if(number.length!==10){
-  $("actionMsg").textContent="योग्य WhatsApp नंबर उपलब्ध नाही.";
-  return;
- }
-
- const message=
- "नमस्कार "+(d.name||"")+
- ", आपला Biodata तयार करण्याची प्रक्रिया सुरू आहे. "+
- "Seva Computer Nerad शी संपर्कात राहा. धन्यवाद.";
-
- window.open("https://wa.me/91"+number+"?text="+encodeURIComponent(message),"_blank");
-};
-
-async function changeStatus(status){
- if(!selectedId)return;
+async function loadAll(){
+ $("statusMsg").textContent="माहिती लोड होत आहे...";
  try{
-  await updateDoc(doc(db,"biodataApplications",selectedId),{status});
-  $("actionMsg").textContent="स्थिती अपडेट झाली.";
-  selectedData.status=status;
-  await loadApplications();
-  showDetails(selectedId,selectedData);
- }catch(e){
-  $("actionMsg").textContent="त्रुटी: "+e.message;
- }
+  const [apps,bios,pays,exps]=await Promise.all([
+   readCollection("applications"),
+   readCollection("biodataApplications"),
+   readCollection("payments"),
+   readCollection("expenses")
+  ]);
+  payments=pays;expenses=exps;
+  showList("applicationList",apps,"application");
+  showList("biodataList",bios,"biodata");
+  showList("paymentList",pays,"payment");
+  showList("expenseList",exps,"expense");
+  $("resumeList").textContent="Resume साठी स्वतंत्र Collection जोडलेले नाही.";
+  $("total").textContent=apps.length+bios.length;
+  const income=pays.reduce((a,x)=>a+Number(x.amount||x.price||0),0);
+  const cost=exps.reduce((a,x)=>a+Number(x.amount||0),0);
+  $("paid").textContent=money(income);
+  $("unpaid").textContent=money(0);
+  $("expenseTotal").textContent=money(cost);
+  $("reportIncome").textContent=money(income);
+  $("reportExpense").textContent=money(cost);
+  $("reportBalance").textContent=money(income-cost);
+  $("statusMsg").textContent="माहिती अपडेट झाली.";
+ }catch(e){$("statusMsg").textContent="डेटाबेस त्रुटी: "+e.message;}
 }
-
-$("completeBtn").onclick=()=>changeStatus("completed");
-$("pendingBtn").onclick=()=>changeStatus("pending");
-
-$("deleteBtn").onclick=async()=>{
- if(!selectedId)return;
- if(!confirm("हा अर्ज कायमचा Delete करायचा आहे का?"))return;
-
+$("savePayment").onclick=async()=>{
+ const name=$("payName").value.trim(),amount=Number($("payAmount").value);
+ if(!name||!amount||amount<0){alert("नाव आणि योग्य रक्कम भरा.");return;}
  try{
-  await deleteDoc(doc(db,"biodataApplications",selectedId));
-  $("detailCard").classList.add("hidden");
-  selectedId=null;
-  selectedData=null;
-  $("actionMsg").textContent="अर्ज Delete झाला.";
-  await loadApplications();
- }catch(e){
-  $("actionMsg").textContent="Delete अयशस्वी: "+e.message;
- }
+  await addDoc(collection(db,"payments"),{
+   name,amount,method:$("payMethod").value,
+   createdAt:serverTimestamp()
+  });
+  $("payName").value="";$("payAmount").value="";
+  await loadAll();alert("पेमेंट नोंद झाली.");
+ }catch(e){alert("पेमेंट जतन झाले नाही: "+e.message);}
+};
+$("saveExpense").onclick=async()=>{
+ const name=$("expenseName").value.trim();
+ const amount=Number($("expenseAmount").value);
+ const date=$("expenseDate").value;
+ if(!name||!amount||amount<=0||!date){alert("सर्व माहिती भरा.");return;}
+ try{
+  await addDoc(collection(db,"expenses"),{
+   name,amount,date,createdAt:serverTimestamp()
+  });
+  $("expenseName").value="";$("expenseAmount").value="";
+  await loadAll();alert("खर्च नोंद झाली.");
+ }catch(e){alert("खर्च जतन झाला नाही: "+e.message);}
 };
 </script>
 </body>
