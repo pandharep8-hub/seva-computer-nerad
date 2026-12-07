@@ -66,6 +66,7 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:18px 0}
 <label>Password</label>
 <input id="password" type="password" placeholder="Password">
 <button id="loginBtn">Login करा</button>
+<button type="button" id="forgotBtn" class="gray">Password विसरलात? Reset Email पाठवा</button>
 <p id="loginMsg"></p>
 </div>
 
@@ -242,8 +243,12 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:18px 0}
 
 <script type="module">
 import {auth,db} from "./firebase-config.js";
-import {signInWithEmailAndPassword,onAuthStateChanged,signOut}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut,
+  sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {collection,getDocs,addDoc,doc,updateDoc,deleteDoc,serverTimestamp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -298,11 +303,43 @@ $("loginBtn").disabled=true;
 try{
 const r=await signInWithEmailAndPassword(auth,email,password);
 if(r.user.email?.toLowerCase()!==ADMIN){
-await signOut(auth);$("loginMsg").textContent="हा Admin Gmail नाही.";
+await signOut(auth);
+$("loginMsg").textContent="हा Admin Gmail नाही.";
 }
-}catch(e){$("loginMsg").textContent="Login त्रुटी: "+e.message}
+}catch(e){
+$("loginMsg").textContent="Login त्रुटी: "+e.message;
+}
 finally{$("loginBtn").disabled=false}
 };
+
+/* नवीन सुविधा: Password Reset Email */
+$("forgotBtn").onclick=async()=>{
+const email=getVal("email").toLowerCase();
+
+if(!email){
+$("loginMsg").textContent="आधी Admin Gmail भरा.";
+return;
+}
+
+if(email!==ADMIN){
+$("loginMsg").textContent="कृपया योग्य Admin Gmail भरा.";
+return;
+}
+
+$("forgotBtn").disabled=true;
+$("loginMsg").textContent="Reset Email पाठवत आहे...";
+
+try{
+await sendPasswordResetEmail(auth,email);
+$("loginMsg").textContent="Password Reset Email पाठवला आहे. Gmail Inbox आणि Spam तपासा.";
+}catch(e){
+$("loginMsg").textContent="Reset त्रुटी: "+e.message;
+}
+finally{
+$("forgotBtn").disabled=false;
+}
+};
+
 $("logoutBtn").onclick=()=>signOut(auth);
 $("refreshBtn").onclick=loadAll;
 
@@ -352,6 +389,8 @@ $("resumeSelectedPrice").textContent=name+" - "+money(price);
 box.appendChild(card);
 });
 }
+
+/* डिझाइन दाखवा */
 renderDesigns("bioDesigns",bioDesignData,"bio");
 renderDesigns("resumeDesigns",resumeDesignData,"resume");
 
