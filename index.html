@@ -4,7 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#075985">
+
 <title>Seva Computer Nerad | Digital Services</title>
+
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f1f5fb;color:#172554}
@@ -31,13 +36,13 @@ input,select,textarea{width:100%;padding:12px;margin:7px 0 12px;border:1px solid
 button{background:#075985;color:white;border:0;padding:12px 17px;border-radius:9px;font-weight:bold;cursor:pointer}
 .back{background:#475569}
 .green{background:#15803d}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
 footer{background:#082f49;color:white;text-align:center;padding:25px;margin-top:28px}
 footer a{color:#bae6fd}
 .small{font-size:12px;color:#64748b}
 @media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -60,6 +65,7 @@ footer a{color:#bae6fd}
 </div>
 
 <h2>आमच्या डिजिटल सेवा निवडा</h2>
+
 <div class="grid">
 <div class="service" onclick="show('महिला योजना')"><div class="symbol">👩</div><h3>महिला योजना</h3><p>महिलांसाठी विविध सेवा</p></div>
 <div class="service" onclick="show('शेतकरी योजना')"><div class="symbol">🌾</div><h3>शेतकरी योजना</h3><p>शेतकरी योजना व प्रमाणपत्रे</p></div>
@@ -77,6 +83,7 @@ footer a{color:#bae6fd}
 <div id="list"></div>
 
 <h3>सेवेसाठी अर्ज करा</h3>
+
 <form id="requestForm" onsubmit="sendRequest(event)">
 <label>ग्राहकाचे पूर्ण नाव</label>
 <input id="customer" required placeholder="पूर्ण नाव">
@@ -127,17 +134,13 @@ footer a{color:#bae6fd}
 </div>
 
 </div>
-<p style="margin-top:20px">
-<a href="admin.html"
-style="color:#bae6fd;text-decoration:none;font-size:13px">
-🔐 Admin Login
-</a>
-</p>
+
 <footer>
 <h3>सेवा कॉम्प्युटर नेरड</h3>
 <p>आपली सेवा, आमचे कर्तव्य</p>
 <p>WhatsApp: 9623557142</p>
 <p><a href="https://pandharep8-hub.github.io/seva-computer-nerad/">अधिकृत वेबसाइट</a></p>
+<p><a href="admin.html">🔐 Admin Login</a></p>
 </footer>
 
 <script>
@@ -212,70 +215,98 @@ const services={
 
 let currentService="";
 
-function show(name){
- currentService=name;
- $("details").style.display="block";
- $("heading").textContent=name;
- $("list").innerHTML="";
- (services[name]||[]).forEach(s=>{
-  const div=document.createElement("div");
-  div.className="item";
-  const b=document.createElement("b");
-  b.textContent=s[0];
-  const price=document.createElement("span");
-  price.className="price";
-  price.textContent=s[1]?" — "+s[1]:"";
-  div.append(b,price);
-  $("list").appendChild(div);
- });
- $("details").scrollIntoView({behavior:"smooth"});
-}
 function $(id){return document.getElementById(id)}
-function closeDetails(){$("details").style.display="none"}
+
+function show(name){
+currentService=name;
+$("details").style.display="block";
+$("heading").textContent=name;
+$("list").innerHTML="";
+(services[name]||[]).forEach(s=>{
+const div=document.createElement("div");
+div.className="item";
+const b=document.createElement("b");
+b.textContent=s[0];
+const price=document.createElement("span");
+price.className="price";
+price.textContent=s[1]?" — "+s[1]:"";
+div.append(b,price);
+$("list").appendChild(div);
+});
+$("details").scrollIntoView({behavior:"smooth"});
+}
+
+function closeDetails(){
+$("details").style.display="none";
+}
 
 function calculateDelivery(){
- let village=$("village").value;
- let delivery=$("delivery").value;
- let distance=Number($("distance").value)||0;
- let cost=0;
- if(delivery==="होय"){
-  if(village==="नेरड"||village==="पुरड")cost=20;
-  else if(village==="इतर गाव")cost=distance*10;
- }
- $("deliveryCost").textContent=delivery==="होय"?"घरपोच शुल्क: ₹"+cost:"घरपोच शुल्क: ₹0";
- return cost;
+let village=$("village").value;
+let delivery=$("delivery").value;
+let distance=Number($("distance").value)||0;
+let cost=0;
+
+if(delivery==="होय"){
+if(village==="नेरड"||village==="पुरड")cost=20;
+else if(village==="इतर गाव")cost=distance*10;
 }
+
+$("deliveryCost").textContent=
+delivery==="होय"?"घरपोच शुल्क: ₹"+cost:"घरपोच शुल्क: ₹0";
+
+return cost;
+}
+
 ["village","delivery","distance"].forEach(id=>{
- $(id).addEventListener("change",calculateDelivery);
- $(id).addEventListener("input",calculateDelivery);
+$(id).addEventListener("change",calculateDelivery);
+$(id).addEventListener("input",calculateDelivery);
 });
 
 function sendRequest(e){
- e.preventDefault();
- const name=$("customer").value.trim();
- const phone=$("phone").value.trim();
- const village=$("village").value;
- const delivery=$("delivery").value;
- const distance=Number($("distance").value)||0;
- const fee=calculateDelivery();
- if(delivery==="होय"&&village==="इतर गाव"&&distance<=0){
-  alert("इतर गावासाठी अंतर भरा.");
-  return;
- }
- const consent=$("consent").checked?"होय":"नाही";
- const message=
- "सेवा कॉम्प्युटर नेरड - नवीन अर्ज\n"+
- "सेवा: "+currentService+"\n"+
- "नाव: "+name+"\n"+
- "मोबाईल: "+phone+"\n"+
- "गाव: "+village+"\n"+
- "घरपोच: "+delivery+"\n"+
- "अंतर: "+distance+" KM\n"+
- "घरपोच शुल्क: ₹"+fee+"\n"+
- "कागदपत्रे: "+$("documents").value+"\n"+
- "WhatsApp संमती: "+consent;
- window.open("https://wa.me/919623557142?text="+encodeURIComponent(message),"_blank");
+e.preventDefault();
+
+const name=$("customer").value.trim();
+const phone=$("phone").value.trim();
+const village=$("village").value;
+const delivery=$("delivery").value;
+const distance=Number($("distance").value)||0;
+const fee=calculateDelivery();
+
+if(delivery==="होय"&&village==="इतर गाव"&&distance<=0){
+alert("इतर गावासाठी अंतर भरा.");
+return;
+}
+
+const consent=$("consent").checked?"होय":"नाही";
+
+const message=
+"सेवा कॉम्प्युटर नेरड - नवीन अर्ज\n"+
+"सेवा: "+currentService+"\n"+
+"नाव: "+name+"\n"+
+"मोबाईल: "+phone+"\n"+
+"गाव: "+village+"\n"+
+"घरपोच: "+delivery+"\n"+
+"अंतर: "+distance+" KM\n"+
+"घरपोच शुल्क: ₹"+fee+"\n"+
+"कागदपत्रे: "+$("documents").value+"\n"+
+"WhatsApp संमती: "+consent;
+
+window.open(
+"https://wa.me/919623557142?text="+encodeURIComponent(message),
+"_blank"
+);
 }
 </script>
+
+<script>
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("./sw.js")
+.then(()=>console.log("Service Worker Registered"))
+.catch(error=>console.error("SW Error:",error));
+});
+}
+</script>
+
 </body>
 </html>
