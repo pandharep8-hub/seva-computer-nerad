@@ -12,79 +12,427 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5fb;color:#172554}
-header{background:linear-gradient(135deg,#052e59,#087eae,#6d28d9);color:white;text-align:center;padding:27px 15px 24px}
-header h1{font-size:27px;margin:5px}
-header p{margin:8px}
-.contact{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:15px}
-.contact a{color:white;text-decoration:none;background:#ffffff25;padding:10px 15px;border-radius:25px}
-.container{max-width:1050px;margin:auto;padding:15px}
-.banner{background:linear-gradient(120deg,#dbeafe,#e0f2fe);border-radius:18px;padding:20px;text-align:center;margin:15px 0}
-.banner h2{color:#075985;margin-top:0}
-.banner p{line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.service{background:white;border:1px solid #dbeafe;border-radius:17px;padding:19px 9px;text-align:center;box-shadow:0 5px 15px #00000010;cursor:pointer}
-.service:active{transform:scale(.97)}
-.symbol{font-size:35px}
-.service h3{font-size:15px;color:#075985;margin:8px 0}
-.service p{font-size:12px;color:#64748b;margin:4px}
-#details{display:none;background:white;padding:18px;border-radius:17px;margin-top:18px;box-shadow:0 5px 20px #00000012}
-.item{border-bottom:1px solid #e2e8f0;padding:12px 0;line-height:1.5}
-.price{color:#087e43;font-weight:bold}
-label{display:block;font-size:14px;font-weight:bold;margin-top:5px}
-input,select,textarea{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #cbd5e1;border-radius:9px;font-size:15px}
-button{background:#075985;color:white;border:0;padding:12px 17px;border-radius:9px;font-weight:bold;cursor:pointer}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#e0f2fe,#eef2ff,#f8fafc);
+color:#172554;
+}
+
+header{
+background:linear-gradient(135deg,#061b49,#075985,#4338ca);
+color:white;
+text-align:center;
+padding:30px 15px;
+border-radius:0 0 30px 30px;
+box-shadow:0 12px 30px #0f172a40;
+position:relative;
+overflow:hidden;
+}
+
+header:before{
+content:"";
+position:absolute;
+width:230px;
+height:230px;
+background:#ffffff15;
+border-radius:50%;
+top:-120px;
+right:-50px;
+}
+
+header:after{
+content:"";
+position:absolute;
+width:180px;
+height:180px;
+background:#ffffff12;
+border-radius:50%;
+bottom:-110px;
+left:-40px;
+}
+
+header>*{position:relative;z-index:1}
+
+.logo{
+font-size:48px;
+filter:drop-shadow(0 5px 5px #0005);
+}
+
+header h1{
+font-size:27px;
+margin:7px;
+text-shadow:0 4px 8px #0006;
+}
+
+header p{font-size:14px}
+
+.contact{
+display:flex;
+justify-content:center;
+gap:9px;
+flex-wrap:wrap;
+margin-top:17px;
+}
+
+.contact a{
+color:white;
+text-decoration:none;
+background:#ffffff25;
+border:1px solid #ffffff55;
+padding:11px 17px;
+border-radius:25px;
+box-shadow:0 5px 12px #0002;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:15px;
+}
+
+.banner{
+background:linear-gradient(135deg,#075985,#2563eb,#6d28d9);
+color:white;
+border-radius:22px;
+padding:25px 17px;
+text-align:center;
+margin:18px 0;
+box-shadow:0 12px 25px #07598540;
+transform:perspective(800px) rotateX(1deg);
+}
+
+.banner h2{font-size:23px;margin-top:0}
+.banner p{line-height:1.7}
+
+.banner a{
+display:inline-block;
+background:#16a34a;
+color:white;
+text-decoration:none;
+padding:13px 22px;
+border-radius:12px;
+font-weight:bold;
+box-shadow:0 6px 0 #166534,0 10px 15px #0003;
+margin-top:8px;
+}
+
+.section-title{
+text-align:center;
+margin:28px 0 15px;
+color:#075985;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:13px;
+}
+
+.service{
+background:linear-gradient(145deg,#ffffff,#e8f3ff);
+border:1px solid white;
+border-radius:20px;
+padding:20px 9px;
+text-align:center;
+box-shadow:7px 7px 15px #94a3b855,-5px -5px 12px #ffffff;
+cursor:pointer;
+transition:.25s;
+}
+
+.service:hover{
+transform:translateY(-5px) scale(1.02);
+box-shadow:0 14px 25px #07598535;
+}
+
+.service:active{transform:scale(.96)}
+
+.symbol{
+font-size:38px;
+filter:drop-shadow(0 5px 4px #0002);
+}
+
+.service h3{
+font-size:15px;
+color:#075985;
+margin:9px 0 5px;
+}
+
+.service p{
+font-size:12px;
+color:#64748b;
+margin:4px;
+}
+
+#details{
+display:none;
+background:white;
+padding:18px;
+border-radius:20px;
+margin-top:20px;
+box-shadow:0 10px 25px #0002;
+}
+
+.item{
+border-bottom:1px solid #e2e8f0;
+padding:13px 0;
+line-height:1.5;
+}
+
+.price{
+color:#087e43;
+font-weight:bold;
+}
+
+label{
+display:block;
+font-size:14px;
+font-weight:bold;
+margin-top:8px;
+}
+
+input,select,textarea{
+width:100%;
+padding:13px;
+margin:7px 0 12px;
+border:1px solid #cbd5e1;
+border-radius:11px;
+font-size:15px;
+background:#f8fafc;
+}
+
+input:focus,select:focus,textarea:focus{
+outline:2px solid #38bdf8;
+border-color:#0284c7;
+}
+
+button{
+background:linear-gradient(135deg,#075985,#2563eb);
+color:white;
+border:0;
+padding:13px 18px;
+border-radius:11px;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 5px 10px #07598530;
+}
+
+button:disabled{opacity:.6}
+
 .back{background:#475569}
-.green{background:#15803d}
-footer{background:#082f49;color:white;text-align:center;padding:25px;margin-top:28px}
-footer a{color:#bae6fd}
+.green{background:linear-gradient(135deg,#15803d,#16a34a)}
+.register-btn{
+background:linear-gradient(135deg,#f59e0b,#ea580c);
+box-shadow:0 6px 0 #9a3412,0 10px 18px #0003;
+}
+
+#registerPanel{
+display:none;
+background:linear-gradient(145deg,#ffffff,#eff6ff);
+border:1px solid white;
+border-radius:22px;
+padding:20px;
+margin:20px 0;
+box-shadow:0 12px 28px #07598525;
+}
+
+.form-card{
+background:white;
+padding:15px;
+border-radius:15px;
+box-shadow:inset 0 2px 8px #00000008;
+}
+
+.status{
+font-size:13px;
+margin-top:10px;
+line-height:1.6;
+}
+
+.success-text{color:#15803d}
+.error-text{color:#b91c1c}
+
 .small{font-size:12px;color:#64748b}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+
+footer{
+background:linear-gradient(135deg,#082f49,#075985,#312e81);
+color:white;
+text-align:center;
+padding:28px 15px;
+margin-top:30px;
+border-radius:25px 25px 0 0;
+}
+
+footer a{color:#bae6fd}
+
+@media(min-width:650px){
+.grid{grid-template-columns:repeat(4,1fr)}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<div style="font-size:35px">🌸</div>
+
+<div class="logo">🌸</div>
+
 <h1>सेवा कॉम्प्युटर नेरड</h1>
+
 <p>आपल्या गावातील सर्व डिजिटल सेवा एकाच ठिकाणी</p>
+
 <div class="contact">
 <a href="https://wa.me/919623557142">WhatsApp 9623557142</a>
 <a href="https://pandharep8-hub.github.io/seva-computer-nerad/">Website</a>
 </div>
+
 </header>
 
 <div class="container">
 
+<!-- WELCOME -->
+
 <div class="banner">
-<h2>आपले स्वागत आहे!</h2>
-<p>सरकारी योजना • विविध कार्ड • ऑनलाइन फॉर्म • रिचार्ज • बिल भरणा</p>
+<h2>🙏 आपले स्वागत आहे!</h2>
+
+<p>
+सरकारी योजना • विविध कार्ड • ऑनलाइन फॉर्म
+रिचार्ज • बिल भरणा
+</p>
+
 <p><b>कागदपत्रे WhatsApp वर पाठवा आणि कार्ड घरपोच मिळवा.</b></p>
-<a href="https://wa.me/919623557142" style="display:inline-block;background:#15803d;color:white;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:bold">आत्ताच WhatsApp करा</a>
+
+<a href="https://wa.me/919623557142">
+आत्ताच WhatsApp करा
+</a>
 </div>
 
-<h2>आमच्या डिजिटल सेवा निवडा</h2>
+<!-- CUSTOMER REGISTRATION BUTTON -->
+
+<div class="banner">
+
+<h2>👤 नवीन ग्राहक आहात?</h2>
+
+<p>एकदाच ग्राहक नोंदणी करा आणि आमच्या डिजिटल सेवांचा लाभ घ्या.</p>
+
+<button class="register-btn" onclick="toggleRegister()">
++ ग्राहक नोंदणी करा
+</button>
+
+</div>
+
+<!-- CUSTOMER REGISTRATION FORM -->
+
+<section id="registerPanel">
+
+<h2>👤 ग्राहक नोंदणी</h2>
+
+<p class="small">
+तुमची माहिती सेवा कॉम्प्युटर नेरडच्या Admin कडे नोंदवली जाईल.
+</p>
+
+<form id="registerForm">
+
+<div class="form-card">
+
+<label>ग्राहकाचे पूर्ण नाव *</label>
+<input id="regName" required maxlength="80" placeholder="पूर्ण नाव">
+
+<label>मोबाईल नंबर *</label>
+<input id="regMobile" type="tel" pattern="[0-9]{10}" maxlength="10" required placeholder="10 अंकी मोबाईल नंबर">
+
+<label>गाव *</label>
+
+<select id="regVillage" required>
+<option value="">गाव निवडा</option>
+<option value="नेरड">नेरड</option>
+<option value="पुराड">पुराड</option>
+<option value="इतर गाव">इतर गाव</option>
+</select>
+
+<label>संपूर्ण पत्ता *</label>
+<textarea id="regAddress" rows="3" required maxlength="300" placeholder="घर क्रमांक, गल्ली, गाव इ."></textarea>
+
+<label>
+<input id="regConsent" type="checkbox" required style="width:auto">
+माझी माहिती ग्राहक नोंदणीसाठी सेव्ह करण्यास संमती आहे.
+</label>
+
+<p class="small">
+तुमची माहिती सेवा नोंदणीसाठी Admin कडे पाठवली जाईल.
+</p>
+
+<button type="submit" id="registerSubmit" class="green">
+ग्राहक नोंदणी सेव्ह करा
+</button>
+
+<p id="registerMessage" class="status"></p>
+
+</div>
+
+</form>
+
+</section>
+
+<!-- SERVICES -->
+
+<h2 class="section-title">🌟 आमच्या डिजिटल सेवा निवडा</h2>
 
 <div class="grid">
-<div class="service" onclick="show('महिला योजना')"><div class="symbol">👩</div><h3>महिला योजना</h3><p>महिलांसाठी विविध सेवा</p></div>
-<div class="service" onclick="show('शेतकरी योजना')"><div class="symbol">🌾</div><h3>शेतकरी योजना</h3><p>शेतकरी योजना व प्रमाणपत्रे</p></div>
-<div class="service" onclick="show('विद्यार्थी योजना')"><div class="symbol">🎓</div><h3>विद्यार्थी योजना</h3><p>शिष्यवृत्ती व फॉर्म</p></div>
-<div class="service" onclick="show('सर्व कार्ड')"><div class="symbol">🪪</div><h3>सर्व कार्ड</h3><p>डिजिटल कार्ड सेवा</p></div>
-<div class="service" onclick="show('Recharge & Bill')"><div class="symbol">📱</div><h3>Recharge & Bill</h3><p>मोबाईल, DTH व वीज बिल</p></div>
-<div class="service" onclick="show('Bio-data')"><div class="symbol">📄</div><h3>Bio-data</h3><p>20 आकर्षक डिझाइन्स</p></div>
-<div class="service" onclick="show('Resume')"><div class="symbol">💼</div><h3>Resume</h3><p>20 आकर्षक डिझाइन्स</p></div>
-<div class="service" onclick="show('इतर डिजिटल सेवा')"><div class="symbol">🖨️</div><h3>Xerox / Print</h3><p>Lamination व Photo</p></div>
+
+<div class="service" onclick="show('महिला योजना')">
+<div class="symbol">👩</div>
+<h3>महिला योजना</h3>
+<p>महिलांसाठी विविध सेवा</p>
 </div>
 
+<div class="service" onclick="show('शेतकरी योजना')">
+<div class="symbol">🌾</div>
+<h3>शेतकरी योजना</h3>
+<p>शेतकरी योजना व प्रमाणपत्रे</p>
+</div>
+
+<div class="service" onclick="show('विद्यार्थी योजना')">
+<div class="symbol">🎓</div>
+<h3>विद्यार्थी योजना</h3>
+<p>शिष्यवृत्ती व फॉर्म</p>
+</div>
+
+<div class="service" onclick="show('सर्व कार्ड')">
+<div class="symbol">🪪</div>
+<h3>सर्व कार्ड</h3>
+<p>डिजिटल कार्ड सेवा</p>
+</div>
+
+<div class="service" onclick="show('Recharge & Bill')">
+<div class="symbol">📱</div>
+<h3>Recharge & Bill</h3>
+<p>मोबाईल, DTH व वीज बिल</p>
+</div>
+
+<div class="service" onclick="show('इतर डिजिटल सेवा')">
+<div class="symbol">🖨️</div>
+<h3>Xerox / Print</h3>
+<p>Lamination व Photo</p>
+</div>
+
+</div>
+
+<!-- SERVICE DETAILS -->
+
 <div id="details">
+
 <button class="back" onclick="closeDetails()">← मागे जा</button>
+
 <h2 id="heading"></h2>
+
 <div id="list"></div>
 
 <h3>सेवेसाठी अर्ज करा</h3>
 
 <form id="requestForm" onsubmit="sendRequest(event)">
+
 <label>ग्राहकाचे पूर्ण नाव</label>
 <input id="customer" required placeholder="पूर्ण नाव">
 
@@ -95,7 +443,7 @@ footer a{color:#bae6fd}
 <select id="village" required>
 <option value="">गाव निवडा</option>
 <option>नेरड</option>
-<option>पुरड</option>
+<option>पुराड</option>
 <option>इतर गाव</option>
 </select>
 
@@ -112,45 +460,67 @@ footer a{color:#bae6fd}
 <textarea id="documents" rows="3" placeholder="कागदपत्रांची माहिती"></textarea>
 
 <label>
-<input id="consent" type="checkbox" style="width:auto;margin-right:6px">
+<input id="consent" type="checkbox" style="width:auto">
 माझ्या अर्जाबाबत WhatsApp वर संपर्क करण्यास संमती आहे.
 </label>
 
 <p id="deliveryCost" class="price"></p>
-<button type="submit" class="green">WhatsApp वर अर्ज पाठवा</button>
+
+<button type="submit" class="green">
+WhatsApp वर अर्ज पाठवा
+</button>
+
 </form>
 </div>
 
+<!-- DELIVERY -->
+
 <div class="banner">
 <h3>🏠 घरपोच सेवा उपलब्ध</h3>
-<p>नेरड ₹20 | पुरड ₹20 | इतर गाव ₹10 प्रति किलोमीटर</p>
+<p>नेरड ₹20 | पुराड ₹20 | इतर गाव ₹10 प्रति किलोमीटर</p>
 <p>कागदपत्रे WhatsApp वर पाठवा आणि कार्ड घरपोच मिळवा.</p>
 </div>
 
+<!-- CONTACT -->
+
 <div class="banner">
-<h3>संपर्क आणि मदत</h3>
-<p>मोबाईल / WhatsApp: <b>9623557142</b></p>
+<h3>📞 संपर्क आणि मदत</h3>
+<p>WhatsApp: <b>9623557142</b></p>
 <p>ई-मेल: pandharep8@gmail.com</p>
+<a href="https://wa.me/919623557142">आमच्याशी संपर्क करा</a>
 </div>
 
 </div>
 
 <footer>
+
 <h3>सेवा कॉम्प्युटर नेरड</h3>
 <p>आपली सेवा, आमचे कर्तव्य</p>
 <p>WhatsApp: 9623557142</p>
-<p><a href="https://pandharep8-hub.github.io/seva-computer-nerad/">अधिकृत वेबसाइट</a></p>
+
+<p>
+<a href="https://pandharep8-hub.github.io/seva-computer-nerad/">
+अधिकृत वेबसाइट
+</a>
+</p>
+
 <p><a href="admin.html">🔐 Admin Login</a></p>
+
 </footer>
 
+<!-- SERVICE DATA -->
+
 <script>
+
 const services={
+
 "महिला योजना":[
 ["महिला शेतकरी प्रमाणपत्र","₹50"],
 ["महिला शेतकरी प्रमाणपत्र + Lamination","₹80"],
 ["लाडकी बहीण eKYC","₹50"],
 ["महिला संबंधित सरकारी फॉर्म","₹100"]
 ],
+
 "शेतकरी योजना":[
 ["PM किसान","₹250"],
 ["नमो शेतकरी नोंदणी","दर विचारावा"],
@@ -159,16 +529,18 @@ const services={
 ["खरीप पीक विमा","₹100"],
 ["रब्बी पीक विमा","₹100"],
 ["पीक पाहणी","₹100"],
-["7/12 उतारा","₹50"],
-["8A उतारा","₹50"],
+["Digital सातबारा","₹30"],
+["आठ अ","₹30"],
 ["eKYC / अनुदान / प्रोत्साहन","₹50"]
 ],
+
 "विद्यार्थी योजना":[
 ["शिष्यवृत्ती फॉर्म","₹100"],
 ["विद्यार्थी संबंधित सरकारी फॉर्म","₹100"],
 ["MPSC / Railway / Police / Talathi फॉर्म","₹100"],
 ["इतर सरकारी नोकरी अर्ज","₹100"]
 ],
+
 "सर्व कार्ड":[
 ["Maha ID कार्ड","₹70"],
 ["ABHA कार्ड","₹50"],
@@ -181,6 +553,7 @@ const services={
 ["बांधकाम कामगार योजना","₹100"],
 ["Aadhaar संबंधित सेवा","दर विचारावा"]
 ],
+
 "Recharge & Bill":[
 ["Jio Recharge","प्लॅननुसार"],
 ["Airtel Recharge","प्लॅननुसार"],
@@ -189,19 +562,7 @@ const services={
 ["DTH Recharge","कंपनीच्या प्लॅननुसार"],
 ["Electricity Bill","बिलानुसार"]
 ],
-"Bio-data":[
-["मराठी Bio-data","दर विचारावा"],
-["English Bio-data","दर विचारावा"],
-["फोटोसह Bio-data","दर विचारावा"],
-["20 आकर्षक डिझाइन्स उपलब्ध",""]
-],
-"Resume":[
-["मराठी Resume","दर विचारावा"],
-["English Resume","दर विचारावा"],
-["Fresher Resume","दर विचारावा"],
-["Experienced Resume","दर विचारावा"],
-["20 आकर्षक डिझाइन्स उपलब्ध",""]
-],
+
 "इतर डिजिटल सेवा":[
 ["Black & White Xerox","₹5"],
 ["Colour Xerox","₹10"],
@@ -211,58 +572,98 @@ const services={
 ["ID Card Lamination","₹10"],
 ["Passport Photo 12 Copies","₹70"]
 ]
+
 };
 
 let currentService="";
 
-function $(id){return document.getElementById(id)}
+function $(id){
+return document.getElementById(id);
+}
 
 function show(name){
+
 currentService=name;
+
 $("details").style.display="block";
 $("heading").textContent=name;
 $("list").innerHTML="";
+
 (services[name]||[]).forEach(s=>{
+
 const div=document.createElement("div");
 div.className="item";
+
 const b=document.createElement("b");
 b.textContent=s[0];
+
 const price=document.createElement("span");
 price.className="price";
 price.textContent=s[1]?" — "+s[1]:"";
+
 div.append(b,price);
 $("list").appendChild(div);
+
 });
+
 $("details").scrollIntoView({behavior:"smooth"});
+
 }
 
 function closeDetails(){
 $("details").style.display="none";
 }
 
+function toggleRegister(){
+
+const panel=$("registerPanel");
+
+panel.style.display=
+panel.style.display==="block"?"none":"block";
+
+panel.scrollIntoView({behavior:"smooth"});
+
+}
+
+/* DELIVERY CALCULATION */
+
 function calculateDelivery(){
+
 let village=$("village").value;
 let delivery=$("delivery").value;
 let distance=Number($("distance").value)||0;
+
 let cost=0;
 
 if(delivery==="होय"){
-if(village==="नेरड"||village==="पुरड")cost=20;
-else if(village==="इतर गाव")cost=distance*10;
+
+if(village==="नेरड"||village==="पुराड"){
+cost=20;
+}
+else if(village==="इतर गाव"){
+cost=distance*10;
+}
+
 }
 
 $("deliveryCost").textContent=
 delivery==="होय"?"घरपोच शुल्क: ₹"+cost:"घरपोच शुल्क: ₹0";
 
 return cost;
+
 }
 
 ["village","delivery","distance"].forEach(id=>{
+
 $(id).addEventListener("change",calculateDelivery);
 $(id).addEventListener("input",calculateDelivery);
+
 });
 
+/* WHATSAPP APPLICATION */
+
 function sendRequest(e){
+
 e.preventDefault();
 
 const name=$("customer").value.trim();
@@ -270,6 +671,7 @@ const phone=$("phone").value.trim();
 const village=$("village").value;
 const delivery=$("delivery").value;
 const distance=Number($("distance").value)||0;
+
 const fee=calculateDelivery();
 
 if(delivery==="होय"&&village==="इतर गाव"&&distance<=0){
@@ -277,7 +679,10 @@ alert("इतर गावासाठी अंतर भरा.");
 return;
 }
 
-const consent=$("consent").checked?"होय":"नाही";
+if(!$("consent").checked){
+alert("WhatsApp संपर्कासाठी संमती द्या.");
+return;
+}
 
 const message=
 "सेवा कॉम्प्युटर नेरड - नवीन अर्ज\n"+
@@ -288,24 +693,129 @@ const message=
 "घरपोच: "+delivery+"\n"+
 "अंतर: "+distance+" KM\n"+
 "घरपोच शुल्क: ₹"+fee+"\n"+
-"कागदपत्रे: "+$("documents").value+"\n"+
-"WhatsApp संमती: "+consent;
+"कागदपत्रे: "+$("documents").value;
 
 window.open(
 "https://wa.me/919623557142?text="+encodeURIComponent(message),
 "_blank"
 );
+
 }
+
 </script>
 
+<!-- FIREBASE CUSTOMER REGISTRATION -->
+
+<script type="module">
+
+import {db} from "./firebase-config.js";
+
+import {
+collection,
+addDoc,
+serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const $=id=>document.getElementById(id);
+
+$("registerForm").addEventListener("submit",async(e)=>{
+
+e.preventDefault();
+
+const btn=$("registerSubmit");
+const output=$("registerMessage");
+
+try{
+
+const name=$("regName").value.trim();
+const mobile=$("regMobile").value.trim();
+const village=$("regVillage").value;
+const address=$("regAddress").value.trim();
+
+if(!name||!mobile||!village||!address){
+throw Error("सर्व आवश्यक माहिती भरा.");
+}
+
+if(!/^[0-9]{10}$/.test(mobile)){
+throw Error("10 अंकी योग्य मोबाईल नंबर भरा.");
+}
+
+if(!$("regConsent").checked){
+throw Error("नोंदणीसाठी संमती आवश्यक आहे.");
+}
+
+btn.disabled=true;
+btn.textContent="नोंदणी सेव्ह होत आहे...";
+
+output.textContent="कृपया थांबा...";
+output.className="status";
+
+await addDoc(collection(db,"customers"),{
+
+name:name,
+mobile:mobile,
+village:village,
+address:address,
+
+work:"",
+amount:0,
+paid:0,
+
+workStatus:"pending",
+homeDelivery:"no",
+deliveryCharge:0,
+
+whatsappConsent:"yes",
+
+source:"website",
+registrationType:"customer",
+
+createdAt:serverTimestamp(),
+updatedAt:serverTimestamp()
+
+});
+
+output.textContent="✅ ग्राहक नोंदणी यशस्वी झाली! धन्यवाद.";
+output.className="status success-text";
+
+$("registerForm").reset();
+
+}catch(error){
+
+console.error(error);
+
+output.textContent=
+"नोंदणी झाली नाही: "+error.message;
+
+output.className="status error-text";
+
+}finally{
+
+btn.disabled=false;
+btn.textContent="ग्राहक नोंदणी सेव्ह करा";
+
+}
+
+});
+
+</script>
+
+<!-- SERVICE WORKER -->
+
 <script>
+
 if("serviceWorker" in navigator){
+
 window.addEventListener("load",()=>{
+
 navigator.serviceWorker.register("./sw.js")
 .then(()=>console.log("Service Worker Registered"))
 .catch(error=>console.error("SW Error:",error));
+
 });
+
 }
+
 </script>
 
 </body>
