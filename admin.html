@@ -348,17 +348,27 @@ console.log("Marathi transliteration unavailable");
 
 }
 
-$("cName").addEventListener("input",()=>{
+function enableMarathiTyping(id){
 
-clearTimeout(translitTimer);
+let timer;
 
-const input=$("cName");
+$(id).addEventListener("input",()=>{
 
-translitTimer=setTimeout(()=>{
+clearTimeout(timer);
+
+const input=$(id);
+
+timer=setTimeout(()=>{
 convertToMarathi(input);
 },900);
 
 });
+
+}
+
+enableMarathiTyping("cName");
+enableMarathiTyping("cWork");
+enableMarathiTyping("cAddress");
 
 /* TABS */
 
