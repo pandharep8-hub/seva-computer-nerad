@@ -1,27 +1,23 @@
+
 <!DOCTYPE html>
 <html lang="mr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#075985">
 <title>Seva Computer Nerad | Admin</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#eef4ff;color:#172554}
-header{background:linear-gradient(120deg,#063970,#075985);color:white;padding:18px;text-align:center}
+header{background:linear-gradient(120deg,#063970,#075985);color:#fff;padding:18px;text-align:center}
 main{max-width:1150px;margin:auto;padding:14px}
-.card{background:white;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 4px 18px #16345b16}
+.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 4px 18px #16345b16}
 h2{font-size:20px;margin:4px 0 14px}
-h3{font-size:17px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 input,select,textarea,button{font:inherit;padding:11px;border-radius:9px;border:1px solid #cbd5e1;width:100%;margin:5px 0}
-textarea{min-height:90px}
-button{border:0;background:#075985;color:white;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.6}
-.secondary{background:#475569}
-.danger{background:#b91c1c}
-.success{background:#15803d}
-.warning{background:#d97706}
+textarea{min-height:85px}
+button{border:0;background:#075985;color:#fff;font-weight:bold;cursor:pointer}
+.secondary{background:#475569}.danger{background:#b91c1c}.success{background:#15803d}
 .tabs{display:flex;gap:7px;flex-wrap:wrap}
 .tabs button{width:auto;padding:10px 13px}
 .hidden{display:none!important}
@@ -29,34 +25,26 @@ button:disabled{opacity:.6}
 .small{font-size:13px;color:#475569}
 .stats{font-size:22px;font-weight:bold;color:#075985}
 label{font-size:14px;font-weight:bold;display:block;margin-top:7px}
-.badge{display:inline-block;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin:4px 0}
+.badge{display:inline-block;padding:4px 8px;border-radius:20px;background:#e0f2fe;font-size:12px;margin:3px}
 .green{background:#dcfce7;color:#166534}
-.red{background:#fee2e2;color:#991b1b}
 .orange{background:#ffedd5;color:#9a3412}
-.customer-name{background:#eff6ff;color:#075985;text-align:left;font-size:17px}
-.detail-box{background:#f8fafc;padding:12px;border-radius:10px;margin:8px 0}
-.qr{width:150px;height:150px;object-fit:contain;border:1px solid #ddd;padding:5px;background:white}
-.resume-paper{background:white;color:#111827;border:1px solid #cbd5e1;padding:24px;margin:12px 0}
-.resume-paper h2{text-align:center;border-bottom:2px solid #075985;padding-bottom:10px}
-.resume-paper p{margin:8px 0}
-@media print{
-header,.tabs,button,.no-print,#loginBox{display:none!important}
-body{background:white}
-.card{box-shadow:none;border:0}
-.resume-paper{border:0}
-}
+.red{background:#fee2e2;color:#991b1b}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px;margin-top:8px}
+@media print{header,.tabs,button,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;border:0}}
 </style>
 </head>
 <body>
+
 <header>
 <h1>सेवा कॉम्प्युटर नेरड</h1>
 <div>Admin Dashboard</div>
 </header>
+
 <main>
 
 <section id="loginBox" class="card">
 <h2>Admin Login</h2>
-<input id="email" type="email" placeholder="Admin Email">
+<input id="email" type="email" value="pandharep8@gmail.com" placeholder="Admin Email">
 <input id="password" type="password" placeholder="Password">
 <button id="loginBtn">Login</button>
 <button class="secondary" id="resetBtn">Password Reset Email</button>
@@ -64,14 +52,14 @@ body{background:white}
 </section>
 
 <section id="app" class="hidden">
+
 <div class="card">
-<h2>Dashboard</h2>
 <div class="grid">
 <div><div class="small">एकूण ग्राहक</div><div id="statCustomers" class="stats">0</div></div>
-<div><div class="small">जमा रक्कम</div><div id="statPaid" class="stats">₹0</div></div>
-<div><div class="small">बाकी रक्कम</div><div id="statDue" class="stats">₹0</div></div>
-<div><div class="small">खर्च</div><div id="statExpense" class="stats">₹0</div></div>
-<div><div class="small">शिल्लक</div><div id="statBalance" class="stats">₹0</div></div>
+<div><div class="small">एकूण जमा पेमेंट</div><div id="statPaid" class="stats">₹0</div></div>
+<div><div class="small">एकूण बाकी</div><div id="statDue" class="stats">₹0</div></div>
+<div><div class="small">एकूण खर्च</div><div id="statExpense" class="stats">₹0</div></div>
+<div><div class="small">जमा - खर्च</div><div id="statBalance" class="stats">₹0</div></div>
 </div>
 <button id="logoutBtn" class="danger">Logout</button>
 </div>
@@ -80,35 +68,48 @@ body{background:white}
 <button data-tab="customers">ग्राहक नोंदणी</button>
 <button data-tab="customerFolder">ग्राहक लिस्ट</button>
 <button data-tab="applications">अर्ज टायपिंग</button>
-<button data-tab="marriage">विवाह नोंदणी</button>
-<button data-tab="resumes">Resume</button>
+<button data-tab="marriages">विवाह नोंदणी</button>
+<button data-tab="resume">Resume</button>
 <button data-tab="payments">पेमेंट</button>
 <button data-tab="expenses">खर्च</button>
 <button data-tab="reports">रिपोर्ट</button>
+<button type="button" class="success" id="openDocuments">📁 Document Manager</button>
 </div>
 
 <section id="customers" class="tab card">
 <h2>ग्राहक नोंदणी</h2>
 <input id="cId" type="hidden">
+
 <div class="grid">
-<div><label>ग्राहकाचे नाव</label><input id="cName" placeholder="ग्राहकाचे नाव"></div>
-<div><label>मोबाईल नंबर</label><input id="cMobile" maxlength="10" placeholder="10 अंकी मोबाईल"></div>
-<div><label>गाव</label><select id="cVillage"><option>नेरड</option><option>पुरड</option><option>इतर गाव</option></select></div>
-<div><label>पत्ता</label><input id="cAddress" placeholder="पत्ता"></div>
+<div><label>ग्राहकाचे नाव</label><input id="cName" placeholder="पूर्ण नाव"></div>
+<div><label>मोबाईल नंबर</label><input id="cMobile" type="tel" maxlength="10" placeholder="10 अंकी नंबर"></div>
+<div><label>गाव</label>
+<select id="cVillage">
+<option>नेरड</option><option>पुराड</option><option>इतर गाव</option>
+</select></div>
+<div><label>पत्ता</label><input id="cAddress" placeholder="संपूर्ण पत्ता"></div>
 <div><label>केलेले काम / सेवा</label><input id="cWork" placeholder="उदा. PAN Card"></div>
-<div><label>कामाची स्थिती</label><select id="cWorkStatus"><option value="pending">काम बाकी</option><option value="completed">काम पूर्ण</option></select></div>
-<div><label>एकूण रक्कम</label><input id="cAmount" type="number" min="0"></div>
-<div><label>जमा रक्कम</label><input id="cPaid" type="number" min="0"></div>
-<div><label>घरपोच सेवा</label><select id="cHomeDelivery"><option value="yes">होय</option><option value="no">नाही</option></select></div>
-<div><label>घरपोच चार्ज</label><input id="cDeliveryCharge" type="number" min="0"></div>
-<div><label>WhatsApp परवानगी</label><select id="cConsent"><option value="yes">परवानगी आहे</option><option value="no">परवानगी नाही</option></select></div>
+<div><label>कामाची स्थिती</label>
+<select id="cWorkStatus">
+<option value="pending">काम बाकी</option>
+<option value="completed">काम पूर्ण</option>
+</select></div>
+<div><label>एकूण रक्कम</label><input id="cAmount" type="number" min="0" placeholder="₹"></div>
+<div><label>जमा रक्कम</label><input id="cPaid" type="number" min="0" placeholder="₹"></div>
+<div><label>घरपोच सेवा</label>
+<select id="cHomeDelivery"><option value="yes">होय</option><option value="no">नाही</option></select></div>
+<div><label>घरपोच चार्ज</label><input id="cDeliveryCharge" type="number" min="0" placeholder="₹"></div>
+<div><label>WhatsApp परवानगी</label>
+<select id="cConsent"><option value="yes">परवानगी आहे</option><option value="no">परवानगी नाही</option></select></div>
 </div>
+
 <button id="saveCustomer">ग्राहक सेव्ह करा</button>
-<button class="secondary" id="cancelCustomerEdit">नवीन नोंद / Edit रद्द</button>
+<button id="cancelCustomerEdit" class="secondary">नवीन नोंद / Edit रद्द करा</button>
+<p id="customerMsg" class="small"></p>
 </section>
 
 <section id="customerFolder" class="tab card hidden">
-<h2>ग्राहक लिस्ट</h2>
+<h2>📁 ग्राहक लिस्ट</h2>
 <input id="customerSearch" placeholder="नाव किंवा मोबाईल शोधा">
 <div id="customerList"></div>
 </section>
@@ -116,94 +117,89 @@ body{background:white}
 <section id="customerDetails" class="card hidden">
 <h2>ग्राहकाची संपूर्ण माहिती</h2>
 <div id="customerDetailContent"></div>
-<button class="secondary" id="backCustomerList">← ग्राहक लिस्ट</button>
+<button id="backCustomerList" class="secondary">← ग्राहक लिस्टमध्ये जा</button>
 </section>
 
-<!-- APPLICATION TYPING -->
 <section id="applications" class="tab card hidden">
 <h2>अर्ज टायपिंग</h2>
 <input id="aId" type="hidden">
 <div class="grid">
 <div><label>अर्जाचा प्रकार</label>
 <select id="aType">
-<option>नोकरी अर्ज</option><option>शाळा / कॉलेज अर्ज</option>
-<option>बँक अर्ज</option><option>सरकारी कार्यालय अर्ज</option>
-<option>तक्रार अर्ज</option><option>नाव / पत्ता दुरुस्ती अर्ज</option>
-<option>रजा अर्ज</option><option>इतर अर्ज</option>
+<option>शासकीय कार्यालय अर्ज</option>
+<option>नोकरी अर्ज</option>
+<option>शाळा / कॉलेज अर्ज</option>
+<option>बँक अर्ज</option>
+<option>तक्रार अर्ज</option>
+<option>रजा अर्ज</option>
+<option>नाव / पत्ता दुरुस्ती अर्ज</option>
+<option>इतर अर्ज</option>
 </select></div>
 <div><label>अर्जदाराचे नाव</label><input id="aName"></div>
-<div><label>मोबाईल नंबर</label><input id="aMobile" maxlength="10"></div>
 <div><label>दिनांक</label><input id="aDate" type="date"></div>
-<div><label>प्रति / कार्यालयाचे नाव</label><input id="aTo" placeholder="उदा. तहसीलदार साहेब"></div>
-<div><label>विषय</label><input id="aSubject"></div>
 </div>
+<label>प्रति / कार्यालयाचे नाव</label>
+<input id="aTo" placeholder="मा. अधिकारी / कार्यालय">
+<label>विषय</label>
+<input id="aSubject" placeholder="अर्जाचा विषय">
 <label>अर्जाचा मजकूर</label>
-<textarea id="aBody" rows="8" placeholder="अर्जाचा संपूर्ण मजकूर येथे लिहा..."></textarea>
-<label>शेवटी नाव / सही तपशील</label>
-<input id="aFooter" placeholder="आपला विश्वासू / अर्जदाराचे नाव">
+<textarea id="aBody" rows="9" placeholder="अर्जाचा संपूर्ण मजकूर येथे टाइप करा"></textarea>
+<label>जोडपत्रे / टीप</label>
+<textarea id="aNotes"></textarea>
 <button id="saveApplication">अर्ज सेव्ह करा</button>
-<button class="secondary" id="printApplication">अर्ज प्रिंट / PDF</button>
+<button id="printApplication" class="secondary">अर्ज Print / PDF</button>
 <div id="applicationList"></div>
 </section>
 
-<!-- MARRIAGE REGISTRATION -->
-<section id="marriage" class="tab card hidden">
-<h2>विवाह नोंदणी अर्जासाठी माहिती</h2>
+<section id="marriages" class="tab card hidden">
+<h2>विवाह नोंदणी अर्ज माहिती</h2>
 <input id="mId" type="hidden">
 <div class="grid">
 <div><label>वराचे पूर्ण नाव</label><input id="mGroom"></div>
 <div><label>वधूचे पूर्ण नाव</label><input id="mBride"></div>
-<div><label>वराचे वय</label><input id="mGroomAge" type="number"></div>
-<div><label>वधूचे वय</label><input id="mBrideAge" type="number"></div>
 <div><label>विवाह दिनांक</label><input id="mDate" type="date"></div>
-<div><label>विवाह ठिकाण</label><input id="mPlace"></div>
-<div><label>वराचा पत्ता</label><textarea id="mGroomAddress"></textarea></div>
-<div><label>वधूचा पत्ता</label><textarea id="mBrideAddress"></textarea></div>
-<div><label>मोबाईल नंबर</label><input id="mMobile" maxlength="10"></div>
+<div><label>विवाह स्थळ</label><input id="mPlace"></div>
+<div><label>वराचा मोबाईल</label><input id="mGroomMobile" maxlength="10"></div>
+<div><label>वधूचा मोबाईल</label><input id="mBrideMobile" maxlength="10"></div>
 </div>
-<label>उपलब्ध कागदपत्रे / नोंदी</label>
-<textarea id="mDocs" placeholder="उदा. वर-वधू ओळखपत्र, वयाचा पुरावा, पत्त्याचा पुरावा, विवाहाचा पुरावा, साक्षीदारांची माहिती..."></textarea>
-<p class="small">ही माहिती संकलन व अर्ज टायपिंगसाठी आहे. अधिकृत अर्जाचा नमुना आणि कागदपत्रांची अंतिम यादी संबंधित विवाह नोंदणी कार्यालयाकडून तपासावी.</p>
-<button id="saveMarriage">विवाह अर्ज माहिती सेव्ह करा</button>
-<button class="secondary" id="printMarriage">प्रिंट / PDF</button>
+<label>कागदपत्रे / माहिती</label>
+<textarea id="mDocs" placeholder="आवश्यक कागदपत्रे व इतर माहिती"></textarea>
+<p class="small">ही नोंद माहिती व अर्ज टायपिंगसाठी आहे. अधिकृत विवाह नोंदणीचा अंतिम फॉर्म व कागदपत्रे संबंधित कार्यालयाकडून तपासा.</p>
+<button id="saveMarriage">विवाह नोंद सेव्ह करा</button>
+<button id="printMarriage" class="secondary">माहिती Print / PDF</button>
 <div id="marriageList"></div>
 </section>
 
-<!-- RESUME -->
-<section id="resumes" class="tab card hidden">
+<section id="resume" class="tab card hidden">
 <h2>Resume तयार करा</h2>
 <input id="rId" type="hidden">
 <div class="grid">
-<div><label>Resume भाषा</label><select id="rLanguage"><option value="English">English</option><option value="Marathi">मराठी</option></select></div>
-<div><label>Resume Design</label><select id="rDesign"><option value="simple">Simple</option><option value="professional">Professional</option></select></div>
 <div><label>पूर्ण नाव</label><input id="rName"></div>
-<div><label>मोबाईल</label><input id="rMobile"></div>
-<div><label>Email</label><input id="rEmail" type="email"></div>
-<div><label>पत्ता</label><input id="rAddress"></div>
-<div><label>जन्मतारीख</label><input id="rDob" type="date"></div>
-<div><label>शिक्षण</label><textarea id="rEducation" placeholder="शिक्षण व उत्तीर्ण वर्ष"></textarea></div>
-<div><label>अनुभव</label><textarea id="rExperience"></textarea></div>
-<div><label>कौशल्ये</label><textarea id="rSkills"></textarea></div>
-<div><label>भाषा</label><input id="rLanguages"></div>
-<div><label>इतर माहिती</label><textarea id="rOther"></textarea></div>
+<div><label>मोबाईल</label><input id="rMobile" maxlength="10"></div>
+<div><label>ईमेल</label><input id="rEmail" type="email"></div>
+<div><label>डिझाइन</label>
+<select id="rDesign">
+<option>Professional Blue</option><option>Modern</option>
+<option>Classic</option><option>Simple</option>
+</select></div>
 </div>
-<button id="previewResume">Resume Preview</button>
+<label>पत्ता</label><textarea id="rAddress"></textarea>
+<label>शिक्षण</label><textarea id="rEducation"></textarea>
+<label>अनुभव</label><textarea id="rExperience"></textarea>
+<label>कौशल्ये</label><textarea id="rSkills"></textarea>
 <button id="saveResume">Resume सेव्ह करा</button>
-<button class="secondary" id="printResume">Resume PDF / Print</button>
-<div id="resumePreview"></div>
+<button id="clearResume" class="secondary">नवीन Resume</button>
 <div id="resumeList"></div>
 </section>
 
 <section id="payments" class="tab card hidden">
 <h2>पेमेंट नोंदणी</h2>
-<input id="pId" type="hidden">
-<label>ग्राहक निवडा</label>
-<select id="pCustomer"></select>
 <div class="grid">
-<div><label>जमा रक्कम</label><input id="pAmount" type="number" min="1"></div>
-<div><label>पेमेंट पद्धत</label><select id="pMethod"><option>Cash</option><option>UPI</option><option>Bank</option></select></div>
-<div><label>दिनांक</label><input id="pDate" type="date"></div>
-<div><label>तपशील</label><input id="pNote"></div>
+<div><label>ग्राहक निवडा</label><select id="pCustomer"><option value="">ग्राहक निवडा</option></select></div>
+<div><label>जमा रक्कम</label><input id="pAmount" type="number" min="1" placeholder="₹"></div>
+<div><label>पेमेंट पद्धत</label>
+<select id="pMethod"><option>Cash</option><option>UPI</option><option>Bank</option></select></div>
+<div><label>तपशील</label><input id="pNote" placeholder="UTR / इतर तपशील"></div>
 </div>
 <button id="savePayment">पेमेंट सेव्ह करा</button>
 <div id="paymentList"></div>
@@ -213,397 +209,859 @@ body{background:white}
 <h2>खर्च नोंदणी</h2>
 <input id="eId" type="hidden">
 <div class="grid">
-<div><label>खर्चाचे कारण</label><input id="eTitle"></div>
-<div><label>रक्कम</label><input id="eAmount" type="number" min="1"></div>
+<div><label>खर्चाचे कारण</label><input id="eTitle" placeholder="उदा. स्टेशनरी"></div>
+<div><label>रक्कम</label><input id="eAmount" type="number" min="1" placeholder="₹"></div>
 <div><label>दिनांक</label><input id="eDate" type="date"></div>
 </div>
 <button id="saveExpense">खर्च सेव्ह करा</button>
+<button id="clearExpense" class="secondary">नवीन खर्च</button>
 <div id="expenseList"></div>
 </section>
 
 <section id="reports" class="tab card hidden">
 <h2>व्यवसाय रिपोर्ट</h2>
-<label>महिना निवडा</label>
-<input id="reportMonth" type="month">
+<div class="grid">
+<div><label>महिना</label><input id="reportMonth" type="month"></div>
+<button id="filterReport">रिपोर्ट दाखवा</button>
+<button id="exportCsv" class="secondary">CSV Export</button>
+</div>
 <div id="reportContent"></div>
-<button onclick="window.print()">रिपोर्ट प्रिंट / PDF</button>
+<button onclick="window.print()">रिपोर्ट Print / PDF</button>
 </section>
+
 </section>
 </main>
 
 <script type="module">
 import {auth,db} from "./firebase-config.js";
-import {onAuthStateChanged,signInWithEmailAndPassword,signOut,sendPasswordResetEmail}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
-collection,addDoc,doc,updateDoc,deleteDoc,getDocs,serverTimestamp,
-runTransaction
+onAuthStateChanged,signInWithEmailAndPassword,
+signOut,sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+collection,addDoc,doc,updateDoc,deleteDoc,
+getDocs,serverTimestamp,runTransaction
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const ADMIN="pandharep8@gmail.com";
 const APP_LINK="https://pandharep8-hub.github.io/seva-computer-nerad/";
 const WHATSAPP_NUMBER="9623557142";
+
 const $=id=>document.getElementById(id);
 let customers=[],payments=[],expenses=[],applications=[],marriages=[],resumes=[];
 const money=n=>"₹"+(Number(n)||0).toLocaleString("en-IN");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const balance=x=>Math.max(0,Number(x.amount||0)-Number(x.paid||0));
-const today=()=>new Date().toISOString().slice(0,10);
-$("eDate").value=today();$("pDate").value=today();$("aDate").value=today();
+const paymentStatus=x=>balance(x)===0?"पेमेंट पूर्ण":"पेमेंट बाकी";
+
+const today=()=>{
+const d=new Date();
+return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+};
+
+function msg(id,t){$(id).textContent=t}
 
 function showTab(id){
 document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));
 $("customerDetails").classList.add("hidden");
 $(id).classList.remove("hidden");
+window.scrollTo(0,0);
 }
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+document.querySelectorAll("[data-tab]").forEach(b=>{
+b.addEventListener("click",()=>showTab(b.dataset.tab));
+});
+
+$("openDocuments").onclick=()=>{
+window.open("./documents.html","_blank");
+};
 
 $("loginBtn").onclick=async()=>{
 try{
-if($("email").value.trim().toLowerCase()!==ADMIN)throw Error("फक्त अधिकृत Admin Email वापरा.");
+if($("email").value.trim().toLowerCase()!==ADMIN)
+throw Error("फक्त अधिकृत Admin Email वापरा.");
 await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
-}catch(e){$("loginMsg").textContent=e.message;}
+msg("loginMsg","Login यशस्वी.");
+}catch(e){msg("loginMsg",e.message)}
 };
+
 $("resetBtn").onclick=async()=>{
-try{await sendPasswordResetEmail(auth,ADMIN);$("loginMsg").textContent="Password reset email पाठवला.";}
-catch(e){$("loginMsg").textContent=e.message;}
+try{
+await sendPasswordResetEmail(auth,ADMIN);
+msg("loginMsg","Password reset email पाठवला.");
+}catch(e){msg("loginMsg",e.message)}
 };
+
 $("logoutBtn").onclick=()=>signOut(auth);
 
 onAuthStateChanged(auth,async user=>{
-if(user && user.email===ADMIN){
-$("loginBox").classList.add("hidden");$("app").classList.remove("hidden");
-showTab("customers");await loadAll();
-}else{$("app").classList.add("hidden");$("loginBox").classList.remove("hidden");}
+if(user&&user.email===ADMIN){
+$("loginBox").classList.add("hidden");
+$("app").classList.remove("hidden");
+$("eDate").value=today();
+$("aDate").value=today();
+$("reportMonth").value=today().slice(0,7);
+await loadAll();
+showTab("customers");
+}else{
+$("app").classList.add("hidden");
+$("loginBox").classList.remove("hidden");
+}
 });
 
 async function readCol(name){
 const s=await getDocs(collection(db,name));
 return s.docs.map(d=>({id:d.id,...d.data()}));
 }
+
 async function loadAll(){
 try{
-[customers,payments,expenses,applications,marriages,resumes]=await Promise.all([
-readCol("customers"),readCol("payments"),readCol("expenses"),
-readCol("applications"),readCol("marriages"),readCol("resumes")
-]);
-renderCustomers();renderPayments();renderExpenses();renderApplications();
-renderMarriages();renderResumes();renderStats();fillPaymentCustomers();
-}catch(e){alert("डेटा लोड झाला नाही: "+e.message);}
+[customers,payments,expenses,applications,marriages,resumes]=
+await Promise.all([
+"customers","payments","expenses",
+"applications","marriages","resumes"
+].map(readCol));
+
+renderCustomers();
+renderPayments();
+renderExpenses();
+renderApplications();
+renderMarriages();
+renderResume();
+renderStats();
+fillPaymentCustomers();
+
+}catch(e){
+alert("डेटा लोड झाला नाही: "+e.message);
+}
 }
 
 function renderStats(){
-const paid=customers.reduce((a,x)=>a+Number(x.paid||0),0);
+const paid=payments.reduce((a,x)=>a+Number(x.amount||0),0);
 const due=customers.reduce((a,x)=>a+balance(x),0);
 const exp=expenses.reduce((a,x)=>a+Number(x.amount||0),0);
+
 $("statCustomers").textContent=customers.length;
-$("statPaid").textContent=money(paid);$("statDue").textContent=money(due);
-$("statExpense").textContent=money(exp);$("statBalance").textContent=money(paid-exp);
+$("statPaid").textContent=money(paid);
+$("statDue").textContent=money(due);
+$("statExpense").textContent=money(exp);
+$("statBalance").textContent=money(paid-exp);
 renderReport();
 }
 
-/* CUSTOMER */
-function clearCustomer(){
-["cId","cName","cMobile","cAddress","cWork","cAmount","cPaid","cDeliveryCharge"].forEach(x=>$(x).value="");
-$("cVillage").value="नेरड";$("cWorkStatus").value="pending";
-$("cHomeDelivery").value="yes";$("cConsent").value="yes";
+function fillPaymentCustomers(){
+$("pCustomer").innerHTML=
+'<option value="">ग्राहक निवडा</option>'+
+customers.map(c=>`<option value="${c.id}">${esc(c.name)} - ${esc(c.mobile||"")}</option>`).join("");
 }
+
+/* ग्राहक नोंदणी */
+
+function clearCustomer(){
+["cId","cName","cMobile","cAddress","cWork","cAmount","cPaid","cDeliveryCharge"].forEach(id=>$(id).value="");
+$("cVillage").value="नेरड";
+$("cWorkStatus").value="pending";
+$("cHomeDelivery").value="no";
+$("cConsent").value="yes";
+}
+
 $("cancelCustomerEdit").onclick=clearCustomer;
 
 $("saveCustomer").onclick=async()=>{
 try{
 const data={
-name:$("cName").value.trim(),mobile:$("cMobile").value.trim(),
-village:$("cVillage").value,address:$("cAddress").value.trim(),
-work:$("cWork").value.trim(),workStatus:$("cWorkStatus").value,
-amount:Number($("cAmount").value||0),paid:Number($("cPaid").value||0),
+name:$("cName").value.trim(),
+mobile:$("cMobile").value.trim(),
+village:$("cVillage").value,
+address:$("cAddress").value.trim(),
+work:$("cWork").value.trim(),
+workStatus:$("cWorkStatus").value,
+amount:Number($("cAmount").value||0),
+paid:Number($("cPaid").value||0),
 homeDelivery:$("cHomeDelivery").value,
 deliveryCharge:Number($("cDeliveryCharge").value||0),
-whatsappConsent:$("cConsent").value,updatedAt:serverTimestamp()
+whatsappConsent:$("cConsent").value,
+updatedAt:serverTimestamp()
 };
-if(!data.name||!data.mobile)throw Error("नाव आणि मोबाईल नंबर भरा.");
+
+if(!data.name)throw Error("ग्राहकाचे नाव भरा.");
 if(!/^\d{10}$/.test(data.mobile))throw Error("10 अंकी मोबाईल नंबर भरा.");
-if(data.amount<0||data.paid<0||data.deliveryCharge<0||data.paid>data.amount)throw Error("रक्कम तपासा.");
-if($("cId").value)await updateDoc(doc(db,"customers",$("cId").value),data);
-else{data.createdAt=serverTimestamp();await addDoc(collection(db,"customers"),data);}
-clearCustomer();await loadAll();showTab("customerFolder");alert("ग्राहक सेव्ह झाला.");
-}catch(e){alert(e.message);}
+if(data.amount<0||data.paid<0||data.deliveryCharge<0||data.paid>data.amount)
+throw Error("रक्कम योग्य भरा.");
+
+if($("cId").value){
+await updateDoc(doc(db,"customers",$("cId").value),data);
+}else{
+data.createdAt=serverTimestamp();
+await addDoc(collection(db,"customers"),data);
+}
+
+clearCustomer();
+msg("customerMsg","ग्राहकाची नोंद सेव्ह झाली.");
+await loadAll();
+showTab("customerFolder");
+
+}catch(e){msg("customerMsg","त्रुटी: "+e.message)}
 };
 
 function renderCustomers(){
-const term=$("customerSearch").value.trim().toLowerCase();
-const filtered=customers.filter(x=>(x.name||"").toLowerCase().includes(term)||(x.mobile||"").includes(term));
-$("customerList").innerHTML=filtered.map(x=>`
-<div class="item"><button class="customer-name" onclick="openCustomer('${x.id}')">${esc(x.name)}</button>
-<div>${esc(x.mobile)} · ${esc(x.village)}</div>
-<span class="badge ${x.workStatus==="completed"?"green":"orange"}">${x.workStatus==="completed"?"काम पूर्ण":"काम बाकी"}</span>
-<span class="badge ${balance(x)===0?"green":"red"}">${balance(x)===0?"पेमेंट पूर्ण":"पेमेंट बाकी"}</span>
-<p>एकूण ${money(x.amount)} | जमा ${money(x.paid)} | बाकी ${money(balance(x))}</p>
-<div class="grid"><button onclick="editCustomer('${x.id}')">Edit</button>
-<button class="success" onclick="customerWhats('${x.id}')">WhatsApp</button>
-<button class="danger" onclick="deleteCustomer('${x.id}')">Delete</button></div></div>`).join("")||"ग्राहक उपलब्ध नाहीत.";
+const term=($("customerSearch").value||"").trim().toLowerCase();
+
+const list=customers.filter(x=>
+(x.name||"").toLowerCase().includes(term)||
+(x.mobile||"").includes(term)
+);
+
+$("customerList").innerHTML=list.map(x=>`
+<div class="item">
+<b>${esc(x.name)}</b> · ${esc(x.mobile)}<br>
+${esc(x.village)} · ${esc(x.address)}<br>
+काम: ${esc(x.work)}<br>
+
+<span class="badge ${x.workStatus==="completed"?"green":"orange"}">
+${x.workStatus==="completed"?"काम पूर्ण":"काम बाकी"}
+</span>
+
+<span class="badge ${balance(x)===0?"green":"red"}">
+${paymentStatus(x)}
+</span>
+
+<br>
+एकूण ${money(x.amount)} |
+जमा ${money(x.paid)} |
+बाकी ${money(balance(x))}
+
+<div class="actions">
+<button onclick="editCustomer('${x.id}')">Edit</button>
+<button class="success" onclick="openCustomer('${x.id}')">माहिती</button>
+<button onclick="customerWhats('${x.id}')">WhatsApp</button>
+<button class="danger" onclick="deleteCustomer('${x.id}')">Delete</button>
+</div>
+</div>
+`).join("")||"<p>ग्राहक उपलब्ध नाहीत.</p>";
 }
+
 $("customerSearch").oninput=renderCustomers;
 
-window.openCustomer=id=>{
-const x=customers.find(a=>a.id===id);if(!x)return;
-$("customerFolder").classList.add("hidden");$("customerDetails").classList.remove("hidden");
-$("customerDetailContent").innerHTML=`
-<div class="detail-box"><h3>${esc(x.name)}</h3>मोबाईल: ${esc(x.mobile)}<br>गाव: ${esc(x.village)}<br>पत्ता: ${esc(x.address)}</div>
-<div class="detail-box">काम: ${esc(x.work)}<br>स्थिती: ${x.workStatus==="completed"?"काम पूर्ण":"काम बाकी"}</div>
-<div class="detail-box">एकूण: ${money(x.amount)}<br>जमा: ${money(x.paid)}<br>बाकी: ${money(balance(x))}</div>
-<div class="detail-box">घरपोच: ${x.homeDelivery==="yes"?"होय":"नाही"}<br>चार्ज: ${money(x.deliveryCharge)}</div>
-<div class="detail-box">ॲप: <a href="${APP_LINK}" target="_blank">App Link</a><br><img class="qr" src="./qr.jpeg" alt="QR Code"></div>
-<button onclick="editCustomer('${x.id}')">Edit माहिती</button>
-<button class="success" onclick="customerWhats('${x.id}')">WhatsApp</button>`;
-};
-$("backCustomerList").onclick=()=>{ $("customerDetails").classList.add("hidden");showTab("customerFolder");};
-
 window.editCustomer=id=>{
-const x=customers.find(a=>a.id===id);if(!x)return;
-$("cId").value=id;$("cName").value=x.name||"";$("cMobile").value=x.mobile||"";
-$("cVillage").value=x.village||"नेरड";$("cAddress").value=x.address||"";
-$("cWork").value=x.work||"";$("cWorkStatus").value=x.workStatus||"pending";
-$("cAmount").value=x.amount||0;$("cPaid").value=x.paid||0;
-$("cHomeDelivery").value=x.homeDelivery||"no";$("cDeliveryCharge").value=x.deliveryCharge||0;
-$("cConsent").value=x.whatsappConsent||"no";showTab("customers");window.scrollTo(0,0);
-};
-window.deleteCustomer=async id=>{
-if(!confirm("ग्राहक डिलीट करायचा?"))return;
-try{await deleteDoc(doc(db,"customers",id));await loadAll();}catch(e){alert(e.message);}
-};
-window.customerWhats=id=>{
-const x=customers.find(a=>a.id===id);if(!x)return;
-if(x.whatsappConsent!=="yes"){alert("WhatsApp परवानगी नाही.");return;}
-const mobile="91"+String(x.mobile||"").replace(/\D/g,"");
-const text=`नमस्कार ${x.name},\nसेवा कॉम्प्युटर नेरड\nकाम: ${x.work||""}\nएकूण: ${money(x.amount)}\nजमा: ${money(x.paid)}\nबाकी: ${money(balance(x))}\nॲप: ${APP_LINK}`;
-window.open("https://wa.me/"+mobile+"?text="+encodeURIComponent(text),"_blank");
+const x=customers.find(a=>a.id===id);
+if(!x)return;
+
+$("cId").value=id;
+$("cName").value=x.name||"";
+$("cMobile").value=x.mobile||"";
+$("cVillage").value=x.village||"नेरड";
+$("cAddress").value=x.address||"";
+$("cWork").value=x.work||"";
+$("cWorkStatus").value=x.workStatus||"pending";
+$("cAmount").value=x.amount||0;
+$("cPaid").value=x.paid||0;
+$("cHomeDelivery").value=x.homeDelivery||"no";
+$("cDeliveryCharge").value=x.deliveryCharge||0;
+$("cConsent").value=x.whatsappConsent||"no";
+
+showTab("customers");
 };
 
-/* PAYMENT */
-function fillPaymentCustomers(){
-$("pCustomer").innerHTML='<option value="">ग्राहक निवडा</option>'+customers.map(x=>`<option value="${x.id}">${esc(x.name)} - ${esc(x.mobile)}</option>`).join("");
+window.openCustomer=id=>{
+const x=customers.find(a=>a.id===id);
+if(!x)return;
+
+$("customerFolder").classList.add("hidden");
+$("customerDetails").classList.remove("hidden");
+
+$("customerDetailContent").innerHTML=`
+<div class="item">
+<h3>${esc(x.name)}</h3>
+मोबाईल: ${esc(x.mobile)}<br>
+गाव: ${esc(x.village)}<br>
+पत्ता: ${esc(x.address)}<br>
+काम: ${esc(x.work)}<br>
+एकूण: ${money(x.amount)} |
+जमा: ${money(x.paid)} |
+बाकी: ${money(balance(x))}<br>
+घरपोच: ${x.homeDelivery==="yes"?"होय":"नाही"}
+· चार्ज ${money(x.deliveryCharge)}
+</div>
+
+<button onclick="editCustomer('${x.id}')">ग्राहक माहिती Edit</button>
+<button onclick="customerWhats('${x.id}')">WhatsApp</button>
+<button class="success" onclick="window.open('./documents.html','_blank')">ग्राहक कागदपत्रे उघडा</button>
+`;
+};
+
+$("backCustomerList").onclick=()=>showTab("customerFolder");
+
+window.customerWhats=id=>{
+const x=customers.find(a=>a.id===id);
+if(!x)return;
+
+if(x.whatsappConsent!=="yes"){
+alert("या ग्राहकाची WhatsApp परवानगी नाही.");
+return;
 }
+
+const mobile=String(x.mobile||"").replace(/\D/g,"");
+if(!/^\d{10}$/.test(mobile)){
+alert("योग्य मोबाईल नंबर नाही.");
+return;
+}
+
+const text=`नमस्कार ${x.name},
+सेवा कॉम्प्युटर नेरड
+काम: ${x.work||"उल्लेख नाही"}
+कामाची स्थिती: ${x.workStatus==="completed"?"काम पूर्ण":"काम बाकी"}
+एकूण: ${money(x.amount)}
+जमा: ${money(x.paid)}
+बाकी: ${money(balance(x))}
+ॲप: ${APP_LINK}
+संपर्क: ${WHATSAPP_NUMBER}`;
+
+window.open("https://wa.me/91"+mobile+"?text="+encodeURIComponent(text),"_blank");
+};
+
+window.deleteCustomer=async id=>{
+if(!confirm("हा ग्राहक रेकॉर्ड डिलीट करायचा? पेमेंट नोंदी स्वतंत्र राहू शकतात."))return;
+try{
+await deleteDoc(doc(db,"customers",id));
+await loadAll();
+}catch(e){alert(e.message)}
+};
+
+/* पेमेंट */
+
 $("savePayment").onclick=async()=>{
 try{
-const cid=$("pCustomer").value,amount=Number($("pAmount").value),pid=$("pId").value;
-if(!cid||amount<=0)throw Error("ग्राहक आणि योग्य रक्कम निवडा.");
-const customer=customers.find(x=>x.id===cid);if(!customer)throw Error("ग्राहक सापडला नाही.");
-const old=pid?payments.find(x=>x.id===pid):null;
-const oldAmount=Number(old?.amount||0);
-const newPaid=Number(customer.paid||0)-oldAmount+amount;
-if(newPaid<0||newPaid>Number(customer.amount||0))throw Error("पेमेंट एकूण रकमेपेक्षा जास्त होईल.");
-const paymentData={customerId:cid,name:customer.name,amount,method:$("pMethod").value,note:$("pNote").value,date:$("pDate").value,updatedAt:serverTimestamp()};
-if(pid){
-await updateDoc(doc(db,"payments",pid),paymentData);
-}else{
-paymentData.createdAt=serverTimestamp();
-await addDoc(collection(db,"payments"),paymentData);
-}
-await updateDoc(doc(db,"customers",cid),{paid:newPaid,updatedAt:serverTimestamp()});
-clearPayment();await loadAll();alert("पेमेंट सेव्ह झाले.");
-}catch(e){alert(e.message);}
+const customerId=$("pCustomer").value;
+const amount=Number($("pAmount").value);
+
+if(!customerId)throw Error("ग्राहक निवडा.");
+if(!Number.isFinite(amount)||amount<=0)throw Error("योग्य रक्कम भरा.");
+
+const customer=customers.find(x=>x.id===customerId);
+if(!customer)throw Error("ग्राहक सापडला नाही.");
+
+if(Number(customer.paid||0)+amount>Number(customer.amount||0))
+throw Error("पेमेंट एकूण रकमेपेक्षा जास्त होईल.");
+
+const paymentRef=doc(collection(db,"payments"));
+const customerRef=doc(db,"customers",customerId);
+
+await runTransaction(db,async tx=>{
+const snap=await tx.get(customerRef);
+if(!snap.exists())throw Error("ग्राहक नोंद सापडली नाही.");
+
+const paid=Number(snap.data().paid||0);
+const total=Number(snap.data().amount||0);
+
+if(paid+amount>total)throw Error("उर्वरित रक्कमेपेक्षा जास्त पेमेंट आहे.");
+
+tx.update(customerRef,{
+paid:paid+amount,
+updatedAt:serverTimestamp()
+});
+
+tx.set(paymentRef,{
+customerId,
+name:customer.name,
+amount,
+method:$("pMethod").value,
+note:$("pNote").value.trim(),
+createdAt:serverTimestamp()
+});
+});
+
+$("pCustomer").value="";
+$("pAmount").value="";
+$("pNote").value="";
+
+await loadAll();
+alert("पेमेंट सेव्ह झाले.");
+
+}catch(e){alert(e.message)}
 };
-function clearPayment(){
-$("pId").value="";$("pAmount").value="";$("pNote").value="";$("pDate").value=today();
-}
+
 function renderPayments(){
 $("paymentList").innerHTML=payments.map(x=>`
-<div class="item"><b>${esc(x.name)}</b> — ${money(x.amount)}<br>
-${esc(x.method)} · ${esc(x.date||"")} · ${esc(x.note||"")}
-<div class="grid"><button onclick="editPayment('${x.id}')">Edit</button>
-<button class="danger" onclick="delPayment('${x.id}')">Delete</button></div></div>`).join("")||"पेमेंट नोंदी नाहीत.";
+<div class="item">
+<b>${esc(x.name)}</b> — ${money(x.amount)}<br>
+${esc(x.method)} · ${esc(x.note||"")}
+<div class="actions">
+<button class="danger" onclick="deletePayment('${x.id}')">पेमेंट Delete</button>
+</div>
+</div>
+`).join("")||"<p>पेमेंट नोंदी नाहीत.</p>";
 }
-window.editPayment=id=>{
-const x=payments.find(a=>a.id===id);if(!x)return;
-$("pId").value=id;$("pCustomer").value=x.customerId||"";
-$("pAmount").value=x.amount||0;$("pMethod").value=x.method||"Cash";
-$("pNote").value=x.note||"";$("pDate").value=x.date||today();showTab("payments");
-};
-window.delPayment=async id=>{
-if(!confirm("पेमेंट डिलीट करायचे? जमा रकमेतून वजा होईल."))return;
+
+window.deletePayment=async id=>{
+if(!confirm("पेमेंट डिलीट करून ग्राहकाच्या जमा रकमेतून वजा करायचे?"))return;
+
 try{
-const p=payments.find(x=>x.id===id);if(!p)return;
-const c=customers.find(x=>x.id===p.customerId);
-if(c){
-const newPaid=Math.max(0,Number(c.paid||0)-Number(p.amount||0));
-await updateDoc(doc(db,"customers",c.id),{paid:newPaid,updatedAt:serverTimestamp()});
+const p=payments.find(x=>x.id===id);
+if(!p)return;
+
+await runTransaction(db,async tx=>{
+const pref=doc(db,"payments",id);
+const ps=await tx.get(pref);
+if(!ps.exists())return;
+
+const data=ps.data();
+
+if(data.customerId){
+const cref=doc(db,"customers",data.customerId);
+const cs=await tx.get(cref);
+
+if(cs.exists()){
+const paid=Number(cs.data().paid||0);
+tx.update(cref,{
+paid:Math.max(0,paid-Number(data.amount||0)),
+updatedAt:serverTimestamp()
+});
 }
-await deleteDoc(doc(db,"payments",id));await loadAll();
-}catch(e){alert(e.message);}
+}
+tx.delete(pref);
+});
+
+await loadAll();
+
+}catch(e){alert(e.message)}
 };
 
-/* EXPENSES */
+/* खर्च */
+
 $("saveExpense").onclick=async()=>{
 try{
-const id=$("eId").value,amount=Number($("eAmount").value);
-if(!$("eTitle").value.trim()||amount<=0)throw Error("खर्चाचे कारण आणि योग्य रक्कम भरा.");
-const data={title:$("eTitle").value.trim(),amount,date:$("eDate").value,updatedAt:serverTimestamp()};
-if(id)await updateDoc(doc(db,"expenses",id),data);
-else{data.createdAt=serverTimestamp();await addDoc(collection(db,"expenses"),data);}
-clearExpense();await loadAll();alert("खर्च सेव्ह झाला.");
-}catch(e){alert(e.message);}
+const title=$("eTitle").value.trim();
+const amount=Number($("eAmount").value);
+const date=$("eDate").value;
+
+if(!title)throw Error("खर्चाचे कारण भरा.");
+if(!amount||amount<=0)throw Error("योग्य रक्कम भरा.");
+
+const data={title,amount,date,updatedAt:serverTimestamp()};
+
+if($("eId").value){
+await updateDoc(doc(db,"expenses",$("eId").value),data);
+}else{
+await addDoc(collection(db,"expenses"),{
+...data,createdAt:serverTimestamp()
+});
+}
+
+clearExpense();
+await loadAll();
+
+}catch(e){alert(e.message)}
 };
-function clearExpense(){$("eId").value="";$("eTitle").value="";$("eAmount").value="";$("eDate").value=today();}
+
+function clearExpense(){
+$("eId").value="";
+$("eTitle").value="";
+$("eAmount").value="";
+$("eDate").value=today();
+}
+
+$("clearExpense").onclick=clearExpense;
+
 function renderExpenses(){
 $("expenseList").innerHTML=expenses.map(x=>`
-<div class="item"><b>${esc(x.title)}</b> — ${money(x.amount)}<br>${esc(x.date||"")}
-<div class="grid"><button onclick="editExpense('${x.id}')">Edit</button>
-<button class="danger" onclick="delExpense('${x.id}')">Delete</button></div></div>`).join("")||"खर्च नोंदी नाहीत.";
+<div class="item">
+<b>${esc(x.title)}</b> — ${money(x.amount)} · ${esc(x.date||"")}
+<div class="actions">
+<button onclick="editExpense('${x.id}')">Edit</button>
+<button class="danger" onclick="deleteExpense('${x.id}')">Delete</button>
+</div>
+</div>
+`).join("")||"<p>खर्च नोंदी नाहीत.</p>";
 }
+
 window.editExpense=id=>{
-const x=expenses.find(a=>a.id===id);if(!x)return;
-$("eId").value=id;$("eTitle").value=x.title||"";$("eAmount").value=x.amount||0;$("eDate").value=x.date||today();showTab("expenses");
-};
-window.delExpense=async id=>{
-if(!confirm("खर्च डिलीट करायचा?"))return;
-try{await deleteDoc(doc(db,"expenses",id));await loadAll();}catch(e){alert(e.message);}
+const x=expenses.find(a=>a.id===id);
+if(!x)return;
+
+$("eId").value=id;
+$("eTitle").value=x.title||"";
+$("eAmount").value=x.amount||0;
+$("eDate").value=x.date||today();
+showTab("expenses");
 };
 
-/* APPLICATION TYPING */
-function applicationText(){
-return `दिनांक: ${$("aDate").value}\nप्रति,\n${$("aTo").value}\n\nविषय: ${$("aSubject").value}\n\nमहोदय / महोदया,\n\n${$("aBody").value}\n\n${$("aFooter").value||$("aName").value}\nमोबाईल: ${$("aMobile").value}`;
+window.deleteExpense=async id=>{
+if(!confirm("खर्च डिलीट करायचा?"))return;
+try{
+await deleteDoc(doc(db,"expenses",id));
+await loadAll();
+}catch(e){alert(e.message)}
+};
+
+/* अर्ज टायपिंग */
+
+function applicationHtml(x){
+return `<!doctype html>
+<html lang="mr">
+<meta charset="utf-8">
+<title>अर्ज</title>
+<style>
+body{font-family:Arial,sans-serif;margin:25mm 20mm;line-height:1.7;color:#111}
+.date{text-align:right}
+.subject{font-weight:bold;text-decoration:underline}
+.body{white-space:pre-wrap}
+</style>
+<div class="date">दिनांक: ${esc(x.date||"")}</div>
+<p>प्रति,<br>${esc(x.to||"")}</p>
+<p class="subject">विषय: ${esc(x.subject||"")}</p>
+<p>महोदय / महोदया,</p>
+<div class="body">${esc(x.body||"")}</div>
+<p>${esc(x.notes||"")}</p>
+<p>आपला / आपली विश्वासू,<br>${esc(x.name||"")}</p>
+<script>window.onload=()=>window.print()<\/script>
+</html>`;
 }
+
 $("saveApplication").onclick=async()=>{
 try{
-if(!$("aName").value.trim()||!$("aBody").value.trim())throw Error("अर्जदाराचे नाव आणि अर्जाचा मजकूर भरा.");
-const data={type:$("aType").value,name:$("aName").value.trim(),mobile:$("aMobile").value,date:$("aDate").value,to:$("aTo").value,subject:$("aSubject").value,body:$("aBody").value,footer:$("aFooter").value,updatedAt:serverTimestamp()};
-const id=$("aId").value;
-if(id)await updateDoc(doc(db,"applications",id),data);
-else{data.createdAt=serverTimestamp();await addDoc(collection(db,"applications"),data);}
-clearApplication();await loadAll();alert("अर्ज सेव्ह झाला.");
-}catch(e){alert(e.message);}
+const data={
+type:$("aType").value,
+name:$("aName").value.trim(),
+date:$("aDate").value,
+to:$("aTo").value.trim(),
+subject:$("aSubject").value.trim(),
+body:$("aBody").value.trim(),
+notes:$("aNotes").value.trim(),
+updatedAt:serverTimestamp()
 };
-function clearApplication(){["aId","aName","aMobile","aTo","aSubject","aBody","aFooter"].forEach(x=>$(x).value="");$("aDate").value=today();}
-$("printApplication").onclick=()=>printText("अर्ज",applicationText());
+
+if(!data.name||!data.body)
+throw Error("अर्जदाराचे नाव आणि अर्जाचा मजकूर भरा.");
+
+if($("aId").value){
+await updateDoc(doc(db,"applications",$("aId").value),data);
+}else{
+await addDoc(collection(db,"applications"),{
+...data,createdAt:serverTimestamp()
+});
+}
+
+$("aId").value="";
+await loadAll();
+alert("अर्ज सेव्ह झाला.");
+
+}catch(e){alert(e.message)}
+};
+
+$("printApplication").onclick=()=>{
+const x={
+type:$("aType").value,
+name:$("aName").value,
+date:$("aDate").value,
+to:$("aTo").value,
+subject:$("aSubject").value,
+body:$("aBody").value,
+notes:$("aNotes").value
+};
+
+const w=window.open("","_blank");
+if(!w){alert("Popup परवानगी द्या.");return}
+w.document.write(applicationHtml(x));
+w.document.close();
+};
+
 function renderApplications(){
 $("applicationList").innerHTML=applications.map(x=>`
-<div class="item"><b>${esc(x.type)} — ${esc(x.name)}</b><br>${esc(x.subject)}
-<div class="grid"><button onclick="editApplication('${x.id}')">Edit</button><button onclick="printSavedApplication('${x.id}')">Print</button><button class="danger" onclick="deleteRecord('applications','${x.id}')">Delete</button></div></div>`).join("")||"अर्ज नोंदी नाहीत.";
+<div class="item">
+<b>${esc(x.type)}</b> — ${esc(x.name)}<br>
+${esc(x.subject)}
+<div class="actions">
+<button onclick="loadApplication('${x.id}')">उघडा</button>
+<button onclick="printSavedApplication('${x.id}')">Print</button>
+<button class="danger" onclick="deleteRecord('applications','${x.id}')">Delete</button>
+</div>
+</div>
+`).join("")||"<p>अर्ज नोंदी नाहीत.</p>";
 }
-window.editApplication=id=>{
-const x=applications.find(a=>a.id===id);if(!x)return;
-$("aId").value=id;$("aType").value=x.type||"इतर अर्ज";$("aName").value=x.name||"";
-$("aMobile").value=x.mobile||"";$("aDate").value=x.date||today();$("aTo").value=x.to||"";
-$("aSubject").value=x.subject||"";$("aBody").value=x.body||"";$("aFooter").value=x.footer||"";showTab("applications");
-};
-window.printSavedApplication=id=>{
-const x=applications.find(a=>a.id===id);if(!x)return;
-printText("अर्ज",`दिनांक: ${x.date||""}\nप्रति,\n${x.to||""}\n\nविषय: ${x.subject||""}\n\nमहोदय / महोदया,\n\n${x.body||""}\n\n${x.footer||x.name}\nमोबाईल: ${x.mobile||""}`);
+
+window.loadApplication=id=>{
+const x=applications.find(a=>a.id===id);
+if(!x)return;
+
+$("aId").value=id;
+$("aType").value=x.type||"इतर अर्ज";
+$("aName").value=x.name||"";
+$("aDate").value=x.date||"";
+$("aTo").value=x.to||"";
+$("aSubject").value=x.subject||"";
+$("aBody").value=x.body||"";
+$("aNotes").value=x.notes||"";
+showTab("applications");
 };
 
-/* MARRIAGE */
-function marriageText(){
-return `विवाह नोंदणीसाठी माहिती\n\nवराचे नाव: ${$("mGroom").value}\nवराचे वय: ${$("mGroomAge").value}\nवराचा पत्ता: ${$("mGroomAddress").value}\n\nवधूचे नाव: ${$("mBride").value}\nवधूचे वय: ${$("mBrideAge").value}\nवधूचा पत्ता: ${$("mBrideAddress").value}\n\nविवाह दिनांक: ${$("mDate").value}\nविवाह ठिकाण: ${$("mPlace").value}\nमोबाईल: ${$("mMobile").value}\n\nकागदपत्रे / नोंदी:\n${$("mDocs").value}`;
-}
+window.printSavedApplication=id=>{
+const x=applications.find(a=>a.id===id);
+if(!x)return;
+const w=window.open("","_blank");
+if(!w)return;
+w.document.write(applicationHtml(x));
+w.document.close();
+};
+
+/* विवाह नोंदणी */
+
 $("saveMarriage").onclick=async()=>{
 try{
-if(!$("mGroom").value.trim()||!$("mBride").value.trim())throw Error("वर आणि वधूची नावे भरा.");
-const data={groom:$("mGroom").value,groomAge:$("mGroomAge").value,groomAddress:$("mGroomAddress").value,bride:$("mBride").value,brideAge:$("mBrideAge").value,brideAddress:$("mBrideAddress").value,date:$("mDate").value,place:$("mPlace").value,mobile:$("mMobile").value,docs:$("mDocs").value,updatedAt:serverTimestamp()};
-const id=$("mId").value;
-if(id)await updateDoc(doc(db,"marriages",id),data);
-else{data.createdAt=serverTimestamp();await addDoc(collection(db,"marriages"),data);}
-clearMarriage();await loadAll();alert("विवाह नोंदणीची माहिती सेव्ह झाली.");
-}catch(e){alert(e.message);}
-};
-function clearMarriage(){["mId","mGroom","mGroomAge","mGroomAddress","mBride","mBrideAge","mBrideAddress","mPlace","mMobile","mDocs"].forEach(x=>$(x).value="");$("mDate").value="";}
-$("printMarriage").onclick=()=>printText("विवाह नोंदणी माहिती",marriageText());
-function renderMarriages(){
-$("marriageList").innerHTML=marriages.map(x=>`
-<div class="item"><b>${esc(x.groom)} आणि ${esc(x.bride)}</b><br>दिनांक: ${esc(x.date||"")} · ${esc(x.place||"")}
-<div class="grid"><button onclick="editMarriage('${x.id}')">Edit</button><button onclick="printSavedMarriage('${x.id}')">Print</button><button class="danger" onclick="deleteRecord('marriages','${x.id}')">Delete</button></div></div>`).join("")||"विवाह अर्ज नोंदी नाहीत.";
-}
-window.editMarriage=id=>{
-const x=marriages.find(a=>a.id===id);if(!x)return;
-$("mId").value=id;$("mGroom").value=x.groom||"";$("mGroomAge").value=x.groomAge||"";
-$("mGroomAddress").value=x.groomAddress||"";$("mBride").value=x.bride||"";
-$("mBrideAge").value=x.brideAge||"";$("mBrideAddress").value=x.brideAddress||"";
-$("mDate").value=x.date||"";$("mPlace").value=x.place||"";$("mMobile").value=x.mobile||"";
-$("mDocs").value=x.docs||"";showTab("marriage");
-};
-window.printSavedMarriage=id=>{
-const x=marriages.find(a=>a.id===id);if(!x)return;
-printText("विवाह नोंदणी माहिती",`वराचे नाव: ${x.groom}\nवय: ${x.groomAge}\nपत्ता: ${x.groomAddress}\n\nवधूचे नाव: ${x.bride}\nवय: ${x.brideAge}\nपत्ता: ${x.brideAddress}\n\nविवाह दिनांक: ${x.date}\nठिकाण: ${x.place}\nमोबाईल: ${x.mobile}\n\nकागदपत्रे:\n${x.docs}`);
+const data={
+groom:$("mGroom").value.trim(),
+bride:$("mBride").value.trim(),
+date:$("mDate").value,
+place:$("mPlace").value.trim(),
+groomMobile:$("mGroomMobile").value.trim(),
+brideMobile:$("mBrideMobile").value.trim(),
+docs:$("mDocs").value.trim(),
+updatedAt:serverTimestamp()
 };
 
-/* RESUME */
-function resumeHTML(x){
-const mr=x.language==="Marathi";
-const labels=mr?["शिक्षण","अनुभव","कौशल्ये","भाषा","इतर माहिती"]:["Education","Experience","Skills","Languages","Other Information"];
-return `<div class="resume-paper"><h2>${esc(x.name)}</h2><p>${esc(x.mobile)} | ${esc(x.email)}</p><p>${esc(x.address)}</p><hr>
-<p><b>${labels[0]}</b><br>${esc(x.education).replace(/\n/g,"<br>")}</p>
-<p><b>${labels[1]}</b><br>${esc(x.experience).replace(/\n/g,"<br>")}</p>
-<p><b>${labels[2]}</b><br>${esc(x.skills).replace(/\n/g,"<br>")}</p>
-<p><b>${labels[3]}</b><br>${esc(x.languages)}</p>
-<p><b>${labels[4]}</b><br>${esc(x.other).replace(/\n/g,"<br>")}</p>
-<p>${mr?"जन्मतारीख":"Date of Birth"}: ${esc(x.dob)}</p></div>`;
-}
-function resumeData(){
-return {language:$("rLanguage").value,design:$("rDesign").value,name:$("rName").value,mobile:$("rMobile").value,email:$("rEmail").value,address:$("rAddress").value,dob:$("rDob").value,education:$("rEducation").value,experience:$("rExperience").value,skills:$("rSkills").value,languages:$("rLanguages").value,other:$("rOther").value};
-}
-$("previewResume").onclick=()=>{$("resumePreview").innerHTML=resumeHTML(resumeData());};
-$("saveResume").onclick=async()=>{
-try{
-const data={...resumeData(),updatedAt:serverTimestamp()};
-if(!data.name)throw Error("पूर्ण नाव भरा.");
-const id=$("rId").value;
-if(id)await updateDoc(doc(db,"resumes",id),data);
-else{data.createdAt=serverTimestamp();await addDoc(collection(db,"resumes"),data);}
-await loadAll();alert("Resume सेव्ह झाला.");
-}catch(e){alert(e.message);}
-};
-$("printResume").onclick=()=>{
-$("resumePreview").innerHTML=resumeHTML(resumeData());window.print();
-};
-function renderResumes(){
-$("resumeList").innerHTML=resumes.map(x=>`
-<div class="item"><b>${esc(x.name)}</b> · ${esc(x.language)}
-<div class="grid"><button onclick="editResume('${x.id}')">Edit</button><button onclick="printSavedResume('${x.id}')">PDF / Print</button><button class="danger" onclick="deleteRecord('resumes','${x.id}')">Delete</button></div></div>`).join("")||"Resume नोंदी नाहीत.";
-}
-window.editResume=id=>{
-const x=resumes.find(a=>a.id===id);if(!x)return;
-$("rId").value=id;
-for(const k of ["language","design","name","mobile","email","address","dob","education","experience","skills","languages","other"])$("r"+k.charAt(0).toUpperCase()+k.slice(1)).value=x[k]||"";
-$("resumePreview").innerHTML=resumeHTML(x);showTab("resumes");
-};
-window.printSavedResume=id=>{
-const x=resumes.find(a=>a.id===id);if(!x)return;
-$("resumePreview").innerHTML=resumeHTML(x);window.print();
-};
+if(!data.groom||!data.bride)
+throw Error("वर आणि वधूचे नाव भरा.");
 
-/* GENERAL DELETE */
-window.deleteRecord=async(col,id)=>{
-if(!confirm("हा रेकॉर्ड डिलीट करायचा?"))return;
-try{await deleteDoc(doc(db,col,id));await loadAll();}catch(e){alert(e.message);}
-};
-
-/* REPORT */
-$("reportMonth").value=new Date().toISOString().slice(0,7);
-$("reportMonth").onchange=renderReport;
-function renderReport(){
-if(!$("reportContent"))return;
-const month=$("reportMonth").value||new Date().toISOString().slice(0,7);
-const ps=payments.filter(x=>(x.date||"").slice(0,7)===month);
-const es=expenses.filter(x=>(x.date||"").slice(0,7)===month);
-const ptotal=ps.reduce((a,x)=>a+Number(x.amount||0),0);
-const etotal=es.reduce((a,x)=>a+Number(x.amount||0),0);
-$("reportContent").innerHTML=`
-<div class="detail-box"><b>${month} महिन्याचा रिपोर्ट</b></div>
-<div class="detail-box">एकूण ग्राहक: <b>${customers.length}</b></div>
-<div class="detail-box">या महिन्यात जमा: <b>${money(ptotal)}</b></div>
-<div class="detail-box">या महिन्यात खर्च: <b>${money(etotal)}</b></div>
-<div class="detail-box">या महिन्याची शिल्लक: <b>${money(ptotal-etotal)}</b></div>
-<div class="detail-box">एकूण बाकी रक्कम: <b>${money(customers.reduce((a,x)=>a+balance(x),0))}</b></div>
-<h3>या महिन्यातील पेमेंट</h3>${ps.map(x=>`<p>${esc(x.name)} — ${money(x.amount)} (${esc(x.date||"")})</p>`).join("")||"<p>पेमेंट नाही.</p>"}
-<h3>या महिन्यातील खर्च</h3>${es.map(x=>`<p>${esc(x.title)} — ${money(x.amount)} (${esc(x.date||"")})</p>`).join("")||"<p>खर्च नाही.</p>"}`;
+if($("mId").value){
+await updateDoc(doc(db,"marriages",$("mId").value),data);
+}else{
+await addDoc(collection(db,"marriages"),{
+...data,createdAt:serverTimestamp()
+});
 }
 
-function printText(title,body){
+$("mId").value="";
+await loadAll();
+alert("विवाह नोंद सेव्ह झाली.");
+
+}catch(e){alert(e.message)}
+};
+
+$("printMarriage").onclick=()=>{
+const x={
+groom:$("mGroom").value,
+bride:$("mBride").value,
+date:$("mDate").value,
+place:$("mPlace").value,
+groomMobile:$("mGroomMobile").value,
+brideMobile:$("mBrideMobile").value,
+docs:$("mDocs").value
+};
+printSimple("विवाह नोंदणी माहिती",x);
+};
+
+function printSimple(title,x){
 const w=window.open("","_blank");
-if(!w){alert("Popup परवानगी द्या.");return;}
-w.document.write(`<html lang="mr"><head><meta charset="UTF-8"><title>${esc(title)}</title><style>body{font-family:Arial,sans-serif;padding:35px;white-space:pre-wrap;line-height:1.8;color:#111}h2{text-align:center}</style></head><body><h2>${esc(title)}</h2>${esc(body)}<script>window.onload=()=>window.print();<\/script></body></html>`);
+if(!w)return;
+
+w.document.write(`
+<html lang="mr">
+<meta charset="utf-8">
+<title>${esc(title)}</title>
+<body style="font-family:Arial;padding:25px">
+<h2>${esc(title)}</h2>
+${Object.entries(x).map(([k,v])=>`
+<p><b>${esc(k)}:</b> ${esc(v)}</p>
+`).join("")}
+<script>window.onload=()=>window.print()<\/script>
+</body></html>
+`);
+
 w.document.close();
 }
+
+function renderMarriages(){
+$("marriageList").innerHTML=marriages.map(x=>`
+<div class="item">
+<b>${esc(x.groom)} + ${esc(x.bride)}</b><br>
+${esc(x.date)} · ${esc(x.place)}
+<div class="actions">
+<button onclick="editMarriage('${x.id}')">Edit</button>
+<button class="danger" onclick="deleteRecord('marriages','${x.id}')">Delete</button>
+</div>
+</div>
+`).join("")||"<p>विवाह नोंदी नाहीत.</p>";
+}
+
+window.editMarriage=id=>{
+const x=marriages.find(a=>a.id===id);
+if(!x)return;
+
+$("mId").value=id;
+$("mGroom").value=x.groom||"";
+$("mBride").value=x.bride||"";
+$("mDate").value=x.date||"";
+$("mPlace").value=x.place||"";
+$("mGroomMobile").value=x.groomMobile||"";
+$("mBrideMobile").value=x.brideMobile||"";
+$("mDocs").value=x.docs||"";
+showTab("marriages");
+};
+
+window.deleteRecord=async(col,id)=>{
+if(!confirm("हा रेकॉर्ड डिलीट करायचा?"))return;
+try{
+await deleteDoc(doc(db,col,id));
+await loadAll();
+}catch(e){alert(e.message)}
+};
+
+/* Resume */
+
+$("saveResume").onclick=async()=>{
+try{
+const data={
+name:$("rName").value.trim(),
+mobile:$("rMobile").value.trim(),
+email:$("rEmail").value.trim(),
+address:$("rAddress").value.trim(),
+education:$("rEducation").value.trim(),
+experience:$("rExperience").value.trim(),
+skills:$("rSkills").value.trim(),
+design:$("rDesign").value,
+updatedAt:serverTimestamp()
+};
+
+if(!data.name)throw Error("नाव भरा.");
+
+if($("rId").value){
+await updateDoc(doc(db,"resumes",$("rId").value),data);
+}else{
+await addDoc(collection(db,"resumes"),{
+...data,createdAt:serverTimestamp()
+});
+}
+
+clearResume();
+await loadAll();
+alert("Resume सेव्ह झाला.");
+
+}catch(e){alert(e.message)}
+};
+
+function clearResume(){
+["rId","rName","rMobile","rEmail","rAddress","rEducation","rExperience","rSkills"].forEach(id=>$(id).value="");
+$("rDesign").value="Professional Blue";
+}
+
+$("clearResume").onclick=clearResume;
+
+function renderResume(){
+$("resumeList").innerHTML=resumes.map(x=>`
+<div class="item">
+<b>${esc(x.name)}</b> · ${esc(x.mobile)}
+<div class="actions">
+<button onclick="editResume('${x.id}')">Edit</button>
+<button onclick="printResume('${x.id}')">Print / PDF</button>
+<button class="danger" onclick="deleteRecord('resumes','${x.id}')">Delete</button>
+</div>
+</div>
+`).join("")||"<p>Resume नोंदी नाहीत.</p>";
+}
+
+window.editResume=id=>{
+const x=resumes.find(a=>a.id===id);
+if(!x)return;
+
+$("rId").value=id;
+$("rName").value=x.name||"";
+$("rMobile").value=x.mobile||"";
+$("rEmail").value=x.email||"";
+$("rAddress").value=x.address||"";
+$("rEducation").value=x.education||"";
+$("rExperience").value=x.experience||"";
+$("rSkills").value=x.skills||"";
+$("rDesign").value=x.design||"Professional Blue";
+showTab("resume");
+};
+
+window.printResume=id=>{
+const x=resumes.find(a=>a.id===id);
+if(!x)return;
+
+const w=window.open("","_blank");
+if(!w)return;
+
+w.document.write(`
+<html lang="mr">
+<meta charset="utf-8">
+<title>Resume - ${esc(x.name)}</title>
+<style>
+body{font-family:Arial;padding:25px;line-height:1.6}
+h1{color:#075985;border-bottom:2px solid #075985}
+</style>
+<h1>${esc(x.name)}</h1>
+<p>${esc(x.mobile)} | ${esc(x.email)}</p>
+<p>${esc(x.address)}</p>
+<h3>शिक्षण</h3><p>${esc(x.education)}</p>
+<h3>अनुभव</h3><p>${esc(x.experience)}</p>
+<h3>कौशल्ये</h3><p>${esc(x.skills)}</p>
+<script>window.onload=()=>window.print()<\/script>
+</html>
+`);
+
+w.document.close();
+};
+
+/* रिपोर्ट */
+
+function renderReport(){
+const month=$("reportMonth").value;
+
+const monthMatch=d=>String(d||"").slice(0,7)===month;
+
+const monthlyPayments=payments.filter(x=>
+monthMatch(x.date||x.createdAt?.toDate?.()?.toISOString?.().slice(0,10))
+);
+
+const monthlyExpenses=expenses.filter(x=>monthMatch(x.date));
+
+const totalIn=monthlyPayments.reduce((a,x)=>a+Number(x.amount||0),0);
+const totalOut=monthlyExpenses.reduce((a,x)=>a+Number(x.amount||0),0);
+const due=customers.reduce((a,x)=>a+balance(x),0);
+
+$("reportContent").innerHTML=`
+<div class="grid">
+<div class="item">या महिन्यात जमा<h3>${money(totalIn)}</h3></div>
+<div class="item">या महिन्यात खर्च<h3>${money(totalOut)}</h3></div>
+<div class="item">महिन्याचा फरक<h3>${money(totalIn-totalOut)}</h3></div>
+<div class="item">एकूण ग्राहक बाकी<h3>${money(due)}</h3></div>
+</div>
+<p>
+एकूण ग्राहक: ${customers.length} |
+काम बाकी: ${customers.filter(x=>x.workStatus!=="completed").length} |
+काम पूर्ण: ${customers.filter(x=>x.workStatus==="completed").length}
+</p>
+`;
+}
+
+$("filterReport").onclick=renderReport;
+$("reportMonth").onchange=renderReport;
+
+$("exportCsv").onclick=()=>{
+const rows=[
+["नाव","मोबाईल","गाव","काम","एकूण","जमा","बाकी"],
+...customers.map(x=>[
+x.name,x.mobile,x.village,x.work,x.amount,x.paid,balance(x)
+])
+];
+
+const csv="\uFEFF"+rows.map(r=>
+r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")
+).join("\r\n");
+
+const url=URL.createObjectURL(
+new Blob([csv],{type:"text/csv;charset=utf-8"})
+);
+
+const a=document.createElement("a");
+a.href=url;
+a.download="seva-computer-customers.csv";
+a.click();
+URL.revokeObjectURL(url);
+};
+
 </script>
 </body>
 </html>
