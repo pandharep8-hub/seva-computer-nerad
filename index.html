@@ -8,7 +8,6 @@
 <title>Seva Computer Nerad | Digital Services</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#e0f2fe,#eef2ff,#f8fafc);color:#172554}
@@ -45,11 +44,12 @@ button:disabled{opacity:.6}
 footer{background:linear-gradient(135deg,#082f49,#075985,#312e81);color:white;text-align:center;padding:28px 15px;margin-top:30px;border-radius:25px 25px 0 0}
 footer a{color:#bae6fd}
 .pay-link{display:inline-block;margin:9px 8px 4px 0;padding:10px 12px;border-radius:9px;background:#15803d;color:white;text-decoration:none;font-weight:bold}
+.scan-link{display:block;text-decoration:none;background:linear-gradient(135deg,#0f766e,#0891b2);color:white;padding:16px;border-radius:16px;text-align:center;font-weight:bold;margin:15px 0;box-shadow:0 8px 18px #0f766e30}
+.scan-link span{display:block;font-size:13px;font-weight:normal;margin-top:5px}
 @media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:480px){.hero-banner-img{width:100%;max-height:none}.container{padding:12px}.banner{padding:21px 14px}.banner h2{font-size:20px}}
 </style>
 </head>
-
 <body>
 
 <header class="hero-header">
@@ -97,6 +97,11 @@ footer a{color:#bae6fd}
 </form>
 </section>
 
+<a class="scan-link" href="./documents.html">
+📄 Document Scan सुविधा
+<span>कागदपत्रांचे PDF तयार करा आणि WhatsApp वर शेअर करा</span>
+</a>
+
 <h2 class="section-title">🌟 आमच्या डिजिटल सेवा निवडा</h2>
 
 <div class="grid">
@@ -113,7 +118,6 @@ footer a{color:#bae6fd}
 <button class="back" onclick="closeDetails()">← मागे जा</button>
 <h2 id="heading"></h2>
 <div id="list"></div>
-
 <h3>सेवेसाठी अर्ज करा</h3>
 <form id="requestForm" onsubmit="sendRequest(event)">
 <label>ग्राहकाचे पूर्ण नाव</label>
@@ -162,29 +166,15 @@ footer a{color:#bae6fd}
 <script>
 const services={
 "महिला योजना":[["महिला शेतकरी प्रमाणपत्र","₹50"],["महिला शेतकरी प्रमाणपत्र + Lamination","₹80"],["लाडकी बहीण eKYC","₹50"],["महिला संबंधित सरकारी फॉर्म","₹100"]],
-
 "शेतकरी योजना":[["PM किसान","₹250"],["नमो शेतकरी नोंदणी","दर विचारावा"],["Maha DBT Farmer योजना","₹70"],["Farmer ID","₹50"],["खरीप पीक विमा","₹100"],["रब्बी पीक विमा","₹100"],["पीक पाहणी","₹100"],["Digital सातबारा","₹30"],["आठ अ","₹30"],["eKYC / अनुदान / प्रोत्साहन","₹50"]],
-
 "विद्यार्थी योजना":[["शिष्यवृत्ती फॉर्म","₹100"],["विद्यार्थी संबंधित सरकारी फॉर्म","₹100"],["MPSC / Railway / Police / Talathi फॉर्म","₹100"],["इतर सरकारी नोकरी अर्ज","₹100"]],
-
 "सर्व कार्ड":[["Maha ID कार्ड","₹70"],["ABHA कार्ड","₹50"],["Ayushman कार्ड","₹50"],["Ayushman Update / Correction","₹50"],["PAN कार्ड","₹250"],["PAN Correction / Lost","₹300"],["Voting कार्ड","₹100"],["e-Shram कार्ड","₹100"],["बांधकाम कामगार योजना","₹100"],["Aadhaar संबंधित सेवा","दर विचारावा"]],
-
 "Recharge & Bill":[["Jio Recharge","प्लॅननुसार"],["Airtel Recharge","प्लॅननुसार"],["Vi Recharge","प्लॅननुसार"],["BSNL Recharge","प्लॅननुसार"],["DTH Recharge","कंपनीच्या प्लॅननुसार"],["Electricity Bill","बिलानुसार"]],
-
 "इतर डिजिटल सेवा":[["Black & White Xerox","₹5"],["Colour Xerox","₹10"],["Black & White Print","₹10"],["Colour Print","₹20"],["A4 Lamination","₹30"],["ID Card Lamination","₹10"],["Passport Photo 12 Copies","₹70"]],
-
-"प्रमाणपत्र कागदपत्र यादी":[
-["अधिवास प्रमाणपत्र (Domicile)","₹5"],
-["उत्पन्न प्रमाणपत्र (Income)","₹5"],
-["जात प्रमाणपत्र (Caste)","₹5"],
-["नॉन-क्रीमी लेयर (Non-Creamy Layer)","₹5"],
-["रेशन कार्ड (Ration Card)","₹5"],
-["जात वैधता (Caste Validity)","₹5"]
-]
+"प्रमाणपत्र कागदपत्र यादी":[["अधिवास प्रमाणपत्र (Domicile)","₹5"],["उत्पन्न प्रमाणपत्र (Income)","₹5"],["जात प्रमाणपत्र (Caste)","₹5"],["नॉन-क्रीमी लेयर (Non-Creamy Layer)","₹5"],["रेशन कार्ड (Ration Card)","₹5"],["जात वैधता (Caste Validity)","₹5"]]
 };
 
 let currentService="";
-
 function $(id){return document.getElementById(id)}
 
 function show(name){
@@ -192,53 +182,32 @@ currentService=name;
 $("details").style.display="block";
 $("heading").textContent=name;
 $("list").innerHTML="";
-
 if(name==="प्रमाणपत्र कागदपत्र यादी"){
 const note=document.createElement("p");
 note.className="small";
 note.textContent="महत्त्वाचे: प्रत्येक यादीसाठी ₹5 शुल्क आहे. हे सरकारी शुल्क नाही. पेमेंट केल्यानंतर स्क्रीनशॉट/UTR WhatsApp वर पाठवा. Admin पेमेंट तपासून यादी WhatsApp वर पाठवेल.";
 $("list").appendChild(note);
-
 (services[name]||[]).forEach(s=>{
-const div=document.createElement("div");
-div.className="item";
-
-const b=document.createElement("b");
-b.textContent=s[0];
-
-const price=document.createElement("span");
-price.className="price";
-price.textContent=" — "+s[1];
-
-const pay=document.createElement("a");
-pay.className="pay-link";
+const div=document.createElement("div");div.className="item";
+const b=document.createElement("b");b.textContent=s[0];
+const price=document.createElement("span");price.className="price";price.textContent=" — "+s[1];
+const pay=document.createElement("a");pay.className="pay-link";
 pay.href="upi://pay?pa=9623557142@yapl&pn=Seva%20Computer%20Nerad&am=5.00&cu=INR&tn="+encodeURIComponent(s[0]+" checklist");
 pay.textContent="UPI द्वारे ₹5 पेमेंट करा";
-
-const btn=document.createElement("button");
-btn.type="button";
-btn.style.marginTop="8px";
+const btn=document.createElement("button");btn.type="button";btn.style.marginTop="8px";
 btn.textContent="पेमेंट पुरावा WhatsApp वर पाठवा";
 btn.onclick=()=>requestChecklist(s[0]);
-
 div.append(b,price,document.createElement("br"),pay,btn);
 $("list").appendChild(div);
 });
-
 }else{
 (services[name]||[]).forEach(s=>{
-const div=document.createElement("div");
-div.className="item";
-const b=document.createElement("b");
-b.textContent=s[0];
-const price=document.createElement("span");
-price.className="price";
-price.textContent=s[1]?" — "+s[1]:"";
-div.append(b,price);
-$("list").appendChild(div);
+const div=document.createElement("div");div.className="item";
+const b=document.createElement("b");b.textContent=s[0];
+const price=document.createElement("span");price.className="price";price.textContent=s[1]?" — "+s[1]:"";
+div.append(b,price);$("list").appendChild(div);
 });
 }
-
 $("details").scrollIntoView({behavior:"smooth"});
 }
 
@@ -246,65 +215,37 @@ function requestChecklist(checklistName){
 const message="नमस्कार, मला "+checklistName+" ची कागदपत्रांची यादी पाहिजे. यासाठी ₹5 शुल्क भरले आहे. कृपया पेमेंट तपासून यादी WhatsApp वर पाठवा.\nUPI ID: 9623557142@yapl";
 window.open("https://wa.me/919623557142?text="+encodeURIComponent(message),"_blank");
 }
-
 function closeDetails(){$("details").style.display="none"}
-
 function toggleRegister(){
 const panel=$("registerPanel");
 panel.style.display=panel.style.display==="block"?"none":"block";
 panel.scrollIntoView({behavior:"smooth"});
 }
-
 function calculateDelivery(){
-let village=$("village").value;
-let delivery=$("delivery").value;
-let distance=Number($("distance").value)||0;
-let cost=0;
-
+let village=$("village").value,delivery=$("delivery").value;
+let distance=Number($("distance").value)||0,cost=0;
 if(delivery==="होय"){
 if(village==="नेरड"||village==="पुराड")cost=20;
 else if(village==="इतर गाव")cost=distance*10;
 }
-
 $("deliveryCost").textContent=delivery==="होय"?"घरपोच शुल्क: ₹"+cost:"घरपोच शुल्क: ₹0";
 return cost;
 }
-
 ["village","delivery","distance"].forEach(id=>{
 $(id).addEventListener("change",calculateDelivery);
 $(id).addEventListener("input",calculateDelivery);
 });
-
 function sendRequest(e){
 e.preventDefault();
-
-const name=$("customer").value.trim();
-const phone=$("phone").value.trim();
-const village=$("village").value;
-const delivery=$("delivery").value;
-const distance=Number($("distance").value)||0;
-const fee=calculateDelivery();
-
-if(delivery==="होय"&&village==="इतर गाव"&&distance<=0){
-alert("इतर गावासाठी अंतर भरा.");
-return;
-}
-
-if(!$("consent").checked){
-alert("WhatsApp संपर्कासाठी संमती द्या.");
-return;
-}
-
+const name=$("customer").value.trim(),phone=$("phone").value.trim();
+const village=$("village").value,delivery=$("delivery").value;
+const distance=Number($("distance").value)||0,fee=calculateDelivery();
+if(delivery==="होय"&&village==="इतर गाव"&&distance<=0){alert("इतर गावासाठी अंतर भरा.");return}
+if(!$("consent").checked){alert("WhatsApp संपर्कासाठी संमती द्या.");return}
 const message="सेवा कॉम्प्युटर नेरड - नवीन अर्ज\n"+
-"सेवा: "+currentService+"\n"+
-"नाव: "+name+"\n"+
-"मोबाईल: "+phone+"\n"+
-"गाव: "+village+"\n"+
-"घरपोच: "+delivery+"\n"+
-"अंतर: "+distance+" KM\n"+
-"घरपोच शुल्क: ₹"+fee+"\n"+
-"कागदपत्रे: "+$("documents").value;
-
+"सेवा: "+currentService+"\nनाव: "+name+"\nमोबाईल: "+phone+
+"\nगाव: "+village+"\nघरपोच: "+delivery+"\nअंतर: "+distance+" KM"+
+"\nघरपोच शुल्क: ₹"+fee+"\nकागदपत्रे: "+$("documents").value;
 window.open("https://wa.me/919623557142?text="+encodeURIComponent(message),"_blank");
 }
 </script>
@@ -312,56 +253,32 @@ window.open("https://wa.me/919623557142?text="+encodeURIComponent(message),"_bla
 <script type="module">
 import {db} from "./firebase-config.js";
 import {collection,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
 const $=id=>document.getElementById(id);
-
 $("registerForm").addEventListener("submit",async(e)=>{
 e.preventDefault();
-
-const btn=$("registerSubmit");
-const output=$("registerMessage");
-
+const btn=$("registerSubmit"),output=$("registerMessage");
 try{
-const name=$("regName").value.trim();
-const mobile=$("regMobile").value.trim();
-const village=$("regVillage").value;
-const address=$("regAddress").value.trim();
-
+const name=$("regName").value.trim(),mobile=$("regMobile").value.trim();
+const village=$("regVillage").value,address=$("regAddress").value.trim();
 if(!name||!mobile||!village||!address)throw Error("सर्व आवश्यक माहिती भरा.");
 if(!/^[0-9]{10}$/.test(mobile))throw Error("10 अंकी योग्य मोबाईल नंबर भरा.");
 if(!$("regConsent").checked)throw Error("नोंदणीसाठी संमती आवश्यक आहे.");
-
-btn.disabled=true;
-btn.textContent="नोंदणी सेव्ह होत आहे...";
-output.textContent="कृपया थांबा...";
-output.className="status";
-
+btn.disabled=true;btn.textContent="नोंदणी सेव्ह होत आहे...";
+output.textContent="कृपया थांबा...";output.className="status";
 await addDoc(collection(db,"customers"),{
-name,mobile,village,address,
-work:"",
-amount:0,
-paid:0,
-workStatus:"pending",
-homeDelivery:"no",
-deliveryCharge:0,
-whatsappConsent:"yes",
-source:"website",
-registrationType:"customer",
-createdAt:serverTimestamp(),
-updatedAt:serverTimestamp()
+name,mobile,village,address,work:"",amount:0,paid:0,
+workStatus:"pending",homeDelivery:"no",deliveryCharge:0,
+whatsappConsent:"yes",source:"website",registrationType:"customer",
+createdAt:serverTimestamp(),updatedAt:serverTimestamp()
 });
-
 output.textContent="✅ ग्राहक नोंदणी यशस्वी झाली! धन्यवाद.";
 output.className="status success-text";
 $("registerForm").reset();
-
 }catch(error){
-console.error(error);
-output.textContent="नोंदणी झाली नाही: "+error.message;
+console.error(error);output.textContent="नोंदणी झाली नाही: "+error.message;
 output.className="status error-text";
 }finally{
-btn.disabled=false;
-btn.textContent="ग्राहक नोंदणी सेव्ह करा";
+btn.disabled=false;btn.textContent="ग्राहक नोंदणी सेव्ह करा";
 }
 });
 </script>
@@ -375,6 +292,5 @@ navigator.serviceWorker.register("./sw.js")
 });
 }
 </script>
-
 </body>
 </html>
