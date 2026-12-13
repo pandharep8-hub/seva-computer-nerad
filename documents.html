@@ -3,343 +3,439 @@
 <html lang="mr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#075985">
-<title>Document Scan | Seva Computer Nerad</title>
+<title>Seva Computer Nerad | Document Scan</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#eef4ff;color:#172554}
-header{background:linear-gradient(120deg,#063970,#075985);color:white;padding:20px;text-align:center}
-main{max-width:850px;margin:auto;padding:14px}
-.card{background:white;border-radius:16px;padding:16px;margin:13px 0;box-shadow:0 4px 18px #16345b16}
-input{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #cbd5e1;border-radius:9px}
-label{font-weight:bold;font-size:14px}
-button{width:100%;padding:13px;border:0;border-radius:10px;background:#075985;color:white;font-weight:bold;margin:6px 0;cursor:pointer}
-.green{background:#15803d}
-.orange{background:#ea580c}
-.doc{border:1px solid #dbeafe;border-radius:12px;padding:12px;margin:12px 0}
-.doc-title{font-weight:bold;color:#075985}
-.doc input[type=checkbox]{width:auto}
-.preview{width:75px;height:75px;object-fit:cover;margin:4px;border-radius:7px}
-.small{font-size:12px;color:#64748b;line-height:1.5}
-.result{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:12px;margin:10px 0}
-.hidden{display:none}
-footer{text-align:center;padding:20px;color:#64748b}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef4ff;
+ color:#172554;
+}
+header{
+ background:linear-gradient(120deg,#075985,#0e7490);
+ color:white;
+ padding:22px 15px;
+ text-align:center;
+}
+header h2{margin:0 0 7px}
+header p{margin:0;font-size:14px}
+.container{
+ max-width:850px;
+ margin:20px auto;
+ padding:15px;
+}
+.card{
+ background:white;
+ border-radius:15px;
+ padding:18px;
+ margin-bottom:16px;
+ box-shadow:0 5px 18px #00000012;
+}
+h3{margin-top:0;color:#075985}
+input,button{
+ font-size:15px;
+}
+input[type=text],input[type=tel]{
+ width:100%;
+ padding:13px;
+ border:1px solid #cbd5e1;
+ border-radius:9px;
+ margin:7px 0 14px;
+}
+.document{
+ border:1px solid #dbeafe;
+ border-radius:11px;
+ padding:13px;
+ margin:12px 0;
+ background:#f8fbff;
+}
+.document label{
+ display:block;
+ font-weight:bold;
+ margin-bottom:9px;
+}
+.document input[type=file]{
+ width:100%;
+ font-size:13px;
+}
+.hint{
+ font-size:12px;
+ color:#64748b;
+ margin-top:7px;
+}
+button{
+ border:0;
+ border-radius:9px;
+ padding:13px 16px;
+ cursor:pointer;
+ font-weight:bold;
+}
+.primary{
+ background:#075985;
+ color:white;
+ width:100%;
+}
+.whatsapp{
+ background:#15803d;
+ color:white;
+ width:100%;
+ margin-top:8px;
+}
+.download{
+ background:#2563eb;
+ color:white;
+ width:100%;
+ margin-top:8px;
+}
+button:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+#status{
+ margin:14px 0;
+ font-weight:bold;
+ color:#075985;
+}
+.result{
+ border:1px solid #bbf7d0;
+ background:#f0fdf4;
+ padding:13px;
+ border-radius:10px;
+ margin:12px 0;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#64748b;
+ font-size:13px;
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<h2>सेवा कॉम्प्युटर नेरड</h2>
-<div>📄 ग्राहक Document Scan सुविधा</div>
+ <h2>सेवा कॉम्प्युटर नेरड</h2>
+ <p>ग्राहक Document Scan सुविधा</p>
+ <p>कागदपत्रांचे PDF तयार करा आणि WhatsApp वर पाठवा</p>
 </header>
 
-<main>
+<div class="container">
 
-<div class="card">
-<h3>👤 ग्राहकाची माहिती</h3>
+ <div class="card">
+  <h3>ग्राहक माहिती</h3>
 
-<label>ग्राहकाचे पूर्ण नाव *</label>
-<input id="customerName" placeholder="पूर्ण नाव">
+  <label>ग्राहकाचे पूर्ण नाव</label>
+  <input type="text" id="customerName" placeholder="पूर्ण नाव लिहा">
 
-<label>मोबाईल नंबर *</label>
-<input id="mobile" type="tel" maxlength="10" placeholder="10 अंकी मोबाईल नंबर">
+  <label>मोबाईल नंबर</label>
+  <input type="tel" id="mobile" maxlength="10" placeholder="10 अंकी मोबाईल नंबर">
+ </div>
+
+ <div class="card">
+  <h3>कागदपत्रे निवडा</h3>
+  <p class="hint">
+   प्रत्येक कागदपत्रासाठी फोटो निवडा. पुढील-मागील बाजूचे जास्तीत जास्त 2 फोटो निवडता येतील.
+  </p>
+
+  <div id="documents"></div>
+
+  <button class="primary" id="createBtn" onclick="createPDFs()">
+   PDF तयार करा
+  </button>
+
+  <div id="status"></div>
+ </div>
+
+ <div class="card" id="resultsCard" style="display:none">
+  <h3>तयार झालेले PDF</h3>
+  <div id="results"></div>
+ </div>
+
 </div>
-
-<div class="card">
-<h3>📑 आवश्यक कागदपत्रे निवडा</h3>
-<p class="small">प्रत्येक कागदपत्रासाठी स्वतंत्र PDF तयार होईल. एका कागदपत्राचे समोरील व मागील दोन्ही फोटो एकाच PDF मध्ये जोडता येतील.</p>
-
-<div id="documentArea"></div>
-</div>
-
-<div class="card">
-<h3>📥 PDF तयार करा</h3>
-<button class="green" id="createBtn">निवडलेल्या कागदपत्रांची PDF तयार करा</button>
-<p id="status" class="small"></p>
-<div id="results"></div>
-</div>
-
-<div class="card">
-<h3>📲 संपर्क</h3>
-<p>Seva Computer Nerad</p>
-<p>WhatsApp: 9623557142</p>
-</div>
-
-</main>
 
 <footer>
-सेवा कॉम्प्युटर नेरड<br>
-आपली सेवा, आमचे कर्तव्य
+ © Seva Computer Nerad | Digital Services
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 
 <script>
-const DOCUMENTS = [
-"आधार कार्ड",
-"PAN कार्ड",
-"मतदान कार्ड",
-"बँक पासबुक",
-"जात प्रमाणपत्र",
-"उत्पन्न प्रमाणपत्र",
-"रहिवासी प्रमाणपत्र",
-"नॉन क्रिमिलेअर",
-"शाळा सोडल्याचा दाखला",
-"10 वी मार्कशीट",
-"12 वी मार्कशीट",
-"पदवी / ITI / Diploma",
-"पासपोर्ट फोटो",
-"सही",
-"इतर कागदपत्र"
+const WHATSAPP_NUMBER = "919623557142";
+
+const documentNames = [
+ "आधार कार्ड",
+ "PAN कार्ड",
+ "मतदान कार्ड",
+ "बँक पासबुक",
+ "जात प्रमाणपत्र",
+ "उत्पन्न प्रमाणपत्र",
+ "रहिवासी प्रमाणपत्र",
+ "नॉन क्रिमिलेअर",
+ "शाळा सोडल्याचा दाखला",
+ "10 वी मार्कशीट",
+ "12 वी मार्कशीट",
+ "पदवी / ITI / Diploma",
+ "पासपोर्ट फोटो",
+ "सही",
+ "इतर कागदपत्र"
 ];
 
-const $ = id => document.getElementById(id);
+const documentsDiv = document.getElementById("documents");
 
-function safeName(name){
- return name.trim()
- .replace(/[\\/:*?"<>|]/g,"")
- .replace(/\s+/g,"_");
+documentNames.forEach((name,index)=>{
+ const div=document.createElement("div");
+ div.className="document";
+
+ const label=document.createElement("label");
+ label.textContent=(index+1)+". "+name;
+
+ const input=document.createElement("input");
+ input.type="file";
+ input.id="file"+index;
+ input.accept="image/jpeg,image/png,image/webp";
+ input.multiple=true;
+ input.setAttribute("capture","environment");
+
+ const hint=document.createElement("div");
+ hint.className="hint";
+ hint.textContent="JPG / PNG / WEBP | जास्तीत जास्त 2 फोटो | प्रत्येक फोटो 10 MB पर्यंत";
+
+ div.appendChild(label);
+ div.appendChild(input);
+ div.appendChild(hint);
+ documentsDiv.appendChild(div);
+});
+
+function safeFileName(text){
+ return text.trim()
+ .replace(/[^\w\u0900-\u097F-]/g,"_")
+ .replace(/_+/g,"_");
 }
 
-function createDocumentList(){
-
- const area=$("documentArea");
-
- DOCUMENTS.forEach((name,index)=>{
-
-  const div=document.createElement("div");
-  div.className="doc";
-
-  const label=document.createElement("label");
-  label.className="doc-title";
-
-  const check=document.createElement("input");
-  check.type="checkbox";
-  check.className="docCheck";
-  check.value=name;
-  check.id="check"+index;
-
-  label.append(check,document.createTextNode(" "+name));
-
-  const text=document.createElement("p");
-  text.className="small";
-  text.textContent="या कागदपत्राचे फोटो निवडा (समोरचा व मागचा फोटो दोन्ही चालतील).";
-
-  const file=document.createElement("input");
-  file.type="file";
-  file.accept="image/jpeg,image/png,image/webp";
-  file.multiple=true;
-  file.capture="environment";
-  file.id="file"+index;
-
-  file.onchange=()=>{
-    check.checked=true;
-
-    if(file.files.length>2){
-      alert("एका कागदपत्रासाठी जास्तीत जास्त 2 फोटो निवडा.");
-      file.value="";
-      return;
-    }
-
-    for(const f of file.files){
-      if(!["image/jpeg","image/png","image/webp"].includes(f.type)){
-        alert("फक्त JPG, PNG किंवा WEBP फोटो निवडा.");
-        file.value="";
-        return;
-      }
-
-      if(f.size>10*1024*1024){
-        alert("प्रत्येक फोटो 10 MB पेक्षा लहान असावा.");
-        file.value="";
-        return;
-      }
-    }
+function loadImage(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>{
+   const img=new Image();
+   img.onload=()=>resolve(img);
+   img.onerror=()=>reject(new Error("फोटो उघडता आला नाही"));
+   img.src=reader.result;
   };
-
-  div.append(label,text,file);
-  area.appendChild(div);
+  reader.onerror=()=>reject(new Error("फोटो वाचता आला नाही"));
+  reader.readAsDataURL(file);
  });
 }
 
-function imageToData(file){
- return new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-  reader.onload=()=>resolve(reader.result);
-  reader.onerror=()=>reject(Error("फोटो वाचता आला नाही."));
-  reader.readAsDataURL(file);
-});
+async function createPDFs(){
 
-}
-
-async function makePDF(name,files){
-
- const {jsPDF}=window.jspdf;
- const pdf=new jsPDF("p","mm","a4");
-
- for(let i=0;i<files.length;i++){
-
-  const data=await imageToData(files[i]);
-
-  if(i>0)pdf.addPage();
-
-  const image=new Image();
-
-  await new Promise((resolve,reject)=>{
-   image.onload=resolve;
-   image.onerror=reject;
-   image.src=data;
-  });
-
-  const pageWidth=210;
-  const pageHeight=297;
-  const margin=10;
-
-  const ratio=Math.min(
-   (pageWidth-margin*2)/image.width,
-   (pageHeight-margin*2)/image.height
-  );
-
-  const width=image.width*ratio;
-  const height=image.height*ratio;
-
-  pdf.addImage(
-   data,
-   files[i].type==="image/png"?"PNG":"JPEG",
-   (pageWidth-width)/2,
-   (pageHeight-height)/2,
-   width,
-   height
-  );
- }
-
- const filename=safeName($("customerName").value)
- +"_"+safeName(name)+".pdf";
-
- return {
-  blob:pdf.output("blob"),
-  filename
- };
-}
-
-$("createBtn").onclick=async()=>{
-
- const name=$("customerName").value.trim();
- const mobile=$("mobile").value.trim();
+ const name=document.getElementById("customerName").value.trim();
+ const mobile=document.getElementById("mobile").value.trim();
 
  if(!name){
-  alert("ग्राहकाचे नाव भरा.");
+  alert("कृपया ग्राहकाचे नाव लिहा.");
   return;
  }
 
  if(!/^[0-9]{10}$/.test(mobile)){
-  alert("योग्य 10 अंकी मोबाईल नंबर भरा.");
+  alert("कृपया योग्य 10 अंकी मोबाईल नंबर लिहा.");
+  return;
+ }
+
+ if(!window.jspdf){
+  alert("PDF सुविधा लोड झाली नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.");
   return;
  }
 
  const selected=[];
 
- DOCUMENTS.forEach((doc,index)=>{
-  const check=$("check"+index);
-  const file=$("file"+index);
+ for(let i=0;i<documentNames.length;i++){
+  const input=document.getElementById("file"+i);
+  const files=Array.from(input.files);
 
-  if(check.checked){
-   if(!file.files.length){
-    selected.push({name:doc,error:"फोटो निवडलेला नाही"});
-   }else{
-    selected.push({
-     name:doc,
-     files:Array.from(file.files)
-    });
+  if(files.length>2){
+   alert(documentNames[i]+" साठी जास्तीत जास्त 2 फोटो निवडा.");
+   return;
+  }
+
+  for(const file of files){
+   if(!file.type.startsWith("image/") ||
+      !["image/jpeg","image/png","image/webp"].includes(file.type)){
+    alert("फक्त JPG, PNG किंवा WEBP फोटो निवडा.");
+    return;
+   }
+
+   if(file.size>10*1024*1024){
+    alert(documentNames[i]+" मधील फोटो 10 MB पेक्षा मोठा आहे.");
+    return;
    }
   }
- });
+
+  if(files.length){
+   selected.push({name:documentNames[i],files});
+  }
+ }
 
  if(!selected.length){
-  alert("किमान एक कागदपत्र निवडा.");
+  alert("कृपया कमीत कमी एक कागदपत्र निवडा.");
   return;
  }
 
- if(selected.some(d=>d.error)){
-  alert("निवडलेल्या प्रत्येक कागदपत्रासाठी फोटो निवडा.");
-  return;
- }
+ const btn=document.getElementById("createBtn");
+ const status=document.getElementById("status");
+ const results=document.getElementById("results");
 
- $("createBtn").disabled=true;
- $("status").textContent="PDF तयार होत आहेत. कृपया थांबा...";
- $("results").innerHTML="";
+ btn.disabled=true;
+ results.innerHTML="";
+ document.getElementById("resultsCard").style.display="block";
+
+ const {jsPDF}=window.jspdf;
 
  try{
 
-  for(const doc of selected){
+  for(let i=0;i<selected.length;i++){
 
-   const result=await makePDF(doc.name,doc.files);
+   const item=selected[i];
+   status.textContent="PDF तयार होत आहे: "+item.name+" ("+(i+1)+"/"+selected.length+")";
 
-   const url=URL.createObjectURL(result.blob);
+   const pdf=new jsPDF("p","mm","a4");
+
+   for(let j=0;j<item.files.length;j++){
+
+    const img=await loadImage(item.files[j]);
+
+    if(j>0) pdf.addPage();
+
+    const pageWidth=210;
+    const pageHeight=297;
+    const margin=8;
+
+    const maxWidth=pageWidth-margin*2;
+    const maxHeight=pageHeight-margin*2;
+
+    const ratio=Math.min(
+     maxWidth/img.width,
+     maxHeight/img.height
+    );
+
+    const width=img.width*ratio;
+    const height=img.height*ratio;
+
+    const x=(pageWidth-width)/2;
+    const y=(pageHeight-height)/2;
+
+    let format="JPEG";
+    if(item.files[j].type==="image/png") format="PNG";
+
+    const canvas=document.createElement("canvas");
+    canvas.width=img.naturalWidth;
+    canvas.height=img.naturalHeight;
+
+    const ctx=canvas.getContext("2d");
+    ctx.fillStyle="#ffffff";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(img,0,0);
+
+    const imageData=canvas.toDataURL(
+     format==="PNG"?"image/png":"image/jpeg",
+     0.92
+    );
+
+    pdf.addImage(imageData,format,x,y,width,height);
+   }
+
+   const filename=safeFileName(name)+"_"+safeFileName(item.name)+".pdf";
+   const blob=pdf.output("blob");
+
+   const url=URL.createObjectURL(blob);
 
    const div=document.createElement("div");
    div.className="result";
 
-   const title=document.createElement("b");
-   title.textContent=result.filename;
+   const title=document.createElement("strong");
+   title.textContent=item.name+" - PDF तयार";
 
    const download=document.createElement("button");
-   download.textContent="📥 PDF Download";
+   download.className="download";
+   download.textContent="⬇ PDF डाउनलोड करा";
    download.onclick=()=>{
     const a=document.createElement("a");
     a.href=url;
-    a.download=result.filename;
+    a.download=filename;
     a.click();
    };
 
-   const share=document.createElement("button");
-   share.className="green";
-   share.textContent="📲 WhatsApp वर PDF पाठवा";
-
-   share.onclick=async()=>{
-    const file=new File(
-     [result.blob],
-     result.filename,
-     {type:"application/pdf"}
-    );
-
-    if(navigator.canShare && navigator.canShare({files:[file]})){
-     try{
-      await navigator.share({
-       files:[file],
-       title:result.filename,
-       text:"ग्राहक: "+name+"\nमोबाईल: "+mobile+
-       "\nकागदपत्र: "+doc.name
-      });
-     }catch(e){
-      if(e.name!=="AbortError")alert("Share करता आले नाही.");
-     }
-    }else{
-     alert("या ब्राउझरमध्ये PDF Share उपलब्ध नाही. आधी PDF Download करा आणि WhatsApp वर जोडा.");
-     const a=document.createElement("a");
-     a.href=url;
-     a.download=result.filename;
-     a.click();
-    }
+   const whatsapp=document.createElement("button");
+   whatsapp.className="whatsapp";
+   whatsapp.textContent="📲 WhatsApp वर पाठवा – 9623557142";
+   whatsapp.onclick=()=>{
+    sharePDF(blob,filename,item.name,name,mobile);
    };
 
-   div.append(title,download,share);
-   $("results").appendChild(div);
+   div.appendChild(title);
+   div.appendChild(download);
+   div.appendChild(whatsapp);
+
+   results.appendChild(div);
   }
 
-  $("status").textContent="✅ सर्व स्वतंत्र PDF तयार झाल्या.";
+  status.textContent="सर्व निवडलेल्या कागदपत्रांचे PDF तयार झाले.";
 
- }catch(e){
-  console.error(e);
-  $("status").textContent="त्रुटी: "+e.message;
+ }catch(error){
+  console.error(error);
+  status.textContent="PDF तयार करताना त्रुटी आली. पुन्हा प्रयत्न करा.";
+  alert("PDF तयार झाले नाही. फोटो तपासा आणि पुन्हा प्रयत्न करा.");
  }finally{
-  $("createBtn").disabled=false;
+  btn.disabled=false;
  }
-};
+}
 
-createDocumentList();
+async function sharePDF(blob,filename,documentName,customerName,mobile){
+
+ const file=new File([blob],filename,{type:"application/pdf"});
+
+ const message=
+ "नमस्कार, "+customerName+" यांचे "+documentName+
+ " चे PDF पाठवत आहे. मोबाईल: "+mobile;
+
+ try{
+
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+   await navigator.share({
+    files:[file],
+    title:filename,
+    text:message
+   });
+   return;
+  }
+
+ }catch(error){
+  if(error.name==="AbortError") return;
+  console.log("File sharing unavailable",error);
+ }
+
+ // Web Share उपलब्ध नसल्यास PDF डाउनलोड करून WhatsApp उघडा.
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=filename;
+ a.click();
+
+ const whatsappURL=
+ "https://wa.me/"+WHATSAPP_NUMBER+
+ "?text="+encodeURIComponent(message+
+ "\nPDF डाउनलोड झाले आहे. कृपया PDF जोडून पाठवा.");
+
+ window.open(whatsappURL,"_blank");
+
+ alert(
+  "PDF डाउनलोड झाले आहे. WhatsApp मध्ये 9623557142 चा चॅट उघडेल. डाउनलोड केलेली PDF जोडून Send करा."
+ );
+}
 </script>
 
 </body>
