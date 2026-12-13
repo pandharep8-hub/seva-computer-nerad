@@ -47,26 +47,97 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:18px 0}
 .id-land-table{width:100%;border-collapse:collapse;font-size:10px;margin-top:7px}
 .id-land-table th,.id-land-table td{border:1px solid #86a98c;padding:5px;text-align:left;vertical-align:top}
 .id-back-extra{font-size:10px;margin-top:7px;overflow-wrap:anywhere}
+
 /* Farmer ID light-green reference design */
 .farmer-card{background:linear-gradient(145deg,#fff 0%,#f2fbef 48%,#e4f5dc 100%);border:1px solid #8fc58b;padding:0;color:#214d2b}
-.farmer-watermark{position:absolute;inset:78px 0 34px;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0;overflow:hidden}.farmer-watermark img{width:92%;height:92%;object-fit:contain;opacity:.17;filter:grayscale(100%)}
+.farmer-watermark{position:absolute;inset:78px 0 34px;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0;overflow:hidden}
+.farmer-watermark img{width:92%;height:92%;object-fit:contain;opacity:.17;filter:grayscale(100%)}
 .farmer-head{height:72px;background:linear-gradient(100deg,#08752d,#159447,#08752d);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:5px solid #b7e88b;position:relative;z-index:1}
-.agri-mark{font-size:19px;line-height:.95;text-align:center;font-weight:bold}.agri-mark small{font-size:10px;line-height:1}
-.farmer-heading{font-size:29px;font-weight:900;letter-spacing:1px;text-align:center}.back-heading{font-size:20px}.farmer-mark{font-size:28px}
+.agri-mark{font-size:19px;line-height:.95;text-align:center;font-weight:bold}
+.agri-mark small{font-size:10px;line-height:1}
+.farmer-heading{font-size:29px;font-weight:900;letter-spacing:1px;text-align:center}
+.back-heading{font-size:20px}
+.farmer-mark{font-size:28px}
 .farmer-content{display:flex;align-items:center;gap:10px;padding:15px 12px 48px;position:relative;z-index:1}
-.farmer-photo{width:76px;height:94px}.farmer-details{flex:1;font-size:11px;font-weight:600}.farmer-details .id-field{margin:7px 0}
-.farmer-qr{width:75px;text-align:center;background:#fff;padding:5px;border:1px solid #c5dfbf;border-radius:7px;font-size:9px;font-weight:bold}.farmer-qr img{width:62px;height:62px;display:block}
+.farmer-photo{width:76px;height:94px}
+.farmer-details{flex:1;font-size:11px;font-weight:600}
+.farmer-details .id-field{margin:7px 0}
+.farmer-qr{width:75px;text-align:center;background:#fff;padding:5px;border:1px solid #c5dfbf;border-radius:7px;font-size:9px;font-weight:bold}
+.farmer-qr img{width:62px;height:62px;display:block}
 .farmer-notice{position:absolute;bottom:0;left:0;right:0;background:#16813a;color:#fff;text-align:center;font-size:10px;font-weight:bold;padding:9px 12px;z-index:2}
-.farmer-back-content{position:relative;z-index:1;padding:13px}.farmer-enroll-no{font-size:10px;font-weight:bold;margin-bottom:6px}.farmer-address{font-size:11px;margin-bottom:10px}
+.farmer-back-content{position:relative;z-index:1;padding:13px}
+.farmer-enroll-no{font-size:10px;font-weight:bold;margin-bottom:6px}
+.farmer-address{font-size:11px;margin-bottom:10px}
 .land-title{text-align:center;background:#d8f0cf;color:#174b27;border:1px solid #91c58a;border-radius:7px;padding:6px;font-size:13px;font-weight:bold}
-/* FARMER LAND DETAILS - BOLD LIGHT GREEN */
-.farmer-back .farmer-back-content{padding:10px;position:relative;z-index:1}
-.farmer-back .land-title{font-size:15px;font-weight:900;padding:8px;background:#ccebc9;border:2px solid #26733c;color:#064e24;text-align:center}
-.farmer-back .id-land-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px;font-weight:900;margin-top:8px;color:#123d20}
-.farmer-back .id-land-table th{background:#ccebc9;color:#064e24;font-size:11px;font-weight:900;border:1.5px solid #26733c;padding:7px 3px;text-align:center}
-.farmer-back .id-land-table td{background:#ffffffed;color:#123d20;font-size:11px;font-weight:900;border:1.5px solid #579365;padding:7px 3px;text-align:center;overflow-wrap:anywhere}
-.farmer-back .farmer-address,.farmer-back .farmer-enroll-no{font-size:12px;font-weight:900}
-.back-notice{display:flex;justify-content:space-between;align-items:center;font-size:8px}.back-notice span{white-space:nowrap;font-size:9px}
+
+/* Farmer ID Back Side - Compact Design */
+.farmer-back{position:relative}
+.farmer-back .farmer-back-content{padding:7px 10px;position:relative;z-index:1}
+.farmer-back .farmer-enroll-no{
+ display:flex;
+ align-items:center;
+ gap:4px;
+ white-space:nowrap;
+ font-size:9px!important;
+ font-weight:700!important;
+ margin-bottom:4px;
+ line-height:1.1;
+}
+.farmer-back .farmer-enroll-no strong{font-size:10px;font-weight:900}
+.farmer-back .farmer-address{
+ font-size:10px!important;
+ font-weight:700!important;
+ margin-bottom:4px;
+ line-height:1.2;
+}
+.farmer-back .land-title{
+ font-size:13px;
+ font-weight:900;
+ padding:5px;
+ background:#ccebc9;
+ border:1.5px solid #26733c;
+ color:#064e24;
+}
+.farmer-back .id-land-table{
+ width:100%;
+ border-collapse:collapse;
+ table-layout:fixed;
+ font-size:10px;
+ font-weight:900;
+ margin-top:5px;
+ color:#123d20;
+}
+.farmer-back .id-land-table th{
+ background:#ccebc9;
+ color:#064e24;
+ font-size:10px;
+ font-weight:900;
+ border:1px solid #26733c;
+ padding:4px 3px;
+ text-align:center;
+}
+.farmer-back .id-land-table td{
+ background:#ffffffed;
+ color:#123d20;
+ font-size:10px;
+ font-weight:900;
+ border:1px solid #579365;
+ padding:4px 3px;
+ text-align:center;
+ overflow-wrap:anywhere;
+}
+.farmer-back .id-back-extra{font-size:9px;margin-top:4px}
+.seva-print-name{
+ position:absolute;
+ right:8px;
+ bottom:37px;
+ font-size:7px;
+ font-weight:bold;
+ color:#245b35;
+ z-index:5;
+}
+.back-notice{display:flex;justify-content:space-between;align-items:center;font-size:8px}
+.back-notice span{white-space:nowrap;font-size:9px}
 @media(max-width:480px){.idcard{height:auto;min-height:260px}}
 @media print{header,.tabs,button,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;border:0}}
 </style>
@@ -328,42 +399,348 @@ function validateId(x){if(!x.village)throw Error("गावाचे नाव �
 function cardTitle(){return "FARMER INFORMATION CARD"}
 function watermarkHtml(x){return x.watermark?`<div class="farmer-watermark"><img src="${x.watermark}" alt="बैलजोडी व शेतकरी"></div>`:""}
 function makeFront(x,qr){return `<div class="idcard farmer-card">${watermarkHtml(x)}<div class="farmer-head"><div class="agri-mark">${x.logo?`<img src="${x.logo}" style="width:38px;height:38px;object-fit:contain" alt="Agri Stack Logo">`:"🌾"}<br><small>Agri Stack</small></div><div class="farmer-heading">FARMER ID</div><div class="farmer-mark">🌾</div></div><div class="farmer-content"><img class="id-photo farmer-photo" src="${x.photo}" alt="Farmer Photo"><div class="farmer-details"><div class="id-field"><b>नाव :</b> ${esc(x.name)}</div><div class="id-field"><b>जन्म तारीख :</b> ${esc(x.dob)}</div><div class="id-field"><b>लिंग :</b> ${esc(x.gender)}</div><div class="id-field"><b>मो. नं. :</b> ${esc(x.mobile)}</div><div class="id-field"><b>आधार :</b> XXXX-XXXX-${esc(x.aadhaar.slice(-4)||"")}</div></div><div class="farmer-qr">${qr?`<img src="${qr}" alt="Auto QR">`:""}<small>AUTO QR</small></div></div><div class="farmer-notice">हे कार्ड फक्त शेतकऱ्यांच्या वैयक्तिक माहितीसाठी आहे. हे अधिकृत शासकीय ओळखपत्र नाही.</div></div>`}
+
+/* मागील बाजू - कमी जागेत Enrollment ID आणि माहिती */
 function makeBack(x){
-const landRows=x.lands.length?x.lands.map(a=>`<tr><td>${esc(a.village)}</td><td>${esc(a.survey)}</td><td>${esc(a.area)}</td></tr>`).join(""):`<tr><td colspan="3">जमिनीची माहिती उपलब्ध नाही</td></tr>`;
-return `<div class="idcard farmer-card farmer-back">${watermarkHtml(x)}<div class="farmer-head"><div class="agri-mark">${x.logo?`<img src="${x.logo}" style="width:30px;height:30px;object-fit:contain" alt="Agri Stack Logo">`:"🌾"}<br><small>Agri Stack</small></div><div class="farmer-heading back-heading">FARMER ENROLLMENT ID</div><div class="farmer-mark">🌾</div></div><div class="farmer-back-content"><div class="farmer-enroll-no">Farmer Enrollment ID : ${esc(x.number)}</div><div class="farmer-address">जमीन मालक : ${esc(x.owner)} &nbsp; | &nbsp; प्रकार : ${esc(x.landType)}</div><div class="farmer-address">पत्ता : ${esc(x.address)}</div><div class="land-title">जमिनीचे तपशील</div><table class="id-land-table"><thead><tr><th>गाव</th><th>सर्वे नं. / गट नं.</th><th>क्षेत्र</th></tr></thead><tbody>${landRows}</tbody></table>${x.extra?`<div class="id-back-extra">${esc(x.extra)}</div>`:""}</div><div class="farmer-notice back-notice">हे कार्ड फक्त शेतकऱ्यांच्या वैयक्तिक माहितीसाठी आहे. हे अधिकृत शासकीय ओळखपत्र नाही.</div></div>`}
+ const landRows=x.lands.length
+ ?x.lands.map(a=>`<tr><td>${esc(a.village)}</td><td>${esc(a.survey)}</td><td>${esc(a.area)}</td></tr>`).join("")
+ :`<tr><td colspan="3">जमिनीची माहिती उपलब्ध नाही</td></tr>`;
+
+ return `
+ <div class="idcard farmer-card farmer-back">
+ ${watermarkHtml(x)}
+ <div class="farmer-head">
+   <div class="agri-mark">
+     ${x.logo?`<img src="${x.logo}" style="width:30px;height:30px;object-fit:contain" alt="Agri Stack Logo">`:"🌾"}
+     <br><small>Agri Stack</small>
+   </div>
+   <div class="farmer-heading back-heading">FARMER ENROLLMENT ID</div>
+   <div class="farmer-mark">🌾</div>
+ </div>
+
+ <div class="farmer-back-content">
+   <div class="farmer-enroll-no">
+     <span>Farmer Enrollment ID :</span>
+     <strong>${esc(x.number)}</strong>
+   </div>
+
+   <div class="farmer-address">जमीन मालक : ${esc(x.owner)} &nbsp; | &nbsp; प्रकार : ${esc(x.landType)}</div>
+   <div class="farmer-address">पत्ता : ${esc(x.address)}</div>
+
+   <div class="land-title">जमिनीचे तपशील</div>
+
+   <table class="id-land-table">
+     <thead>
+       <tr><th>गाव</th><th>सर्वे नं. / गट नं.</th><th>क्षेत्र</th></tr>
+     </thead>
+     <tbody>${landRows}</tbody>
+   </table>
+
+   ${x.extra?`<div class="id-back-extra">${esc(x.extra)}</div>`:""}
+ </div>
+
+ <div class="seva-print-name">Seva Computer Nerad</div>
+
+ <div class="farmer-notice back-notice">
+   हे कार्ड फक्त शेतकऱ्यांच्या वैयक्तिक माहितीसाठी आहे.
+   हे अधिकृत शासकीय ओळखपत्र नाही.
+ </div>
+ </div>`;
+}
 
 function loadQrLibrary(){return new Promise((resolve,reject)=>{if(window.QRCode)return resolve();const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";s.onload=resolve;s.onerror=()=>reject(Error("QR Code लायब्ररी लोड झाली नाही. इंटरनेट तपासा."));document.head.appendChild(s)})}
 async function makeQr(text){await loadQrLibrary();const holder=document.createElement("div");new QRCode(holder,{text:text||"Seva Computer Nerad",width:120,height:120,correctLevel:QRCode.CorrectLevel.M});const img=holder.querySelector("img");if(img&&img.src)return img.src;const canvas=holder.querySelector("canvas");if(canvas)return canvas.toDataURL("image/png");throw Error("QR Code तयार झाला नाही.")}
 async function prepareId(){const x=idData();validateId(x);const qr=await makeQr(x.qr);currentQrData=qr;return {x,qr}}
 $("idPreviewBtn").onclick=async()=>{const b=$("idPreviewBtn");try{b.disabled=true;b.textContent="तयार होत आहे...";const {x,qr}=await prepareId();$("idPreviewArea").innerHTML=makeFront(x,qr)+(x.type==="farmer"?makeBack(x):"");$("idPreviewArea").scrollIntoView({behavior:"smooth",block:"center"})}catch(e){alert(e.message)}finally{b.disabled=false;b.textContent="कार्ड Preview तयार करा"}};
-$("idPrintBtn").onclick=async()=>{const b=$("idPrintBtn");let w=null;try{b.disabled=true;b.textContent="PDF तयार होत आहे...";const {x,qr}=await prepareId();w=window.open("","_blank");if(!w)throw Error("Popup परवानगी द्या आणि पुन्हा प्रयत्न करा.");const farmer=x.type==="farmer",front=makeFront(x,qr),back=farmer?makeBack(x):"";w.document.open();w.document.write(`<!DOCTYPE html><html lang="mr"><head><meta charset="UTF-8"><title>ID Card Print</title><style>*{box-sizing:border-box}@page{size:A4;margin:0}body{margin:0;font-family:Arial,sans-serif}.id-print-page{width:210mm;height:297mm;display:flex;align-items:center;justify-content:center;page-break-after:always;break-after:page}.idcard{width:85.6mm;height:54mm;border:1px solid #166534;border-radius:3mm;background:linear-gradient(135deg,#f0fdf4,#dcfce7);color:#14532d;padding:3mm;position:relative;overflow:hidden}.id-head{display:flex;align-items:center;justify-content:center;gap:2mm;border-bottom:1px solid #86a98c;padding-bottom:1mm;text-align:center}.id-head img{width:10mm;height:10mm;object-fit:contain}.id-inst{font-size:9pt;font-weight:bold}.id-sub{font-size:6pt;margin-top:1mm}.id-title{text-align:center;font-size:7pt;font-weight:bold;margin-top:1mm}.id-body{display:flex;gap:2mm;padding-top:2mm;font-size:6.2pt}.id-photo{width:20mm;height:25mm;object-fit:cover;border:1px solid #166534;border-radius:1mm}.id-details{flex:1;min-width:0}.id-field{margin:1mm 0;overflow-wrap:anywhere}.id-qr{width:12mm;height:12mm;object-fit:contain;background:white;padding:.3mm;position:absolute;right:2mm;bottom:4mm}.id-tip{position:absolute;bottom:1mm;left:2mm;right:2mm;font-size:4.5pt;text-align:center;border-top:1px solid #86a98c;padding-top:.7mm}.id-back-title{text-align:center;font-size:9pt;font-weight:bold;border-bottom:1px solid #86a98c;padding-bottom:2mm}.id-back-info{font-size:7pt;line-height:1.6;margin-top:2mm}.id-land-table{width:100%;border-collapse:collapse;font-size:6.5pt;margin-top:2mm}.id-land-table th,.id-land-table td{border:1px solid #86a98c;padding:1.2mm;text-align:left;vertical-align:top}.id-back-extra{font-size:6pt;margin-top:2mm;overflow-wrap:anywhere}.farmer-card{background:linear-gradient(145deg,#ffffff 0%,#f2fbef 48%,#e4f5dc 100%);border:1px solid #8fc58b;padding:0;color:#214d2b}.farmer-watermark{position:absolute;inset:18mm 0 7mm;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden}.farmer-watermark img{width:92%;height:92%;object-fit:contain;opacity:.17;filter:grayscale(100%)}.farmer-head{height:15mm;background:linear-gradient(100deg,#08752d,#159447,#08752d);color:white;display:flex;align-items:center;justify-content:space-between;padding:1.5mm 3mm;border-bottom:1mm solid #b7e88b;position:relative;z-index:1}.agri-mark{font-size:12pt;line-height:.8;text-align:center;font-weight:bold}.agri-mark small{font-size:5pt;line-height:1}.farmer-heading{font-size:17pt;font-weight:900;letter-spacing:.5mm;text-align:center}.back-heading{font-size:12pt}.farmer-mark{font-size:17pt}.farmer-content{display:flex;align-items:center;gap:2mm;padding:3mm 2.5mm 7mm;position:relative;z-index:1}.farmer-photo{width:19mm;height:24mm}.farmer-details{flex:1;font-size:6.2pt;font-weight:600}.farmer-details .id-field{margin:1.6mm 0}.farmer-qr{width:15mm;text-align:center;background:white;padding:1mm;border-radius:1mm;font-size:5pt;font-weight:bold}.farmer-qr img{width:13mm;height:13mm;display:block}.farmer-notice{position:absolute;bottom:0;left:0;right:0;background:#16813a;color:white;text-align:center;font-size:5.3pt;font-weight:bold;padding:2mm 3mm;z-index:2}.farmer-back-content{position:relative;z-index:1;padding:2mm}.farmer-enroll-no{font-size:7.5pt;font-weight:900;margin-bottom:1.5mm}.farmer-address{font-size:7.5pt;font-weight:900;margin-bottom:2mm}.land-title{text-align:center;background:#ccebc9;color:#064e24;border:1.2px solid #26733c;border-radius:1mm;padding:1.5mm;font-size:8.5pt;font-weight:900}.farmer-back .id-land-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:6.2pt;font-weight:900;margin-top:1.5mm;color:#123d20}.farmer-back .id-land-table th{background:#ccebc9;color:#064e24;font-size:6.2pt;font-weight:900;border:1px solid #26733c;padding:1.5mm .7mm;text-align:center}.farmer-back .id-land-table td{background:#fff;color:#123d20;font-size:6.2pt;font-weight:900;border:1px solid #579365;padding:1.5mm .7mm;text-align:center;overflow-wrap:anywhere}.back-notice{display:flex;justify-content:space-between;align-items:center;font-size:4.7pt}.back-notice span{white-space:nowrap;font-size:5pt}@media screen{body{background:#e2e8f0}.id-print-page{margin:10px auto;background:#fff}}</style></head><body><div class="id-print-page">${front}</div>${farmer?`<div class="id-print-page">${back}</div>`:""}<script>window.onload=()=>setTimeout(()=>window.print(),600)<\/script></body></html>`);w.document.close()}catch(e){if(w)w.close();alert(e.message)}finally{b.disabled=false;b.textContent="Print / Save PDF"}};
+
+$("idPrintBtn").onclick=async()=>{
+ const b=$("idPrintBtn");
+ let w=null;
+ try{
+  b.disabled=true;
+  b.textContent="PDF तयार होत आहे...";
+  const {x,qr}=await prepareId();
+  w=window.open("","_blank");
+  if(!w)throw Error("Popup परवानगी द्या आणि पुन्हा प्रयत्न करा.");
+
+  const farmer=x.type==="farmer";
+  const front=makeFront(x,qr);
+  const back=farmer?makeBack(x):"";
+
+  w.document.open();
+  w.document.write(`<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<title>ID Card Print</title>
+<style>
+*{box-sizing:border-box}
+@page{size:A4;margin:0}
+body{margin:0;font-family:Arial,sans-serif}
+.id-print-page{
+ width:210mm;
+ height:297mm;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ page-break-after:always;
+ break-after:page;
+}
+.idcard{
+ width:85.6mm;
+ height:54mm;
+ border:1px solid #166534;
+ border-radius:3mm;
+ background:linear-gradient(135deg,#f0fdf4,#dcfce7);
+ color:#14532d;
+ padding:3mm;
+ position:relative;
+ overflow:hidden;
+}
+.id-head{display:flex;align-items:center;justify-content:center;gap:2mm;border-bottom:1px solid #86a98c;padding-bottom:1mm;text-align:center}
+.id-head img{width:10mm;height:10mm;object-fit:contain}
+.id-inst{font-size:9pt;font-weight:bold}
+.id-sub{font-size:6pt;margin-top:1mm}
+.id-title{text-align:center;font-size:7pt;font-weight:bold;margin-top:1mm}
+.id-body{display:flex;gap:2mm;padding-top:2mm;font-size:6.2pt}
+.id-photo{width:20mm;height:25mm;object-fit:cover;border:1px solid #166534;border-radius:1mm}
+.id-details{flex:1;min-width:0}
+.id-field{margin:1mm 0;overflow-wrap:anywhere}
+.id-qr{width:12mm;height:12mm;object-fit:contain;background:white;padding:.3mm;position:absolute;right:2mm;bottom:4mm}
+.id-tip{position:absolute;bottom:1mm;left:2mm;right:2mm;font-size:4.5pt;text-align:center;border-top:1px solid #86a98c;padding-top:.7mm}
+.id-back-title{text-align:center;font-size:9pt;font-weight:bold;border-bottom:1px solid #86a98c;padding-bottom:2mm}
+.id-back-info{font-size:7pt;line-height:1.6;margin-top:2mm}
+.id-land-table{width:100%;border-collapse:collapse;font-size:6.5pt;margin-top:2mm}
+.id-land-table th,.id-land-table td{border:1px solid #86a98c;padding:1.2mm;text-align:left;vertical-align:top}
+.id-back-extra{font-size:6pt;margin-top:2mm;overflow-wrap:anywhere}
+
+.farmer-card{
+ background:linear-gradient(145deg,#ffffff 0%,#f2fbef 48%,#e4f5dc 100%);
+ border:1px solid #8fc58b;
+ padding:0;
+ color:#214d2b;
+}
+.farmer-watermark{
+ position:absolute;
+ inset:18mm 0 7mm;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ pointer-events:none;
+ overflow:hidden;
+}
+.farmer-watermark img{
+ width:92%;
+ height:92%;
+ object-fit:contain;
+ opacity:.17;
+ filter:grayscale(100%);
+}
+.farmer-head{
+ height:15mm;
+ background:linear-gradient(100deg,#08752d,#159447,#08752d);
+ color:white;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:1.5mm 3mm;
+ border-bottom:1mm solid #b7e88b;
+ position:relative;
+ z-index:1;
+}
+.agri-mark{font-size:12pt;line-height:.8;text-align:center;font-weight:bold}
+.agri-mark small{font-size:5pt;line-height:1}
+.farmer-heading{font-size:17pt;font-weight:900;letter-spacing:.5mm;text-align:center}
+.back-heading{font-size:12pt}
+.farmer-mark{font-size:17pt}
+.farmer-content{
+ display:flex;
+ align-items:center;
+ gap:2mm;
+ padding:3mm 2.5mm 7mm;
+ position:relative;
+ z-index:1;
+}
+.farmer-photo{width:19mm;height:24mm}
+.farmer-details{flex:1;font-size:6.2pt;font-weight:600}
+.farmer-details .id-field{margin:1.6mm 0}
+.farmer-qr{
+ width:15mm;
+ text-align:center;
+ background:white;
+ padding:1mm;
+ border-radius:1mm;
+ font-size:5pt;
+ font-weight:bold;
+}
+.farmer-qr img{width:13mm;height:13mm;display:block}
+.farmer-notice{
+ position:absolute;
+ bottom:0;
+ left:0;
+ right:0;
+ background:#16813a;
+ color:white;
+ text-align:center;
+ font-size:5.3pt;
+ font-weight:bold;
+ padding:2mm 3mm;
+ z-index:2;
+}
+
+/* Print Back Side Compact */
+.farmer-back{position:relative}
+.farmer-back-content{
+ position:relative;
+ z-index:1;
+ padding:1.5mm 2mm;
+}
+.farmer-back .farmer-enroll-no{
+ display:flex;
+ align-items:center;
+ gap:1mm;
+ white-space:nowrap;
+ font-size:6pt!important;
+ font-weight:700!important;
+ margin-bottom:1mm;
+ line-height:1.1;
+}
+.farmer-back .farmer-enroll-no strong{
+ font-size:6.5pt;
+ font-weight:900;
+}
+.farmer-back .farmer-address{
+ font-size:6.5pt!important;
+ font-weight:700!important;
+ margin-bottom:1mm;
+ line-height:1.2;
+}
+.farmer-back .land-title{
+ text-align:center;
+ background:#ccebc9;
+ color:#064e24;
+ border:1.2px solid #26733c;
+ border-radius:1mm;
+ padding:1mm;
+ font-size:7.5pt;
+ font-weight:900;
+}
+.farmer-back .id-land-table{
+ width:100%;
+ table-layout:fixed;
+ border-collapse:collapse;
+ font-size:6.2pt;
+ font-weight:900;
+ margin-top:1mm;
+ color:#123d20;
+}
+.farmer-back .id-land-table th{
+ background:#ccebc9;
+ color:#064e24;
+ font-size:6.2pt;
+ font-weight:900;
+ border:1px solid #26733c;
+ padding:1mm .7mm;
+ text-align:center;
+}
+.farmer-back .id-land-table td{
+ background:#fff;
+ color:#123d20;
+ font-size:6.2pt;
+ font-weight:900;
+ border:1px solid #579365;
+ padding:1mm .7mm;
+ text-align:center;
+ overflow-wrap:anywhere;
+}
+.farmer-back .id-back-extra{
+ font-size:5.8pt;
+ margin-top:1mm;
+}
+.seva-print-name{
+ position:absolute;
+ right:2mm;
+ bottom:6mm;
+ font-size:5pt;
+ font-weight:bold;
+ color:#245b35;
+ z-index:5;
+}
+.back-notice{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:4.7pt;
+}
+.back-notice span{white-space:nowrap;font-size:5pt}
+@media screen{
+ body{background:#e2e8f0}
+ .id-print-page{margin:10px auto;background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="id-print-page">${front}</div>
+${farmer?`<div class="id-print-page">${back}</div>`:""}
+<script>
+window.onload=()=>setTimeout(()=>window.print(),600)
+<\/script>
+</body>
+</html>`);
+  w.document.close();
+ }catch(e){
+  if(w)w.close();
+  alert(e.message);
+ }finally{
+  b.disabled=false;
+  b.textContent="Print / Save PDF";
+ }
+};
+
 /* English typing -> Marathi transliteration for Farmer ID text fields.
    Only the current word is sent to Google Input Tools when Space is pressed.
    Numeric fields (Aadhaar, mobile, ID, QR) are never sent. */
 const farmerMarathiFields=["idVillage","idName","idAddress","fOwner","fLandType","fExtra"];
-farmerMarathiFields.forEach(id=>{const el=$(id);if(el){el.dataset.mrTranslit="1";el.title="English मध्ये टाइप करा आणि Space दाबा – मराठी येईल";}});
+farmerMarathiFields.forEach(id=>{
+ const el=$(id);
+ if(el){
+  el.dataset.mrTranslit="1";
+  el.title="English मध्ये टाइप करा आणि Space दाबा – मराठी येईल";
+ }
+});
 async function convertLastWordToMarathi(el){
-  const caret=el.selectionStart??el.value.length;
-  const before=el.value.slice(0,caret);
-  const match=before.match(/([A-Za-z]+)$/);
-  if(!match)return;
-  const word=match[1];
-  try{
-    const url="https://inputtools.google.com/request?text="+encodeURIComponent(word)+"&itc=mr-t-i0-und&num=1&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage";
-    const response=await fetch(url);
-    if(!response.ok)return;
-    const data=await response.json();
-    const converted=data?.[1]?.[0]?.[1]?.[0];
-    if(data?.[0]!=="SUCCESS"||!converted||document.activeElement!==el)return;
-    const start=caret-word.length;
-    el.value=el.value.slice(0,start)+converted+el.value.slice(caret);
-    const next=start+converted.length+1;
-    el.setSelectionRange(next,next);
-    el.dispatchEvent(new Event("change",{bubbles:true}));
-  }catch(err){console.warn("Marathi typing service unavailable",err);}
+ const caret=el.selectionStart??el.value.length;
+ const before=el.value.slice(0,caret);
+ const match=before.match(/([A-Za-z]+)$/);
+ if(!match)return;
+ const word=match[1];
+ try{
+  const url="https://inputtools.google.com/request?text="+encodeURIComponent(word)+"&itc=mr-t-i0-und&num=1&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage";
+  const response=await fetch(url);
+  if(!response.ok)return;
+  const data=await response.json();
+  const converted=data?.[1]?.[0]?.[1]?.[0];
+  if(data?.[0]!=="SUCCESS"||!converted||document.activeElement!==el)return;
+  const start=caret-word.length;
+  el.value=el.value.slice(0,start)+converted+el.value.slice(caret);
+  const next=start+converted.length+1;
+  el.setSelectionRange(next,next);
+  el.dispatchEvent(new Event("change",{bubbles:true}));
+ }catch(err){console.warn("Marathi typing service unavailable",err);}
 }
-farmerMarathiFields.forEach(id=>{const el=$(id);if(!el)return;el.addEventListener("keydown",e=>{if(e.key===" "&&el.dataset.mrTranslit==="1")setTimeout(()=>convertLastWordToMarathi(el),0);});});
-document.addEventListener("keydown",e=>{const el=e.target;if(el?.classList?.contains("land-village")&&e.key===" ")setTimeout(()=>convertLastWordToMarathi(el),0)});
+farmerMarathiFields.forEach(id=>{
+ const el=$(id);
+ if(!el)return;
+ el.addEventListener("keydown",e=>{
+  if(e.key===" "&&el.dataset.mrTranslit==="1")
+   setTimeout(()=>convertLastWordToMarathi(el),0);
+ });
+});
+document.addEventListener("keydown",e=>{
+ const el=e.target;
+ if(el?.classList?.contains("land-village")&&e.key===" ")
+  setTimeout(()=>convertLastWordToMarathi(el),0);
+});
 $("idType").dispatchEvent(new Event("change"));
 </script>
 </body>
