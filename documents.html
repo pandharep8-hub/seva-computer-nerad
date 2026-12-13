@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#075985">
+<title>ग्राहक Document Manager | Seva Computer Nerad</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#eef4ff;color:#172554}
+header{background:linear-gradient(120deg,#063970,#075985);color:white;padding:18px;text-align:center}
+main{max-width:1000px;margin:auto;padding:14px}
+.card{background:white;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 4px 18px #16345b16}
+h2{font-size:20px}
+input,select,button{width:100%;padding:12px;margin:6px 0;border:1px solid #cbd5e1;border-radius:9px;font:inherit}
+button{background:#075985;color:white;border:0;font-weight:bold;cursor:pointer}
+.danger{background:#b91c1c}
+.secondary{background:#475569}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.item{border:1px solid #dbeafe;border-radius:10px;padding:12px;margin:9px 0;overflow-wrap:anywhere}
+.small{font-size:13px;color:#64748b}
+.preview{max-width:100%;max-height:350px;display:block;margin:10px auto}
+.hidden{display:none!important}
+</style>
+</head>
+
+<body>
+<header>
+<h2>सेवा कॉम्प्युटर नेरड</h2>
+<div>ग्राहक Document Manager</div>
+</header>
+
+<main>
+
+<section id="loginBox" class="card">
+<h2>Admin Login</h2>
+<input id="email" type="email" value="pandharep8@gmail.com" placeholder="Admin Email">
+<input id="password" type="password" placeholder="Password">
+<button id="loginBtn">Login</button>
+<p id="loginMsg" class="small"></p>
+</section>
+
+<section id="app" class="hidden">
+
+<div class="card">
+<div class="grid">
+<div>
+<label>ग्राहक निवडा</label>
+<select id="customerSelect">
+<option value="">ग्राहक निवडा</option>
+</select>
+</div>
+<div>
+<label>कागदपत्र प्रकार</label>
+<select id="docType">
+<option>आधार कार्ड</option>
+<option>PAN कार्ड</option>
+<option>मतदान कार्ड</option>
+<option>बँक पासबुक</option>
+<option>जात प्रमाणपत्र</option>
+<option>उत्पन्न प्रमाणपत्र</option>
+<option>रहिवासी प्रमाणपत्र</option>
+<option>नॉन क्रिमिलेअर</option>
+<option>शाळा सोडल्याचा दाखला</option>
+<option>10 वी मार्कशीट</option>
+<option>12 वी मार्कशीट</option>
+<option>पदवी / ITI / Diploma</option>
+<option>पासपोर्ट फोटो</option>
+<option>सही</option>
+<option>इतर कागदपत्र</option>
+</select>
+</div>
+</div>
+
+<label>कागदपत्राचे नाव / तपशील</label>
+<input id="docNote" placeholder="उदा. आधार कार्ड Front">
+
+<label>फाईल निवडा</label>
+<input id="fileInput" type="file" accept=".pdf,image/jpeg,image/png">
+
+<div id="previewArea"></div>
+
+<button id="saveBtn">कागदपत्र सेव्ह करा</button>
+<p id="saveMsg" class="small"></p>
+</div>
+
+<div class="card">
+<h2>📁 ग्राहकांची कागदपत्रे</h2>
+<input id="search" placeholder="ग्राहकाचे नाव शोधा">
+<div id="documentList"></div>
+</div>
+
+</section>
+</main>
+
+<script type="module">
+import {auth,db} from "./firebase-config.js";
+
+import {
+ onAuthStateChanged,
+ signInWithEmailAndPassword,
+ signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ collection,getDocs
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const ADMIN="pandharep8@gmail.com";
+const $=id=>document.getElementById(id);
+
+let customers=[];
+let dbLocal;
+
+function message(id,text){
+ $(id).textContent=text;
+}
+
+function openDatabase(){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open("SevaComputerDocuments",1);
+
+  request.onupgradeneeded=()=>{
+   const database=request.result;
+   if(!database.objectStoreNames.contains("documents")){
+    const store=database.createObjectStore("documents",{keyPath:"id"});
+    store.createIndex("customerId","customerId",{unique:false});
+   }
+  };
+
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error);
+ });
+}
+
+function saveLocal(record){
+ return new Promise((resolve,reject)=>{
+  const tx=dbLocal.transaction("documents","readwrite");
+  tx.objectStore("documents").put(record);
+  tx.oncomplete=()=>resolve();
+  tx.onerror=()=>reject(tx.error);
+ });
+}
+
+function readLocal(){
+ return new Promise((resolve,reject)=>{
+  const tx=dbLocal.transaction("documents","readonly");
+  const req=tx.objectStore("documents").getAll();
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error);
+ });
+}
+
+function deleteLocal(id){
+ return new Promise((resolve,reject)=>{
+  const tx=dbLocal.transaction("documents","readwrite");
+  tx.objectStore("documents").delete(id);
+  tx.oncomplete=()=>resolve();
+  tx.onerror=()=>reject(tx.error);
+ });
+}
+
+async function loadCustomers(){
+ const snap=await getDocs(collection(db,"customers"));
+ customers=snap.docs.map(d=>({id:d.id,...d.data()}));
+
+ $("customerSelect").innerHTML=
+ '<option value="">ग्राहक निवडा</option>'+
+ customers.map(c=>
+  `<option value="${c.id}">${escapeHtml(c.name)} - ${escapeHtml(c.mobile||"")}</option>`
+ ).join("");
+}
+
+function escapeHtml(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+$("loginBtn").onclick=async()=>{
+ try{
+  if($("email").value.trim().toLowerCase()!==ADMIN){
+   throw Error("फक्त अधिकृत Admin Login करू शकतो.");
+  }
+  await signInWithEmailAndPassword(
+   auth,$("email").value.trim(),$("password").value
+  );
+ }catch(e){
+  message("loginMsg",e.message);
+ }
+};
+
+$("logoutBtn")?.addEventListener("click",()=>signOut(auth));
+
+onAuthStateChanged(auth,async user=>{
+ if(user && user.email===ADMIN){
+  $("loginBox").classList.add("hidden");
+  $("app").classList.remove("hidden");
+
+  try{
+   dbLocal=await openDatabase();
+   await loadCustomers();
+   await renderDocuments();
+  }catch(e){
+   alert("लोड करताना त्रुटी: "+e.message);
+  }
+ }else{
+  $("app").classList.add("hidden");
+  $("loginBox").classList.remove("hidden");
+ }
+});
+
+$("fileInput").onchange=()=>{
+ const file=$("fileInput").files[0];
+ $("previewArea").innerHTML="";
+ if(!file)return;
+
+ if(!["application/pdf","image/jpeg","image/png"].includes(file.type)){
+  alert("फक्त PDF, JPG किंवा PNG फाईल निवडा.");
+  $("fileInput").value="";
+  return;
+ }
+
+ if(file.size>10*1024*1024){
+  alert("फाईल 10 MB पेक्षा लहान असावी.");
+  $("fileInput").value="";
+  return;
+ }
+
+ if(file.type.startsWith("image/")){
+  const img=document.createElement("img");
+  img.className="preview";
+  img.src=URL.createObjectURL(file);
+  $("previewArea").appendChild(img);
+ }else{
+  $("previewArea").textContent="PDF फाईल निवडली आहे.";
+ }
+};
+
+$("saveBtn").onclick=async()=>{
+ try{
+  const customerId=$("customerSelect").value;
+  const file=$("fileInput").files[0];
+
+  if(!customerId)throw Error("ग्राहक निवडा.");
+  if(!file)throw Error("कागदपत्राची फाईल निवडा.");
+
+  const customer=customers.find(c=>c.id===customerId);
+  if(!customer)throw Error("ग्राहक सापडला नाही.");
+
+  const record={
+   id:crypto.randomUUID(),
+   customerId,
+   customerName:customer.name||"",
+   type:$("docType").value,
+   note:$("docNote").value.trim(),
+   fileName:file.name,
+   mimeType:file.type,
+   size:file.size,
+   file:file,
+   savedAt:new Date().toISOString()
+  };
+
+  await saveLocal(record);
+
+  $("fileInput").value="";
+  $("docNote").value="";
+  $("previewArea").innerHTML="";
+  message("saveMsg","कागदपत्र लॅपटॉपमध्ये सेव्ह झाले.");
+
+  await renderDocuments();
+ }catch(e){
+  message("saveMsg","त्रुटी: "+e.message);
+ }
+};
+
+async function renderDocuments(){
+ const all=await readLocal();
+ const term=$("search").value.trim().toLowerCase();
+
+ const filtered=all.filter(d=>
+  (d.customerName||"").toLowerCase().includes(term)
+ );
+
+ if(!filtered.length){
+  $("documentList").innerHTML="<p>कागदपत्रे उपलब्ध नाहीत.</p>";
+  return;
+ }
+
+ $("documentList").innerHTML=filtered.map(d=>`
+  <div class="item">
+   <b>${escapeHtml(d.customerName)}</b><br>
+   ${escapeHtml(d.type)}<br>
+   <span class="small">${escapeHtml(d.note)} · ${escapeHtml(d.fileName)}</span>
+   <div class="grid">
+    <button onclick="downloadDocument('${d.id}')">Download</button>
+    <button class="danger" onclick="removeDocument('${d.id}')">Delete</button>
+   </div>
+  </div>
+ `).join("");
+}
+
+window.downloadDocument=async id=>{
+ const all=await readLocal();
+ const d=all.find(x=>x.id===id);
+ if(!d)return;
+
+ const url=URL.createObjectURL(d.file);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=d.fileName;
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+
+window.removeDocument=async id=>{
+ if(!confirm("हे कागदपत्र कायमचे डिलीट करायचे?"))return;
+ await deleteLocal(id);
+ await renderDocuments();
+};
+
+$("search").oninput=renderDocuments;
+</script>
+</body>
+</html>
