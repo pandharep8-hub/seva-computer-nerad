@@ -348,6 +348,80 @@ async function convertLastWordToMarathi(el){
 }
 farmerMarathiFields.forEach(id=>{const el=$(id);if(!el)return;el.addEventListener("keydown",e=>{if(e.key===" "&&el.dataset.mrTranslit==="1")setTimeout(()=>convertLastWordToMarathi(el),0);});});
 $("idType").dispatchEvent(new Event("change"));
+ 
+/* FARMER ID FINAL UPDATE */
+
+(function(){
+
+// नवीन दोन नंबरचे बॉक्स तयार करा
+const grid=document.querySelector("#farmerFields .grid");
+
+grid.insertAdjacentHTML("afterbegin",`
+<div>
+<label>Farmer ID No. (पुढील बाजू)</label>
+<input id="fFarmerId" placeholder="Farmer ID नंबर">
+</div>
+<div>
+<label>Farmer Enrollment ID (मागील बाजू)</label>
+<input id="fEnrollmentId" placeholder="Enrollment ID नंबर">
+</div>
+`);
+
+// जुनी फंक्शन्स सुरक्षित ठेवा
+const oldIdData=idData;
+const oldValidateId=validateId;
+const oldMakeFront=makeFront;
+const oldMakeBack=makeBack;
+
+// नवीन माहिती जोडा
+idData=function(){
+const x=oldIdData();
+x.farmerId=$("fFarmerId").value.trim();
+x.enrollmentId=$("fEnrollmentId").value.trim();
+
+if(x.type==="farmer") x.number=x.farmerId;
+
+return x;
+};
+
+// तपासणी
+validateId=function(x){
+if(x.type==="farmer"){
+if(!x.farmerId) throw Error("Farmer ID नंबर भरा.");
+if(!x.enrollmentId) throw Error("Farmer Enrollment ID नंबर भरा.");
+}
+oldValidateId(x);
+};
+
+// पुढील बाजू
+makeFront=function(x,qr){
+const html=oldMakeFront(x,qr);
+
+if(x.type!=="farmer") return html;
+
+return html
+.replace(
+'<div class="farmer-details">',
+'<div class="farmer-details"><div class="id-field"><b>Farmer ID No. :</b> '+esc(x.farmerId)+'</div>'
+)
+.replaceAll("🐂　🌾　👨‍🌾","🐂🐂　🌾　👨‍🌾");
+};
+
+// मागील बाजू
+makeBack=function(x){
+const data={...x,number:x.enrollmentId};
+return oldMakeBack(data)
+.replaceAll("🐂　🌾　👨‍🌾","🐂🐂　🌾　👨‍🌾");
+};
+
+// मराठी टायपिंगसाठी नवीन बॉक्स
+["fFarmerId","fEnrollmentId"].forEach(id=>{
+const el=$(id);
+el.addEventListener("input",()=>{});
+});
+
+})();
+  
 </script>
 </body>
 </html>
