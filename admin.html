@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#075985">
+<title>Seva Computer Nerad | Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#eef4ff;color:#172554}
+header{background:linear-gradient(120deg,#063970,#075985);color:#fff;padding:18px;text-align:center}
+main{max-width:1150px;margin:auto;padding:14px}
+.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 4px 18px #16345b16}
+h2{font-size:20px;margin:4px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+input,select,textarea,button{font:inherit;padding:11px;border-radius:9px;border:1px solid #cbd5e1;width:100%;margin:5px 0}
+textarea{min-height:85px}
+button{border:0;background:#075985;color:#fff;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.secondary{background:#475569}.danger{background:#b91c1c}.success{background:#15803d}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tabs button{width:auto;padding:10px 13px}
+.hidden{display:none!important}
+.item{border:1px solid #dbeafe;border-radius:10px;padding:12px;margin:9px 0;overflow-wrap:anywhere}
+.small{font-size:13px;color:#475569}
+.stats{font-size:22px;font-weight:bold;color:#075985}
+label{font-size:14px;font-weight:bold;display:block;margin-top:7px}
+.badge{display:inline-block;padding:4px 8px;border-radius:20px;background:#e0f2fe;font-size:12px;margin:3px}
+.green{background:#dcfce7;color:#166534}.orange{background:#ffedd5;color:#9a3412}.red{background:#fee2e2;color:#991b1b}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px;margin-top:8px}
+hr{border:0;border-top:1px solid #e2e8f0;margin:18px 0}
+.id-preview-wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.idcard{width:430px;height:271px;max-width:100%;border:2px solid #287345;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#f0fdf4,#dcfce7);padding:12px;color:#14532d;position:relative;box-shadow:0 3px 12px #0001}
+.id-head{display:flex;align-items:center;justify-content:center;gap:8px;border-bottom:1px solid #86a98c;padding-bottom:5px;text-align:center}
+.id-head img{width:42px;height:42px;object-fit:contain}
+.id-inst{font-size:14px;font-weight:bold}
+.id-sub{font-size:10px;margin-top:3px}
+.id-title{text-align:center;font-size:11px;font-weight:bold;margin-top:5px;letter-spacing:.4px}
+.id-body{display:flex;gap:10px;padding-top:9px;font-size:11px}
+.id-photo{width:82px;height:102px;object-fit:cover;border:2px solid #166534;border-radius:5px;background:#fff}
+.id-details{flex:1;min-width:0}
+.id-field{margin:4px 0;overflow-wrap:anywhere}
+.id-qr{width:58px;height:58px;object-fit:contain;background:#fff;padding:2px;position:absolute;right:10px;bottom:22px}
+.id-tip{position:absolute;bottom:5px;left:8px;right:8px;font-size:7px;text-align:center;color:#166534;border-top:1px solid #86a98c;padding-top:3px}
+.id-back-title{text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #86a98c;padding-bottom:6px}
+.id-back-info{font-size:11px;line-height:1.6;margin-top:8px}
+.id-land-table{width:100%;border-collapse:collapse;font-size:10px;margin-top:7px}
+.id-land-table th,.id-land-table td{border:1px solid #86a98c;padding:5px;text-align:left;vertical-align:top}
+.id-back-extra{font-size:10px;margin-top:7px;overflow-wrap:anywhere}
+
+/* Farmer ID light-green reference design */
+.farmer-card{background:linear-gradient(145deg,#fff 0%,#f2fbef 48%,#e4f5dc 100%);border:1px solid #8fc58b;padding:0;color:#214d2b}
+.farmer-watermark{position:absolute;inset:78px 0 34px;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0;overflow:hidden}
+.farmer-watermark img{width:92%;height:92%;object-fit:contain;opacity:.17;filter:grayscale(100%)}
+.farmer-head{height:72px;background:linear-gradient(100deg,#08752d,#159447,#08752d);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:5px solid #b7e88b;position:relative;z-index:1}
+.agri-mark{font-size:19px;line-height:.95;text-align:center;font-weight:bold}
+.agri-mark small{font-size:10px;line-height:1}
+.farmer-heading{font-size:29px;font-weight:900;letter-spacing:1px;text-align:center}
+.back-heading{font-size:20px}
+.farmer-mark{font-size:28px}
+.farmer-content{display:flex;align-items:center;gap:10px;padding:15px 12px 48px;position:relative;z-index:1}
+.farmer-photo{width:76px;height:94px}
+.farmer-details{flex:1;font-size:11px;font-weight:600}
+.farmer-details .id-field{margin:7px 0}
+.farmer-qr{width:75px;text-align:center;background:#fff;padding:5px;border:1px solid #c5dfbf;border-radius:7px;font-size:9px;font-weight:bold}
+.farmer-qr img{width:62px;height:62px;display:block}
+.farmer-notice{position:absolute;bottom:0;left:0;right:0;background:#16813a;color:#fff;text-align:center;font-size:10px;font-weight:bold;padding:9px 12px;z-index:2}
+.farmer-back-content{position:relative;z-index:1;padding:13px}
+.farmer-enroll-no{font-size:10px;font-weight:bold;margin-bottom:6px}
+.farmer-address{font-size:11px;margin-bottom:10px}
+.land-title{text-align:center;background:#d8f0cf;color:#174b27;border:1px solid #91c58a;border-radius:7px;padding:6px;font-size:13px;font-weight:bold}
+
+/* Farmer ID Back Side - Compact Design */
+.farmer-back{position:relative}
+.farmer-back .farmer-back-content{padding:7px 10px;position:relative;z-index:1}
+.farmer-back .farmer-enroll-no{
+ display:flex;
+ align-items:center;
+ gap:4px;
+ white-space:nowrap;
+ font-size:9px!important;
+ font-weight:700!important;
+ margin-bottom:4px;
+ line-height:1.1;
+}
+.farmer-back .farmer-enroll-no strong{font-size:10px;font-weight:900}
+.farmer-back .farmer-address{
+ font-size:10px!important;
+ font-weight:700!important;
+ margin-bottom:4px;
+ line-height:1.2;
+}
+.farmer-back .land-title{
+ font-size:13px;
+ font-weight:900;
+ padding:5px;
+ background:#ccebc9;
+ border:1.5px solid #26733c;
+ color:#064e24;
+}
+.farmer-back .id-land-table{
+ width:100%;
+ border-collapse:collapse;
+ table-layout:fixed;
+ font-size:10px;
+ font-weight:900;
+ margin-top:5px;
+ color:#123d20;
+}
+.farmer-back .id-land-table th{
+ background:#ccebc9;
+ color:#064e24;
+ font-size:10px;
+ font-weight:900;
+ border:1px solid #26733c;
+ padding:4px 3px;
+ text-align:center;
+}
+.farmer-back .id-land-table td{
+ background:#ffffffed;
+ color:#123d20;
+ font-size:10px;
+ font-weight:900;
+ border:1px solid #579365;
+ padding:4px 3px;
+ text-align:center;
+ overflow-wrap:anywhere;
+}
+.farmer-back .id-back-extra{font-size:9px;margin-top:4px}
+.seva-print-name{
+ position:absolute;
+ right:8px;
+ bottom:37px;
+ font-size:7px;
+ font-weight:bold;
+ color:#245b35;
+ z-index:5;
+}
+.back-notice{display:flex;justify-content:space-between;align-items:center;font-size:8px}
+.back-notice span{white-space:nowrap;font-size:9px}
+@media(max-width:480px){.idcard{height:auto;min-height:260px}}
+@media print{header,.tabs,button,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;border:0}}
+
+#ppSheet{width:210mm;min-height:297mm;padding:10mm;background:white;display:grid;grid-template-columns:repeat(5,35mm);grid-auto-rows:45mm;gap:2mm;align-content:start;box-sizing:border-box;margin:10px auto;box-shadow:0 2px 8px #0002}
+#ppSheet canvas{width:35mm;height:45mm;display:block;box-sizing:border-box}
+@media print{body:has(#passport:not(.hidden)) header,body:has(#passport:not(.hidden)) main>section:not(#app),body:has(#passport:not(.hidden)) #app>div,body:has(#passport:not(.hidden)) #app>section:not(#passport),body:has(#passport:not(.hidden)) #passport> :not(div:has(#ppSheet)){display:none!important}
+body:has(#passport:not(.hidden)) #passport{padding:0;margin:0;box-shadow:none}
+body:has(#passport:not(.hidden)) #ppSheet{margin:0;box-shadow:none;width:190mm;min-height:0;padding:0}
+body:has(#passport:not(.hidden)) #passport>div:has(#ppSheet){overflow:visible!important}
+
+}
+
+@media print{@page{size:A4 portrait;margin:10mm}}
+/* Passport sheet: 5 or 6 photos per row */
+#ppSheet{width:210mm;min-height:297mm;padding:10mm;grid-template-columns:repeat(5,35mm);grid-auto-rows:auto;gap:2mm}
+#ppSheet canvas{width:35mm;height:45mm;break-inside:avoid}
+#ppSheet.pp-six{grid-template-columns:repeat(6,30mm)}
+#ppSheet.pp-six canvas{width:30mm;height:38.571mm}
+@media print{
+ body:has(#passport:not(.hidden)) #ppSheet{width:190mm;min-height:0;padding:0}
+}
+
+/* 3D dashboard */
+.back-admin-btn{display:block;width:auto;min-width:190px;margin:0 0 14px auto;padding:10px 16px;border-radius:12px;background:linear-gradient(145deg,#64748b,#334155);color:#fff;font-weight:800;box-shadow:0 4px 0 #1e293b,0 7px 14px #0f172a33;border:1px solid #ffffff66}
+.back-admin-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1e293b}
+
+header{background:linear-gradient(135deg,#071b42,#075985 55%,#2563eb);box-shadow:0 6px 18px #0f172a44;text-shadow:0 2px 4px #0006}
+.tabs button,.actions button{background:linear-gradient(155deg,#2584c6,#075985);box-shadow:0 4px 0 #063970,0 7px 12px #0f172a33;border:1px solid #ffffff55;transition:transform .15s}
+.tabs button:hover,.actions button:hover{transform:translateY(-2px)}
+.tabs button:active,.actions button:active{transform:translateY(3px);box-shadow:0 1px 0 #063970}
+.card,.item{box-shadow:0 5px 0 #cbd5e1,0 10px 20px #0f172a18}
+</style>
+</head>
+<body>
+<header><h1>सेवा कॉम्प्युटर नेरड</h1><div>Admin Dashboard</div></header>
+<main>
+<section id="loginBox" class="card">
+<h2>Admin Login</h2>
+<input id="email" type="email" placeholder="Admin Email">
+<input id="password" type="password" placeholder="Password">
+<button id="loginBtn">Login</button>
+<button class="secondary" id="resetBtn">Password Reset Email</button>
+<p id="loginMsg" class="small"></p>
+</section>
+
+<section id="app" class="hidden">
+<div class="card">
+<div class="grid">
+<div><div class="small">एकूण ग्राहक</div><div id="statCustomers" class="stats">0</div></div>
+<div><div class="small">एकूण जमा पेमेंट</div><div id="statPaid" class="stats">₹0</div></div>
+<div><div class="small">एकूण बाकी</div><div id="statDue" class="stats">₹0</div></div>
+<div><div class="small">एकूण खर्च</div><div id="statExpense" class="stats">₹0</div></div>
+<div><div class="small">जमा - खर्च</div><div id="statBalance" class="stats">₹0</div></div>
+</div>
+<button id="logoutBtn" class="danger">Logout</button>
+</div>
+
+<div class="card tabs no-print">
+<button data-tab="customers">ग्राहक नोंदणी</button>
+<button data-tab="customerFolder">ग्राहक लिस्ट</button>
+<button data-tab="applications">अर्ज टायपिंग</button>
+<button data-tab="marriages">विवाह नोंदणी</button>
+<button data-tab="resume">Resume</button>
+<button data-tab="payments">पेमेंट</button>
+<button data-tab="expenses">खर्च</button>
+<button data-tab="reports">रिपोर्ट</button>
+<button data-tab="passport">📷 Passport Photo Maker</button>
+<button data-tab="idcards">📇 ID Card Maker</button>
+<button type="button" class="success" id="openDocuments">📁 Document Manager</button>
+</div>
+
+<section id="customers" class="tab card">
+<h2>ग्राहक नोंदणी</h2><input id="cId" type="hidden">
+<div class="grid">
+<div><label>ग्राहकाचे नाव</label><input id="cName" placeholder="पूर्ण नाव"></div>
+<div><label>मोबाईल नंबर</label><input id="cMobile" type="tel" maxlength="10" placeholder="10 अंकी नंबर"></div>
+<div><label>गाव</label><select id="cVillage"><option>नेरड</option><option>पुराड</option><option>इतर गाव</option></select></div>
+<div><label>पत्ता</label><input id="cAddress" placeholder="संपूर्ण पत्ता"></div>
+<div><label>केलेले काम / सेवा</label><input id="cWork" placeholder="उदा. PAN Card"></div>
+<div><label>कामाची स्थिती</label><select id="cWorkStatus"><option value="pending">काम बाकी</option><option value="completed">काम पूर्ण</option></select></div>
+<div><label>एकूण रक्कम</label><input id="cAmount" type="number" min="0" placeholder="₹"></div>
+<div><label>जमा रक्कम</label><input id="cPaid" type="number" min="0" placeholder="₹"><label>जमा रकमेची पद्धत</label><select id="cPayMethod"><option value="">निवडा (जमा असल्यास)</option><option value="Cash">Cash</option><option value="Online">Online / UPI</option><option value="Bank">Bank</option></select></div>
+<div><label>घरपोच सेवा</label><select id="cHomeDelivery"><option value="yes">होय</option><option value="no">नाही</option></select></div>
+<div><label>घरपोच चार्ज</label><input id="cDeliveryCharge" type="number" min="0" placeholder="₹"></div>
+<div><label>WhatsApp परवानगी</label><select id="cConsent"><option value="yes">परवानगी आहे</option><option value="no">परवानगी नाही</option></select></div>
+</div>
+<button id="saveCustomer">ग्राहक सेव्ह करा</button><button id="cancelCustomerEdit" class="secondary">नवीन नोंद / Edit रद्द करा</button>
+<p id="customerMsg" class="small"></p>
+</section>
+
+<section id="customerFolder" class="tab card hidden"><h2>📁 ग्राहक लिस्ट</h2><input id="customerSearch" placeholder="नाव किंवा मोबाईल शोधा"><div id="customerList"></div></section>
+<section id="customerDetails" class="card hidden"><h2>ग्राहकाची संपूर्ण माहिती</h2><div id="customerDetailContent"></div><button id="backCustomerList" class="secondary">← ग्राहक लिस्टमध्ये जा</button></section>
+
+<section id="applications" class="tab card hidden">
+<h2>अर्ज टायपिंग</h2><input id="aId" type="hidden">
+<div class="grid">
+<div><label>अर्जाचा प्रकार</label><select id="aType"><option>शासकीय कार्यालय अर्ज</option><option>नोकरी अर्ज</option><option>शाळा / कॉलेज अर्ज</option><option>बँक अर्ज</option><option>तक्रार अर्ज</option><option>रजा अर्ज</option><option>नाव / पत्ता दुरुस्ती अर्ज</option><option>इतर अर्ज</option></select></div>
+<div><label>अर्जदाराचे नाव</label><input id="aName"></div><div><label>दिनांक</label><input id="aDate" type="date"></div>
+</div>
+<label>प्रति / कार्यालयाचे नाव</label><input id="aTo" placeholder="मा. अधिकारी / कार्यालय">
+<label>विषय</label><input id="aSubject" placeholder="अर्जाचा विषय">
+<label>अर्जाचा मजकूर</label><textarea id="aBody" rows="9" placeholder="अर्जाचा संपूर्ण मजकूर येथे टाइप करा"></textarea>
+<label>जोडपत्रे / टीप</label><textarea id="aNotes"></textarea>
+<button id="saveApplication">अर्ज सेव्ह करा</button><button id="printApplication" class="secondary">अर्ज Print / PDF</button><div id="applicationList"></div>
+</section>
+
+<section id="marriages" class="tab card hidden">
+<h2>विवाह नोंदणी अर्ज माहिती</h2><input id="mId" type="hidden">
+<div class="grid">
+<div><label>वराचे पूर्ण नाव</label><input id="mGroom"></div><div><label>वधूचे पूर्ण नाव</label><input id="mBride"></div>
+<div><label>विवाह दिनांक</label><input id="mDate" type="date"></div><div><label>विवाह स्थळ</label><input id="mPlace"></div>
+<div><label>वराचा मोबाईल</label><input id="mGroomMobile" maxlength="10"></div><div><label>वधूचा मोबाईल</label><input id="mBrideMobile" maxlength="10"></div>
+</div>
+<label>कागदपत्रे / माहिती</label><textarea id="mDocs" placeholder="आवश्यक कागदपत्रे व इतर माहिती"></textarea>
+<p class="small">ही नोंद माहिती व अर्ज टायपिंगसाठी आहे. अधिकृत विवाह नोंदणीचा अंतिम फॉर्म व कागदपत्रे संबंधित कार्यालयाकडून तपासा.</p>
+<button id="saveMarriage">विवाह नोंद सेव्ह करा</button><button id="printMarriage" class="secondary">माहिती Print / PDF</button><div id="marriageList"></div>
+</section>
+
+<section id="resume" class="tab card hidden">
+<h2>Resume तयार करा</h2><input id="rId" type="hidden">
+<div class="grid">
+<div><label>पूर्ण नाव</label><input id="rName"></div><div><label>मोबाईल</label><input id="rMobile" maxlength="10"></div>
+<div><label>ईमेल</label><input id="rEmail" type="email"></div>
+<div><label>डिझाइन</label><select id="rDesign"><option>Professional Blue</option><option>Modern</option><option>Classic</option><option>Simple</option></select></div>
+</div>
+<label>पत्ता</label><textarea id="rAddress"></textarea><label>शिक्षण</label><textarea id="rEducation"></textarea><label>अनुभव</label><textarea id="rExperience"></textarea><label>कौशल्ये</label><textarea id="rSkills"></textarea>
+<button id="saveResume">Resume सेव्ह करा</button><button id="clearResume" class="secondary">नवीन Resume</button><div id="resumeList"></div>
+</section>
+
+<section id="payments" class="tab card hidden">
+<h2>पेमेंट नोंदणी</h2><div class="grid">
+<div><label>ग्राहक निवडा</label><select id="pCustomer"><option value="">ग्राहक निवडा</option></select></div>
+<div><label>जमा रक्कम</label><input id="pAmount" type="number" min="1" placeholder="₹"></div>
+<div><label>पेमेंट पद्धत</label><select id="pMethod"><option>Cash</option><option>UPI</option><option>Bank</option></select></div>
+<div><label>तपशील</label><input id="pNote" placeholder="UTR / इतर तपशील"></div>
+</div><button id="savePayment">पेमेंट सेव्ह करा</button><div id="paymentList"></div>
+</section>
+
+<section id="expenses" class="tab card hidden">
+<h2>खर्च नोंदणी</h2><input id="eId" type="hidden">
+<div class="grid"><div><label>खर्चाचे कारण</label><input id="eTitle" placeholder="उदा. स्टेशनरी"></div><div><label>रक्कम</label><input id="eAmount" type="number" min="1" placeholder="₹"></div><div><label>दिनांक</label><input id="eDate" type="date"></div></div>
+<button id="saveExpense">खर्च सेव्ह करा</button><button id="clearExpense" class="secondary">नवीन खर्च</button><div id="expenseList"></div>
+</section>
+
+<section id="reports" class="tab card hidden">
+<h2>व्यवसाय रिपोर्ट</h2><div class="grid"><div><label>महिना</label><input id="reportMonth" type="month"></div><button id="filterReport">रिपोर्ट दाखवा</button><button id="exportCsv" class="secondary">CSV Export</button></div>
+<div id="reportContent"></div><button id="printReport">रिपोर्ट Print / PDF</button>
+</section>
+
+
+<section id="passport" class="tab card hidden">
+<h2>📷 Auto Passport Photo Maker</h2>
+<p class="small">फोटो निवडा. उजेड व स्पष्टता आपोआप सुधारली जाईल. चेहरा ओळखण्याची सुविधा उपलब्ध असल्यास चेहरा मध्यभागी घेतला जाईल; अन्यथा मध्यभागी क्रॉप होईल. प्रिंटपूर्वी फोटो तपासा.</p>
+<label>फोटो अपलोड</label><input type="file" id="ppFile" accept="image/*">
+<div class="grid">
+<div><label>पर्याय 1 – फोटो संख्या (एका ओळीत 5)</label><select id="ppCount"><option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option></select></div>
+<div><label>पर्याय 2 – एका ओळीत 6 फोटो</label><select id="ppCountSix"><option value="">निवडा</option><option value="6">6</option><option value="12">12</option><option value="18">18</option><option value="24">24</option><option value="30">30</option></select></div>
+<div><label>फिल्टर</label><select id="ppFilter"><option value="auto">Auto Clean</option><option value="soft">Soft</option><option value="original">Original</option></select></div>
+<div><label>क्रॉप वर / खाली</label><input id="ppY" type="range" min="0" max="100" value="50"></div>
+<div><label>Zoom</label><input id="ppZoom" type="range" min="100" max="180" value="100"></div>
+</div>
+<label><input type="checkbox" id="ppBorder" checked style="width:auto"> कटिंग बॉर्डर</label>
+<button id="ppReset" class="secondary">Auto Crop पुन्हा</button>
+<button id="ppPrint" class="success" disabled>A4 Print / Save PDF</button>
+<p class="small" id="ppMsg"></p>
+<div style="overflow:auto"><div id="ppSheet"></div></div>
+</section>
+
+<section id="idcards" class="tab card hidden">
+<h2>📇 Automatic ID Card Maker</h2>
+<p class="small">Farmer ID मधील मराठी मजकूर इंग्रजीत टाइप करून Space दाबल्यावर मराठीत बदलू शकता. या transliteration साठी इंटरनेट लागते. कार्ड तयार केल्यानंतर Print / Save as PDF वापरा. फोटो व लोगो फक्त या ब्राउझर सत्रात वापरले जातात; Firestore मध्ये अपलोड होत नाहीत.</p>
+<div class="grid">
+<div><label>कार्डचा प्रकार</label><select id="idType"><option value="farmer">Farmer Information Card (Front + Back)</option></select></div>
+<div><label>गाव</label><input id="idVillage" placeholder="गावाचे नाव"></div>
+<div><label>Agri Stack लोगो (ऐच्छिक)</label><input id="idLogo" type="file" accept="image/*"></div>
+<div><label>व्यक्तीचा फोटो</label><input id="idPhoto" type="file" accept="image/*"></div>
+<div><label>बैलजोडी व शेतकरी वॉटरमार्क फोटो</label><input id="idWatermark" type="file" accept="image/*"></div>
+</div>
+<hr><h2>व्यक्तिगत माहिती</h2>
+<div class="grid">
+<div><label>पूर्ण नाव</label><input id="idName"></div><div><label>Farmer ID Number</label><input id="idNumber" placeholder="Farmer ID नंबर"></div><div><label>Farmer Enrollment No.</label><input id="idEnrollmentNumber" placeholder="Enrollment नंबर"></div>
+<div><label>जन्मतारीख</label><input id="idDob" type="date"></div>
+<div id="genderWrap"><label>लिंग</label><select id="idGender"><option value="">निवडा</option><option>पुरुष</option><option>महिला</option><option>इतर</option></select></div>
+<div><label>मोबाईल</label><input id="idMobile" maxlength="10"></div>
+<div id="aadhaarWrap"><label>आधार क्रमांक (कार्डवर शेवटचे 4 अंक)</label><input id="idAadhaar" maxlength="12" inputmode="numeric" placeholder="12 अंकी आधार"></div>
+<div><label>पत्ता</label><input id="idAddress"></div>
+<div><label>QR Code मध्ये ठेवायची माहिती</label><input id="idQR" placeholder="रिकामे ठेवल्यास Farmer ID Number वापरला जाईल"></div>
+</div>
+<div id="farmerFields">
+<hr><h2>🌾 Farmer Card – जमीन मालक व जमीन तपशील (मागील बाजू)</h2>
+<div class="grid">
+<div><label>जमीनधारकाचे नाव</label><input id="fOwner" placeholder="जमीन मालकाचे पूर्ण नाव"></div>
+<div><label>जमीन मालकी प्रकार</label><input id="fLandType" placeholder="स्वतः / संयुक्त / इतर"></div>
+</div>
+<div class="item">
+<b>जमिनीचे तपशील</b>
+<div id="landDetailsList"></div>
+<button type="button" class="secondary" id="addLandDetail">+ Add Land Detail</button>
+</div>
+<div><label>अतिरिक्त जमीन माहिती (ऐच्छिक)</label><textarea id="fExtra"></textarea></div>
+<p class="small">जमिनीची माहिती तुम्ही भरलेल्या तपशीलानुसार छापली जाईल. हे अधिकृत जमीन नोंदीचे प्रमाणपत्र नाही.</p>
+</div>
+<button id="idPreviewBtn">कार्ड Preview तयार करा</button><button id="idPrintBtn" class="success">Print / Save PDF</button>
+<div id="idPreviewArea" class="id-preview-wrap"></div>
+</section>
+</section>
+</main>
+
+<script type="module">
+import {auth,db} from "./firebase-config.js";
+import {onAuthStateChanged,signInWithEmailAndPassword,signOut,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {collection,addDoc,doc,updateDoc,deleteDoc,getDocs,serverTimestamp,runTransaction} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const ADMIN="pandharep8@gmail.com";
+const APP_LINK="https://pandharep8-hub.github.io/seva-computer-nerad/";
+const WHATSAPP_NUMBER="9623557142";
+const $=id=>document.getElementById(id);
+let customers=[],payments=[],expenses=[],applications=[],marriages=[],resumes=[];
+const money=n=>"₹"+(Number(n)||0).toLocaleString("en-IN");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const balance=x=>Math.max(0,Number(x.amount||0)-Number(x.paid||0));
+const paymentStatus=x=>balance(x)===0?"पेमेंट पूर्ण":"पेमेंट बाकी";
+const today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+function msg(id,t){$(id).textContent=t}
+function showTab(id){document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));$("customerDetails").classList.add("hidden");const target=$(id);if(!target)return;target.classList.remove("hidden");window.scrollTo(0,0)}
+// प्रत्येक Admin विभागात परत Dashboard बटण
+function addAdminBackButtons(){document.querySelectorAll("#app .tab, #customerDetails").forEach(section=>{if(section.querySelector(":scope > .back-admin-btn"))return;const b=document.createElement("button");b.type="button";b.className="back-admin-btn no-print";b.textContent="← Admin Dashboard वर परत";b.addEventListener("click",()=>showTab("customers"));section.insertBefore(b,section.firstChild);});}
+addAdminBackButtons();
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+$("openDocuments").onclick=()=>{window.location.href="./documents.html"};
+$("loginBtn").onclick=async()=>{try{if($("email").value.trim().toLowerCase()!==ADMIN)throw Error("फक्त अधिकृत Admin Email वापरा.");await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);msg("loginMsg","Login यशस्वी.");}catch(e){msg("loginMsg",e.message)}};
+$("resetBtn").onclick=async()=>{try{await sendPasswordResetEmail(auth,ADMIN);msg("loginMsg","Password reset email पाठवला.");}catch(e){msg("loginMsg",e.message)}};
+$("logoutBtn").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async user=>{if(user&&user.email===ADMIN){$("loginBox").classList.add("hidden");$("app").classList.remove("hidden");$("eDate").value=today();$("aDate").value=today();$("reportMonth").value=today().slice(0,7);await loadAll();showTab("customers");}else{$("app").classList.add("hidden");$("loginBox").classList.remove("hidden")}});
+async function readCol(name){const s=await getDocs(collection(db,name));return s.docs.map(d=>({id:d.id,...d.data()}))}
+async function loadAll(){try{[customers,payments,expenses,applications,marriages,resumes]=await Promise.all(["customers","payments","expenses","applications","marriages","resumes"].map(readCol));renderCustomers();renderPayments();renderExpenses();renderApplications();renderMarriages();renderResume();renderStats();fillPaymentCustomers();}catch(e){alert("डेटा लोड झाला नाही: "+e.message)}}
+function renderStats(){const paid=payments.reduce((a,x)=>a+Number(x.amount||0),0),due=customers.reduce((a,x)=>a+balance(x),0),exp=expenses.reduce((a,x)=>a+Number(x.amount||0),0);$("statCustomers").textContent=customers.length;$("statPaid").textContent=money(paid);$("statDue").textContent=money(due);$("statExpense").textContent=money(exp);$("statBalance").textContent=money(paid-exp);renderReport()}
+function fillPaymentCustomers(){$("pCustomer").innerHTML='<option value="">ग्राहक निवडा</option>'+customers.map(c=>`<option value="${c.id}">${esc(c.name)} - ${esc(c.mobile||"")}</option>`).join("")}
+
+/* ग्राहक */
+function clearCustomer(){$("cPayMethod").value="";["cId","cName","cMobile","cAddress","cWork","cAmount","cPaid","cDeliveryCharge"].forEach(id=>$(id).value="");$("cVillage").value="नेरड";$("cWorkStatus").value="pending";$("cHomeDelivery").value="no";$("cConsent").value="yes"}
+$("cancelCustomerEdit").onclick=clearCustomer;
+$("saveCustomer").onclick=async()=>{const btn=$("saveCustomer");if(btn.disabled)return;btn.disabled=true;try{
+const data={name:$("cName").value.trim(),mobile:$("cMobile").value.trim(),village:$("cVillage").value,address:$("cAddress").value.trim(),work:$("cWork").value.trim(),workStatus:$("cWorkStatus").value,amount:Number($("cAmount").value||0),paid:Number($("cPaid").value||0),homeDelivery:$("cHomeDelivery").value,deliveryCharge:Number($("cDeliveryCharge").value||0),whatsappConsent:$("cConsent").value,updatedAt:serverTimestamp()};
+if(!data.name)throw Error("ग्राहकाचे नाव भरा.");if(!/^\d{10}$/.test(data.mobile))throw Error("10 अंकी मोबाईल नंबर भरा.");if(![data.amount,data.paid,data.deliveryCharge].every(Number.isFinite)||data.amount<0||data.paid<0||data.deliveryCharge<0||data.paid>data.amount)throw Error("रक्कम योग्य भरा.");
+const id=$("cId").value, cref=id?doc(db,"customers",id):doc(collection(db,"customers")), pref=doc(collection(db,"payments"));
+const method=$("cPayMethod").value;
+await runTransaction(db,async tx=>{let old=0;if(id){const snap=await tx.get(cref);if(!snap.exists())throw Error("ग्राहक सापडला नाही.");old=Number(snap.data().paid||0);}if(data.paid<old)throw Error("जमा रक्कम कमी करण्यासाठी पेमेंट विभाग वापरा.");const delta=data.paid-old;if(delta>0&&!method)throw Error("पेमेंट पद्धत निवडा.");if(id)tx.update(cref,data);else tx.set(cref,{...data,createdAt:serverTimestamp()});if(delta>0)tx.set(pref,{customerId:cref.id,name:data.name,work:data.work,amount:delta,method,date:today(),note:"ग्राहक नोंद / जमा",createdAt:serverTimestamp()});});
+clearCustomer();msg("customerMsg","ग्राहक व पेमेंट सेव्ह झाले.");await loadAll();showTab("customerFolder");}catch(e){msg("customerMsg","त्रुटी: "+e.message)}finally{btn.disabled=false}};
+function renderCustomers(){const term=($("customerSearch").value||"").trim().toLowerCase(),list=customers.filter(x=>(x.name||"").toLowerCase().includes(term)||(x.mobile||"").includes(term));$("customerList").innerHTML=list.map(x=>`<div class="item"><b>${esc(x.name)}</b> · ${esc(x.mobile)}<br>${esc(x.village)} · ${esc(x.address)}<br>काम: ${esc(x.work)}<br><span class="badge ${x.workStatus==="completed"?"green":"orange"}">${x.workStatus==="completed"?"काम पूर्ण":"काम बाकी"}</span> <span class="badge ${balance(x)===0?"green":"red"}">${paymentStatus(x)}</span><br>एकूण ${money(x.amount)} | जमा ${money(x.paid)} | बाकी ${money(balance(x))}<div class="actions"><button onclick="editCustomer('${x.id}')">Edit</button><button class="success" onclick="openCustomer('${x.id}')">माहिती</button><button onclick="customerWhats('${x.id}')">WhatsApp</button><button class="danger" onclick="deleteCustomer('${x.id}')">Delete</button></div></div>`).join("")||"<p>ग्राहक उपलब्ध नाहीत.</p>"}
+$("customerSearch").oninput=renderCustomers;
+window.editCustomer=id=>{const x=customers.find(a=>a.id===id);if(!x)return;$("cId").value=id;$("cName").value=x.name||"";$("cMobile").value=x.mobile||"";$("cVillage").value=x.village||"नेरड";$("cAddress").value=x.address||"";$("cWork").value=x.work||"";$("cWorkStatus").value=x.workStatus||"pending";$("cAmount").value=x.amount||0;$("cPaid").value=x.paid||0;$("cHomeDelivery").value=x.homeDelivery||"no";$("cDeliveryCharge").value=x.deliveryCharge||0;$("cConsent").value=x.whatsappConsent||"no";showTab("customers")};
+window.openCustomer=id=>{const x=customers.find(a=>a.id===id);if(!x)return;$("customerFolder").classList.add("hidden");$("customerDetails").classList.remove("hidden");addAdminBackButtons();$("customerDetailContent").innerHTML=`<div class="item"><h3>${esc(x.name)}</h3>मोबाईल: ${esc(x.mobile)}<br>गाव: ${esc(x.village)}<br>पत्ता: ${esc(x.address)}<br>काम: ${esc(x.work)}<br>एकूण: ${money(x.amount)} | जमा: ${money(x.paid)} | बाकी: ${money(balance(x))}<br>घरपोच: ${x.homeDelivery==="yes"?"होय":"नाही"} · चार्ज ${money(x.deliveryCharge)}</div><button onclick="editCustomer('${x.id}')">ग्राहक माहिती Edit</button><button onclick="customerWhats('${x.id}')">WhatsApp</button><button class="success" onclick="window.open('./documents.html','_blank')">ग्राहक कागदपत्रे उघडा</button>`};
+$("backCustomerList").onclick=()=>showTab("customerFolder");
+window.customerWhats=id=>{const x=customers.find(a=>a.id===id);if(!x)return;if(x.whatsappConsent!=="yes"){alert("या ग्राहकाची WhatsApp परवानगी नाही.");return}const mobile=String(x.mobile||"").replace(/\D/g,"");if(!/^\d{10}$/.test(mobile)){alert("योग्य मोबाईल नंबर नाही.");return}const text=`नमस्कार ${x.name},\nसेवा कॉम्प्युटर नेरड\nकाम: ${x.work||"उल्लेख नाही"}\nकामाची स्थिती: ${x.workStatus==="completed"?"काम पूर्ण":"काम बाकी"}\nएकूण: ${money(x.amount)}\nजमा: ${money(x.paid)}\nबाकी: ${money(balance(x))}\nॲप: ${APP_LINK}\nसंपर्क: ${WHATSAPP_NUMBER}`;window.open("https://wa.me/91"+mobile+"?text="+encodeURIComponent(text),"_blank")};
+window.deleteCustomer=async id=>{if(!confirm("हा ग्राहक रेकॉर्ड डिलीट करायचा? पेमेंट नोंदी स्वतंत्र राहू शकतात."))return;try{await deleteDoc(doc(db,"customers",id));await loadAll()}catch(e){alert(e.message)}};
+
+/* पेमेंट */
+$("savePayment").onclick=async()=>{try{const customerId=$("pCustomer").value,amount=Number($("pAmount").value);if(!customerId)throw Error("ग्राहक निवडा.");if(!Number.isFinite(amount)||amount<=0)throw Error("योग्य रक्कम भरा.");const customer=customers.find(x=>x.id===customerId);if(!customer)throw Error("ग्राहक सापडला नाही.");if(Number(customer.paid||0)+amount>Number(customer.amount||0))throw Error("पेमेंट एकूण रकमेपेक्षा जास्त होईल.");const paymentRef=doc(collection(db,"payments")),customerRef=doc(db,"customers",customerId);await runTransaction(db,async tx=>{const snap=await tx.get(customerRef);if(!snap.exists())throw Error("ग्राहक नोंद सापडली नाही.");const paid=Number(snap.data().paid||0),total=Number(snap.data().amount||0);if(paid+amount>total)throw Error("उर्वरित रक्कमेपेक्षा जास्त पेमेंट आहे.");tx.update(customerRef,{paid:paid+amount,updatedAt:serverTimestamp()});tx.set(paymentRef,{customerId,name:customer.name,amount,method:$("pMethod").value,date:today(),note:$("pNote").value.trim(),createdAt:serverTimestamp()})});$("pCustomer").value="";$("pAmount").value="";$("pNote").value="";await loadAll();alert("पेमेंट सेव्ह झाले.")}catch(e){alert(e.message)}};
+function renderPayments(){$("paymentList").innerHTML=payments.map(x=>`<div class="item"><b>${esc(x.name)}</b> — ${money(x.amount)}<br>${esc(x.method)} · ${esc(x.note||"")}<div class="actions"><button class="danger" onclick="deletePayment('${x.id}')">पेमेंट Delete</button></div></div>`).join("")||"<p>पेमेंट नोंदी नाहीत.</p>"}
+window.deletePayment=async id=>{if(!confirm("पेमेंट डिलीट करून ग्राहकाच्या जमा रकमेतून वजा करायचे?"))return;try{const p=payments.find(x=>x.id===id);if(!p)return;await runTransaction(db,async tx=>{const pref=doc(db,"payments",id),ps=await tx.get(pref);if(!ps.exists())return;const data=ps.data();if(data.customerId){const cref=doc(db,"customers",data.customerId),cs=await tx.get(cref);if(cs.exists()){const paid=Number(cs.data().paid||0);tx.update(cref,{paid:Math.max(0,paid-Number(data.amount||0)),updatedAt:serverTimestamp()})}}tx.delete(pref)});await loadAll()}catch(e){alert(e.message)}};
+
+/* खर्च */
+$("saveExpense").onclick=async()=>{try{const title=$("eTitle").value.trim(),amount=Number($("eAmount").value),date=$("eDate").value;if(!title)throw Error("खर्चाचे कारण भरा.");if(!amount||amount<=0)throw Error("योग्य रक्कम भरा.");const data={title,amount,date,updatedAt:serverTimestamp()};if($("eId").value)await updateDoc(doc(db,"expenses",$("eId").value),data);else await addDoc(collection(db,"expenses"),{...data,createdAt:serverTimestamp()});clearExpense();await loadAll()}catch(e){alert(e.message)}};
+function clearExpense(){$("eId").value="";$("eTitle").value="";$("eAmount").value="";$("eDate").value=today()}
+$("clearExpense").onclick=clearExpense;
+function renderExpenses(){$("expenseList").innerHTML=expenses.map(x=>`<div class="item"><b>${esc(x.title)}</b> — ${money(x.amount)} · ${esc(x.date||"")}<div class="actions"><button onclick="editExpense('${x.id}')">Edit</button><button class="danger" onclick="deleteExpense('${x.id}')">Delete</button></div></div>`).join("")||"<p>खर्च नोंदी नाहीत.</p>"}
+window.editExpense=id=>{const x=expenses.find(a=>a.id===id);if(!x)return;$("eId").value=id;$("eTitle").value=x.title||"";$("eAmount").value=x.amount||0;$("eDate").value=x.date||today();showTab("expenses")};
+window.deleteExpense=async id=>{if(!confirm("खर्च डिलीट करायचा?"))return;try{await deleteDoc(doc(db,"expenses",id));await loadAll()}catch(e){alert(e.message)}};
+
+/* अर्ज */
+function applicationHtml(x){return `<!doctype html><html lang="mr"><meta charset="utf-8"><title>अर्ज</title><style>body{font-family:Arial,sans-serif;margin:25mm 20mm;line-height:1.7;color:#111}.date{text-align:right}.subject{font-weight:bold;text-decoration:underline}.body{white-space:pre-wrap}</style><div class="date">दिनांक: ${esc(x.date||"")}</div><p>प्रति,<br>${esc(x.to||"")}</p><p class="subject">विषय: ${esc(x.subject||"")}</p><p>महोदय / महोदया,</p><div class="body">${esc(x.body||"")}</div><p>${esc(x.notes||"")}</p><p>आपला / आपली विश्वासू,<br>${esc(x.name||"")}</p><script>window.onload=()=>window.print()<\/script></html>`}
+$("saveApplication").onclick=async()=>{try{const data={type:$("aType").value,name:$("aName").value.trim(),date:$("aDate").value,to:$("aTo").value.trim(),subject:$("aSubject").value.trim(),body:$("aBody").value.trim(),notes:$("aNotes").value.trim(),updatedAt:serverTimestamp()};if(!data.name||!data.body)throw Error("अर्जदाराचे नाव आणि अर्जाचा मजकूर भरा.");if($("aId").value)await updateDoc(doc(db,"applications",$("aId").value),data);else await addDoc(collection(db,"applications"),{...data,createdAt:serverTimestamp()});$("aId").value="";await loadAll();alert("अर्ज सेव्ह झाला.")}catch(e){alert(e.message)}};
+$("printApplication").onclick=()=>{const x={type:$("aType").value,name:$("aName").value,date:$("aDate").value,to:$("aTo").value,subject:$("aSubject").value,body:$("aBody").value,notes:$("aNotes").value},w=window.open("","_blank");if(!w){alert("Popup परवानगी द्या.");return}w.document.write(applicationHtml(x));w.document.close()};
+function renderApplications(){$("applicationList").innerHTML=applications.map(x=>`<div class="item"><b>${esc(x.type)}</b> — ${esc(x.name)}<br>${esc(x.subject)}<div class="actions"><button onclick="loadApplication('${x.id}')">उघडा</button><button onclick="printSavedApplication('${x.id}')">Print</button><button class="danger" onclick="deleteRecord('applications','${x.id}')">Delete</button></div></div>`).join("")||"<p>अर्ज नोंदी नाहीत.</p>"}
+window.loadApplication=id=>{const x=applications.find(a=>a.id===id);if(!x)return;$("aId").value=id;$("aType").value=x.type||"इतर अर्ज";$("aName").value=x.name||"";$("aDate").value=x.date||"";$("aTo").value=x.to||"";$("aSubject").value=x.subject||"";$("aBody").value=x.body||"";$("aNotes").value=x.notes||"";showTab("applications")};
+window.printSavedApplication=id=>{const x=applications.find(a=>a.id===id);if(!x)return;const w=window.open("","_blank");if(!w)return;w.document.write(applicationHtml(x));w.document.close()};
+
+/* विवाह */
+$("saveMarriage").onclick=async()=>{try{const data={groom:$("mGroom").value.trim(),bride:$("mBride").value.trim(),date:$("mDate").value,place:$("mPlace").value.trim(),groomMobile:$("mGroomMobile").value.trim(),brideMobile:$("mBrideMobile").value.trim(),docs:$("mDocs").value.trim(),updatedAt:serverTimestamp()};if(!data.groom||!data.bride)throw Error("वर आणि वधूचे नाव भरा.");if($("mId").value)await updateDoc(doc(db,"marriages",$("mId").value),data);else await addDoc(collection(db,"marriages"),{...data,createdAt:serverTimestamp()});$("mId").value="";await loadAll();alert("विवाह नोंद सेव्ह झाली.")}catch(e){alert(e.message)}};
+function printSimple(title,x){const w=window.open("","_blank");if(!w)return;w.document.write(`<html lang="mr"><meta charset="utf-8"><title>${esc(title)}</title><body style="font-family:Arial;padding:25px"><h2>${esc(title)}</h2>${Object.entries(x).map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join("")}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+$("printMarriage").onclick=()=>printSimple("विवाह नोंदणी माहिती",{groom:$("mGroom").value,bride:$("mBride").value,date:$("mDate").value,place:$("mPlace").value,groomMobile:$("mGroomMobile").value,brideMobile:$("mBrideMobile").value,docs:$("mDocs").value});
+function renderMarriages(){$("marriageList").innerHTML=marriages.map(x=>`<div class="item"><b>${esc(x.groom)} + ${esc(x.bride)}</b><br>${esc(x.date)} · ${esc(x.place)}<div class="actions"><button onclick="editMarriage('${x.id}')">Edit</button><button class="danger" onclick="deleteRecord('marriages','${x.id}')">Delete</button></div></div>`).join("")||"<p>विवाह नोंदी नाहीत.</p>"}
+window.editMarriage=id=>{const x=marriages.find(a=>a.id===id);if(!x)return;$("mId").value=id;$("mGroom").value=x.groom||"";$("mBride").value=x.bride||"";$("mDate").value=x.date||"";$("mPlace").value=x.place||"";$("mGroomMobile").value=x.groomMobile||"";$("mBrideMobile").value=x.brideMobile||"";$("mDocs").value=x.docs||"";showTab("marriages")};
+window.deleteRecord=async(col,id)=>{if(!confirm("हा रेकॉर्ड डिलीट करायचा?"))return;try{await deleteDoc(doc(db,col,id));await loadAll()}catch(e){alert(e.message)}};
+
+/* Resume */
+$("saveResume").onclick=async()=>{try{const data={name:$("rName").value.trim(),mobile:$("rMobile").value.trim(),email:$("rEmail").value.trim(),address:$("rAddress").value.trim(),education:$("rEducation").value.trim(),experience:$("rExperience").value.trim(),skills:$("rSkills").value.trim(),design:$("rDesign").value,updatedAt:serverTimestamp()};if(!data.name)throw Error("नाव भरा.");if($("rId").value)await updateDoc(doc(db,"resumes",$("rId").value),data);else await addDoc(collection(db,"resumes"),{...data,createdAt:serverTimestamp()});clearResume();await loadAll();alert("Resume सेव्ह झाला.")}catch(e){alert(e.message)}};
+function clearResume(){["rId","rName","rMobile","rEmail","rAddress","rEducation","rExperience","rSkills"].forEach(id=>$(id).value="");$("rDesign").value="Professional Blue"}
+$("clearResume").onclick=clearResume;
+function renderResume(){$("resumeList").innerHTML=resumes.map(x=>`<div class="item"><b>${esc(x.name)}</b> · ${esc(x.mobile)}<div class="actions"><button onclick="editResume('${x.id}')">Edit</button><button onclick="printResume('${x.id}')">Print / PDF</button><button class="danger" onclick="deleteRecord('resumes','${x.id}')">Delete</button></div></div>`).join("")||"<p>Resume नोंदी नाहीत.</p>"}
+window.editResume=id=>{const x=resumes.find(a=>a.id===id);if(!x)return;$("rId").value=id;$("rName").value=x.name||"";$("rMobile").value=x.mobile||"";$("rEmail").value=x.email||"";$("rAddress").value=x.address||"";$("rEducation").value=x.education||"";$("rExperience").value=x.experience||"";$("rSkills").value=x.skills||"";$("rDesign").value=x.design||"Professional Blue";showTab("resume")};
+window.printResume=id=>{const x=resumes.find(a=>a.id===id);if(!x)return;const w=window.open("","_blank");if(!w)return;w.document.write(`<html lang="mr"><meta charset="utf-8"><title>Resume - ${esc(x.name)}</title><style>body{font-family:Arial;padding:25px;line-height:1.6}h1{color:#075985;border-bottom:2px solid #075985}</style><h1>${esc(x.name)}</h1><p>${esc(x.mobile)} | ${esc(x.email)}</p><p>${esc(x.address)}</p><h3>शिक्षण</h3><p>${esc(x.education)}</p><h3>अनुभव</h3><p>${esc(x.experience)}</p><h3>कौशल्ये</h3><p>${esc(x.skills)}</p><script>window.onload=()=>window.print()<\/script></html>`);w.document.close()};
+
+/* रिपोर्ट */
+function renderReport(){const month=$("reportMonth").value,monthMatch=d=>String(d||"").slice(0,7)===month;const monthlyPayments=payments.filter(x=>monthMatch(x.date||x.createdAt?.toDate?.()?.toISOString?.().slice(0,10))),monthlyExpenses=expenses.filter(x=>monthMatch(x.date));const totalIn=monthlyPayments.reduce((a,x)=>a+Number(x.amount||0),0),totalOut=monthlyExpenses.reduce((a,x)=>a+Number(x.amount||0),0),due=customers.reduce((a,x)=>a+balance(x),0);$("reportContent").innerHTML=`<div class="grid"><div class="item">या महिन्यात जमा<h3>${money(totalIn)}</h3></div><div class="item">या महिन्यात खर्च<h3>${money(totalOut)}</h3></div><div class="item">महिन्याचा फरक<h3>${money(totalIn-totalOut)}</h3></div><div class="item">एकूण ग्राहक बाकी<h3>${money(due)}</h3></div></div><p>एकूण ग्राहक: ${customers.length} | काम बाकी: ${customers.filter(x=>x.workStatus!=="completed").length} | काम पूर्ण: ${customers.filter(x=>x.workStatus==="completed").length}</p>`}
+$("filterReport").onclick=renderReport;$("reportMonth").onchange=renderReport;$("printReport").onclick=()=>window.print();
+$("exportCsv").onclick=()=>{const rows=[["नाव","मोबाईल","गाव","काम","एकूण","जमा","बाकी"],...customers.map(x=>[x.name,x.mobile,x.village,x.work,x.amount,x.paid,balance(x)])],csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="seva-computer-customers.csv";a.click();URL.revokeObjectURL(url)};
+
+/* ID CARD MAKER - Farmer Information Card only */
+let idLogoData="",idPhotoData="",idWatermarkData="",currentQrData="";
+function readImage(file){return new Promise((resolve,reject)=>{if(!file){resolve("");return}const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(Error("फोटो वाचता आला नाही."));r.readAsDataURL(file)})}
+$("idLogo").addEventListener("change",async e=>{try{idLogoData=await readImage(e.target.files[0])}catch(err){alert(err.message)}});
+$("idPhoto").addEventListener("change",async e=>{try{idPhotoData=await readImage(e.target.files[0])}catch(err){alert(err.message)}});
+$("idWatermark").addEventListener("change",async e=>{try{idWatermarkData=await readImage(e.target.files[0])}catch(err){alert(err.message)}});
+function addLandDetailRow(data={}){
+ const wrap=document.createElement("div");wrap.className="land-row item";
+ wrap.innerHTML=`<div class="grid"><div><label>जमिनीचे गाव</label><input class="land-village" placeholder="गावाचे नाव" value="${esc(data.village||"")}"></div><div><label>सर्वे नंबर / गट नंबर</label><input class="land-survey" placeholder="उदा. 12/1" value="${esc(data.survey||"")}"></div><div><label>जमीन क्षेत्र</label><input class="land-area" placeholder="उदा. 2.5 एकर" value="${esc(data.area||"")}"></div></div><button type="button" class="danger remove-land">हा तपशील काढा</button>`;
+ wrap.querySelector(".remove-land").onclick=()=>{wrap.remove();if(!$("landDetailsList").children.length)addLandDetailRow()};
+ $("landDetailsList").appendChild(wrap);
+}
+$("addLandDetail").onclick=()=>addLandDetailRow();
+addLandDetailRow();
+$("idType").addEventListener("change",()=>{$("idPreviewArea").innerHTML=""});
+function idData(){return {type:"farmer",village:$("idVillage").value.trim(),name:$("idName").value.trim(),number:$("idNumber").value.trim(),enrollmentNumber:$("idEnrollmentNumber").value.trim(),dob:$("idDob").value,gender:$("idGender").value,mobile:$("idMobile").value.trim(),aadhaar:$("idAadhaar").value.replace(/\D/g,""),address:$("idAddress").value.trim(),qr:$("idQR").value.trim()||$("idNumber").value.trim()||$("idName").value.trim(),owner:$("fOwner").value.trim(),landType:$("fLandType").value.trim(),lands:Array.from(document.querySelectorAll(".land-row")).map(row=>({village:row.querySelector(".land-village").value.trim(),survey:row.querySelector(".land-survey").value.trim(),area:row.querySelector(".land-area").value.trim()})).filter(a=>a.village||a.survey||a.area),extra:$("fExtra").value.trim(),logo:idLogoData,photo:idPhotoData,watermark:idWatermarkData}}
+function validateId(x){if(!x.village)throw Error("गावाचे नाव भरा.");if(!x.name)throw Error("व्यक्तीचे पूर्ण नाव भरा.");if(!x.number)throw Error("Farmer ID Number भरा.");if(!x.enrollmentNumber)throw Error("Farmer Enrollment No. भरा.");if(!x.photo)throw Error("व्यक्तीचा फोटो अपलोड करा.");if(x.aadhaar&&x.aadhaar.length!==12)throw Error("आधार क्रमांक 12 अंकी असावा.")}
+function cardTitle(){return "FARMER INFORMATION CARD"}
+function watermarkHtml(x){return x.watermark?`<div class="farmer-watermark"><img src="${x.watermark}" alt="बैलजोडी व शेतकरी"></div>`:""}
+function makeFront(x,qr){return `<div class="idcard farmer-card">${watermarkHtml(x)}<div class="farmer-head"><div class="agri-mark">${x.logo?`<img src="${x.logo}" style="width:38px;height:38px;object-fit:contain" alt="Agri Stack Logo">`:"🌾"}<br><small>Agri Stack</small></div><div class="farmer-heading">FARMER ID</div><div class="farmer-mark">🌾</div></div><div class="farmer-content"><img class="id-photo farmer-photo" src="${x.photo}" alt="Farmer Photo"><div class="farmer-details"><div class="id-field"><b>Farmer ID :</b> ${esc(x.number)}</div><div class="id-field"><b>नाव :</b> ${esc(x.name)}</div><div class="id-field"><b>जन्म तारीख :</b> ${esc(x.dob)}</div><div class="id-field"><b>लिंग :</b> ${esc(x.gender)}</div><div class="id-field"><b>मो. नं. :</b> ${esc(x.mobile)}</div><div class="id-field"><b>आधार :</b> XXXX-XXXX-${esc(x.aadhaar.slice(-4)||"")}</div></div><div class="farmer-qr">${qr?`<img src="${qr}" alt="Auto QR">`:""}<small>AUTO QR</small></div></div><div class="farmer-notice">हे कार्ड फक्त शेतकऱ्यांच्या वैयक्तिक माहितीसाठी आहे. हे अधिकृत शासकीय ओळखपत्र नाही.</div></div>`}
+
+/* मागील बाजू - कमी जागेत Enrollment ID आणि माहिती */
+function makeBack(x){
+ const landRows=x.lands.length
+ ?x.lands.map(a=>`<tr><td>${esc(a.village)}</td><td>${esc(a.survey)}</td><td>${esc(a.area)}</td></tr>`).join("")
+ :`<tr><td colspan="3">जमिनीची माहिती उपलब्ध नाही</td></tr>`;
+
+ return `
+ <div class="idcard farmer-card farmer-back">
+ ${watermarkHtml(x)}
+ <div class="farmer-head">
+   <div class="agri-mark">
+     ${x.logo?`<img src="${x.logo}" style="width:30px;height:30px;object-fit:contain" alt="Agri Stack Logo">`:"🌾"}
+     <br><small>Agri Stack</small>
+   </div>
+   <div class="farmer-heading back-heading">FARMER ENROLLMENT ID</div>
+   <div class="farmer-mark">🌾</div>
+ </div>
+
+ <div class="farmer-back-content">
+   <div class="farmer-enroll-no">
+     <span>Farmer Enrollment No. :</span>
+     <strong>${esc(x.enrollmentNumber)}</strong>
+   </div>
+
+   <div class="farmer-address">जमीन मालक : ${esc(x.owner)} &nbsp; | &nbsp; प्रकार : ${esc(x.landType)}</div>
+   <div class="farmer-address">पत्ता : ${esc(x.address)}</div>
+
+   <div class="land-title">जमिनीचे तपशील</div>
+
+   <table class="id-land-table">
+     <thead>
+       <tr><th>गाव</th><th>सर्वे नं. / गट नं.</th><th>क्षेत्र</th></tr>
+     </thead>
+     <tbody>${landRows}</tbody>
+   </table>
+
+   ${x.extra?`<div class="id-back-extra">${esc(x.extra)}</div>`:""}
+ </div>
+
+ <div class="seva-print-name">Seva Computer Nerad</div>
+
+ <div class="farmer-notice back-notice">
+   हे कार्ड फक्त शेतकऱ्यांच्या वैयक्तिक माहितीसाठी आहे.
+   हे अधिकृत शासकीय ओळखपत्र नाही.
+ </div>
+ </div>`;
+}
+
+function loadQrLibrary(){return new Promise((resolve,reject)=>{if(window.QRCode)return resolve();const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";s.onload=resolve;s.onerror=()=>reject(Error("QR Code लायब्ररी लोड झाली नाही. इंटरनेट तपासा."));document.head.appendChild(s)})}
+async function makeQr(text){await loadQrLibrary();const holder=document.createElement("div");new QRCode(holder,{text:text||"Seva Computer Nerad",width:120,height:120,correctLevel:QRCode.CorrectLevel.M});const img=holder.querySelector("img");if(img&&img.src)return img.src;const canvas=holder.querySelector("canvas");if(canvas)return canvas.toDataURL("image/png");throw Error("QR Code तयार झाला नाही.")}
+async function prepareId(){const x=idData();validateId(x);const qr=await makeQr(x.qr);currentQrData=qr;return {x,qr}}
+$("idPreviewBtn").onclick=async()=>{const b=$("idPreviewBtn");try{b.disabled=true;b.textContent="तयार होत आहे...";const {x,qr}=await prepareId();$("idPreviewArea").innerHTML=makeFront(x,qr)+(x.type==="farmer"?makeBack(x):"");$("idPreviewArea").scrollIntoView({behavior:"smooth",block:"center"})}catch(e){alert(e.message)}finally{b.disabled=false;b.textContent="कार्ड Preview तयार करा"}};
+
+$("idPrintBtn").onclick=async()=>{
+ const b=$("idPrintBtn");
+ let w=null;
+ try{
+  b.disabled=true;
+  b.textContent="PDF तयार होत आहे...";
+  const {x,qr}=await prepareId();
+  w=window.open("","_blank");
+  if(!w)throw Error("Popup परवानगी द्या आणि पुन्हा प्रयत्न करा.");
+
+  const farmer=x.type==="farmer";
+  const front=makeFront(x,qr);
+  const back=farmer?makeBack(x):"";
+
+  w.document.open();
+  w.document.write(`<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<title>ID Card Print</title>
+<style>
+*{box-sizing:border-box}
+@page{size:A4 portrait;margin:0}
+html,body{margin:0;padding:0;width:210mm;height:297mm}
+body{font-family:Arial,sans-serif}
+.id-print-page{
+ width:210mm;
+ height:297mm;
+ display:flex;
+ flex-direction:row;
+ align-items:center;
+ justify-content:center;
+ gap:10mm;
+ page-break-after:avoid;
+ break-after:avoid;
+}
+.idcard{
+ width:85.6mm;
+ height:54mm;
+ border:1px solid #166534;
+ border-radius:3mm;
+ background:linear-gradient(135deg,#f0fdf4,#dcfce7);
+ color:#14532d;
+ padding:3mm;
+ position:relative;
+ overflow:hidden;
+}
+.id-head{display:flex;align-items:center;justify-content:center;gap:2mm;border-bottom:1px solid #86a98c;padding-bottom:1mm;text-align:center}
+.id-head img{width:10mm;height:10mm;object-fit:contain}
+.id-inst{font-size:9pt;font-weight:bold}
+.id-sub{font-size:6pt;margin-top:1mm}
+.id-title{text-align:center;font-size:7pt;font-weight:bold;margin-top:1mm}
+.id-body{display:flex;gap:2mm;padding-top:2mm;font-size:6.2pt}
+.id-photo{width:20mm;height:25mm;object-fit:cover;border:1px solid #166534;border-radius:1mm}
+.id-details{flex:1;min-width:0}
+.id-field{margin:1mm 0;overflow-wrap:anywhere}
+.id-qr{width:12mm;height:12mm;object-fit:contain;background:white;padding:.3mm;position:absolute;right:2mm;bottom:4mm}
+.id-tip{position:absolute;bottom:1mm;left:2mm;right:2mm;font-size:4.5pt;text-align:center;border-top:1px solid #86a98c;padding-top:.7mm}
+.id-back-title{text-align:center;font-size:9pt;font-weight:bold;border-bottom:1px solid #86a98c;padding-bottom:2mm}
+.id-back-info{font-size:7pt;line-height:1.6;margin-top:2mm}
+.id-land-table{width:100%;border-collapse:collapse;font-size:6.5pt;margin-top:2mm}
+.id-land-table th,.id-land-table td{border:1px solid #86a98c;padding:1.2mm;text-align:left;vertical-align:top}
+.id-back-extra{font-size:6pt;margin-top:2mm;overflow-wrap:anywhere}
+
+.farmer-card{
+ background:linear-gradient(145deg,#ffffff 0%,#f2fbef 48%,#e4f5dc 100%);
+ border:1px solid #8fc58b;
+ padding:0;
+ color:#214d2b;
+}
+.farmer-watermark{
+ position:absolute;
+ inset:18mm 0 7mm;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ pointer-events:none;
+ overflow:hidden;
+}
+.farmer-watermark img{
+ width:92%;
+ height:92%;
+ object-fit:contain;
+ opacity:.17;
+ filter:grayscale(100%);
+}
+.farmer-head{
+ height:15mm;
+ background:linear-gradient(100deg,#08752d,#159447,#08752d);
+ color:white;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:1.5mm 3mm;
+ border-bottom:1mm solid #b7e88b;
+ position:relative;
+ z-index:1;
+}
+.agri-mark{font-size:12pt;line-height:.8;text-align:center;font-weight:bold}
+.agri-mark small{font-size:5pt;line-height:1}
+.farmer-heading{font-size:17pt;font-weight:900;letter-spacing:.5mm;text-align:center}
+.back-heading{font-size:12pt}
+.farmer-mark{font-size:17pt}
+.farmer-content{
+ display:flex;
+ align-items:center;
+ gap:2mm;
+ padding:3mm 2.5mm 7mm;
+ position:relative;
+ z-index:1;
+}
+.farmer-photo{width:19mm;height:24mm}
+.farmer-details{flex:1;font-size:6.2pt;font-weight:600}
+.farmer-details .id-field{margin:1.6mm 0}
+.farmer-qr{
+ width:15mm;
+ text-align:center;
+ background:white;
+ padding:1mm;
+ border-radius:1mm;
+ font-size:5pt;
+ font-weight:bold;
+}
+.farmer-qr img{width:13mm;height:13mm;display:block}
+.farmer-notice{
+ position:absolute;
+ bottom:0;
+ left:0;
+ right:0;
+ background:#16813a;
+ color:white;
+ text-align:center;
+ font-size:5.3pt;
+ font-weight:bold;
+ padding:2mm 3mm;
+ z-index:2;
+}
+
+/* Print Back Side Compact */
+.farmer-back{position:relative}
+.farmer-back-content{
+ position:relative;
+ z-index:1;
+ padding:1.5mm 2mm;
+}
+.farmer-back .farmer-enroll-no{
+ display:flex;
+ align-items:center;
+ gap:1mm;
+ white-space:nowrap;
+ font-size:6pt!important;
+ font-weight:700!important;
+ margin-bottom:1mm;
+ line-height:1.1;
+}
+.farmer-back .farmer-enroll-no strong{
+ font-size:6.5pt;
+ font-weight:900;
+}
+.farmer-back .farmer-address{
+ font-size:6.5pt!important;
+ font-weight:700!important;
+ margin-bottom:1mm;
+ line-height:1.2;
+}
+.farmer-back .land-title{
+ text-align:center;
+ background:#ccebc9;
+ color:#064e24;
+ border:1.2px solid #26733c;
+ border-radius:1mm;
+ padding:1mm;
+ font-size:7.5pt;
+ font-weight:900;
+}
+.farmer-back .id-land-table{
+ width:100%;
+ table-layout:fixed;
+ border-collapse:collapse;
+ font-size:6.2pt;
+ font-weight:900;
+ margin-top:1mm;
+ color:#123d20;
+}
+.farmer-back .id-land-table th{
+ background:#ccebc9;
+ color:#064e24;
+ font-size:6.2pt;
+ font-weight:900;
+ border:1px solid #26733c;
+ padding:1mm .7mm;
+ text-align:center;
+}
+.farmer-back .id-land-table td{
+ background:#fff;
+ color:#123d20;
+ font-size:6.2pt;
+ font-weight:900;
+ border:1px solid #579365;
+ padding:1mm .7mm;
+ text-align:center;
+ overflow-wrap:anywhere;
+}
+.farmer-back .id-back-extra{
+ font-size:5.8pt;
+ margin-top:1mm;
+}
+.seva-print-name{
+ position:absolute;
+ right:2mm;
+ bottom:6mm;
+ font-size:5pt;
+ font-weight:bold;
+ color:#245b35;
+ z-index:5;
+}
+.back-notice{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:4.7pt;
+}
+.back-notice span{white-space:nowrap;font-size:5pt}
+@media screen{
+ body{background:#e2e8f0}
+ .id-print-page{margin:10px auto;background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="id-print-page">
+ ${front}
+ ${farmer?back:""}
+</div>
+<script>
+window.onload=()=>setTimeout(()=>window.print(),600)
+<\/script>
+</body>
+</html>`);
+  w.document.close();
+ }catch(e){
+  if(w)w.close();
+  alert(e.message);
+ }finally{
+  b.disabled=false;
+  b.textContent="Print / Save PDF";
+ }
+};
+
+/* English typing -> Marathi transliteration for Farmer ID text fields.
+   Only the current word is sent to Google Input Tools when Space is pressed.
+   Numeric fields (Aadhaar, mobile, ID, QR) are never sent. */
+const farmerMarathiFields=["idVillage","idName","idAddress","fOwner","fLandType","fExtra"];
+farmerMarathiFields.forEach(id=>{
+ const el=$(id);
+ if(el){
+  el.dataset.mrTranslit="1";
+  el.title="English मध्ये टाइप करा आणि Space दाबा – मराठी येईल";
+ }
+});
+async function convertLastWordToMarathi(el){
+ const caret=el.selectionStart??el.value.length;
+ const before=el.value.slice(0,caret);
+ const match=before.match(/([A-Za-z]+)$/);
+ if(!match)return;
+ const word=match[1];
+ try{
+  const url="https://inputtools.google.com/request?text="+encodeURIComponent(word)+"&itc=mr-t-i0-und&num=1&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage";
+  const response=await fetch(url);
+  if(!response.ok)return;
+  const data=await response.json();
+  const converted=data?.[1]?.[0]?.[1]?.[0];
+  if(data?.[0]!=="SUCCESS"||!converted||document.activeElement!==el)return;
+  const start=caret-word.length;
+  el.value=el.value.slice(0,start)+converted+el.value.slice(caret);
+  const next=start+converted.length+1;
+  el.setSelectionRange(next,next);
+  el.dispatchEvent(new Event("change",{bubbles:true}));
+ }catch(err){console.warn("Marathi typing service unavailable",err);}
+}
+farmerMarathiFields.forEach(id=>{
+ const el=$(id);
+ if(!el)return;
+ el.addEventListener("keydown",e=>{
+  if(e.key===" "&&el.dataset.mrTranslit==="1")
+   setTimeout(()=>convertLastWordToMarathi(el),0);
+ });
+});
+document.addEventListener("keydown",e=>{
+ const el=e.target;
+ if(el?.classList?.contains("land-village")&&e.key===" ")
+  setTimeout(()=>convertLastWordToMarathi(el),0);
+});
+$("idType").dispatchEvent(new Event("change"));
+
+/* Passport photo: local processing only, no photo upload */
+let ppImage=null, ppFocus={x:.5,y:.5}, ppVersion=0;
+let ppLayout="normal";
+$("ppCount").addEventListener("change",()=>{
+ ppLayout="normal";$("ppCountSix").value="";ppRender();
+});
+$("ppCountSix").addEventListener("change",()=>{
+ if(!$("ppCountSix").value){ppLayout="normal";ppRender();return;}
+ ppLayout="six";ppRender();
+});
+const ppCanvas=document.createElement("canvas");
+ppCanvas.width=413;ppCanvas.height=531;
+function ppRender(){
+ if(!ppImage)return;
+ const img=ppImage, ctx=ppCanvas.getContext("2d");
+ const ratio=35/45, zoom=Number($("ppZoom").value)/100;
+ let w=Math.min(img.naturalWidth,img.naturalHeight*ratio)/zoom, h=w/ratio;
+ let x=Math.max(0,Math.min(img.naturalWidth-w,ppFocus.x*img.naturalWidth-w/2));
+ let y=Math.max(0,Math.min(img.naturalHeight-h,ppFocus.y*img.naturalHeight-h/2+(Number($("ppY").value)-50)/100*h));
+ const mode=$("ppFilter").value;
+ ctx.fillStyle="#fff";ctx.fillRect(0,0,413,531);
+ ctx.filter=mode==="auto"?"brightness(1.06) contrast(1.04) saturate(1.02)":mode==="soft"?"brightness(1.03) contrast(0.98)":"none";
+ ctx.drawImage(img,x,y,w,h,0,0,413,531);ctx.filter="none";
+ const sheet=$("ppSheet");sheet.replaceChildren();
+ sheet.classList.toggle("pp-six",ppLayout==="six");
+ const count=Number(ppLayout==="six"?$("ppCountSix").value:$("ppCount").value)||5;
+ for(let i=0;i<count;i++){
+  const c=document.createElement("canvas");c.width=413;c.height=531;
+  c.getContext("2d").drawImage(ppCanvas,0,0);
+  if($("ppBorder").checked)c.style.border="0.2mm solid #777";
+  sheet.appendChild(c);
+ }
+ $("ppPrint").disabled=false;
+}
+$("ppFile").onchange=async()=>{
+ const file=$("ppFile").files[0], version=++ppVersion;
+ ppImage=null;$("ppSheet").replaceChildren();$("ppPrint").disabled=true;
+ if(!file)return;
+ const url=URL.createObjectURL(file);
+ try{
+  const img=new Image();img.src=url;await img.decode();
+  if(version!==ppVersion)return;
+  ppImage=img;ppFocus={x:.5,y:.5};$("ppY").value=50;$("ppZoom").value=100;
+  $("ppMsg").textContent="मध्यभागी क्रॉप. प्रिंटपूर्वी चेहरा तपासा.";
+  if("FaceDetector" in window){
+   try{
+    const faces=await new FaceDetector({fastMode:false,maxDetectedFaces:1}).detect(img);
+    if(version!==ppVersion)return;
+    if(faces.length){const b=faces[0].boundingBox;ppFocus={x:(b.x+b.width/2)/img.naturalWidth,y:(b.y+b.height*.65)/img.naturalHeight};$("ppMsg").textContent="चेहऱ्यानुसार क्रॉप केले. प्रिंटपूर्वी तपासा.";}
+   }catch(e){console.warn("Face detection unavailable",e)}
+  }
+  ppRender();
+ }catch(e){$("ppMsg").textContent="फोटो उघडता आला नाही."}
+ finally{URL.revokeObjectURL(url)}
+};
+["ppFilter","ppY","ppZoom","ppBorder"].forEach(id=>$(id).addEventListener("input",ppRender));
+$("ppReset").onclick=()=>{$("ppY").value=50;$("ppZoom").value=100;ppRender()};
+$("ppPrint").onclick=()=>{if(ppImage)window.print()};
+
+</script>
+</body>
+</html>
