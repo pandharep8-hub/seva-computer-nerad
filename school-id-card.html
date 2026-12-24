@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School ID Card Maker | Seva Computer Nerad</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;padding:18px;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#dbeafe,#e0e7ff);
+  color:#172554
+}
+.container{
+  max-width:1100px;margin:auto;
+  background:white;padding:20px;
+  border-radius:18px;
+  box-shadow:0 10px 30px #0002
+}
+h2{text-align:center;color:#123b78}
+h3{color:#17458a}
+.form{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:12px
+}
+label{font-weight:bold;font-size:14px}
+input,select,textarea{
+ width:100%;padding:10px;
+ border:1px solid #cbd5e1;
+ border-radius:8px;margin-top:5px
+}
+textarea{resize:vertical}
+button{
+ border:0;padding:12px 18px;
+ border-radius:9px;color:white;
+ background:#155eef;font-weight:bold;
+ cursor:pointer;margin:5px
+}
+button:hover{background:#123b78}
+.back{background:#475569}
+.green{background:#15803d}
+.actions{text-align:center;margin:18px 0}
+.preview{
+ display:flex;flex-wrap:wrap;
+ justify-content:center;gap:25px;
+ margin-top:25px
+}
+.card{
+ width:5.5cm;height:8.5cm;
+ border:2px solid #17458a;
+ border-radius:8px;
+ overflow:hidden;
+ position:relative;
+ background:#fff;
+ color:#102c52;
+ text-align:center;
+ box-shadow:0 5px 15px #0002
+}
+.card-header{
+ background:#17458a;color:white;
+ padding:7px 4px;
+ min-height:65px;
+ position:relative
+}
+.school-logo{
+ width:42px;height:42px;
+ object-fit:contain;
+ background:white;border-radius:50%;
+ position:absolute;top:7px
+}
+.logo-left{left:5px}
+.logo-center{
+ position:static;display:block;
+ margin:0 auto 3px
+}
+.school-name{
+ font-size:12px;font-weight:bold;
+ padding:0 5px
+}
+.sub{font-size:8px;margin-top:3px}
+.student-photo{
+ width:90px;height:100px;
+ object-fit:cover;
+ border:2px solid #17458a;
+ border-radius:5px;
+ margin:9px auto 4px;
+ display:block
+}
+.student-name{
+ font-size:14px;font-weight:bold;
+ color:#123b78;margin:4px
+}
+.details{
+ text-align:left;font-size:9px;
+ padding:4px 9px;line-height:1.65
+}
+.details b{color:#17458a}
+.watermark{
+ position:absolute;
+ width:100%;height:100%;
+ inset:0;display:flex;
+ align-items:center;justify-content:center;
+ pointer-events:none;opacity:.10;
+ z-index:0
+}
+.watermark img{
+ width:75%;height:75%;object-fit:contain
+}
+.watermark-text{
+ font-size:25px;font-weight:bold;
+ transform:rotate(-35deg);
+ color:#17458a
+}
+.card>*:not(.watermark){position:relative;z-index:1}
+.footer{
+ position:absolute;bottom:5px;
+ left:0;right:0;font-size:8px;
+ border-top:1px solid #17458a;
+ padding-top:4px
+}
+.back-title{
+ background:#17458a;color:white;
+ padding:12px 4px;font-weight:bold;
+ font-size:13px
+}
+.back-content{
+ text-align:left;padding:12px;
+ font-size:10px;line-height:1.9
+}
+.signature{
+ margin-top:22px;text-align:right;
+ font-size:9px
+}
+.note{
+ font-size:12px;color:#64748b;
+ text-align:center
+}
+@media print{
+ @page{size:A4;margin:10mm}
+ body{background:white;padding:0}
+ .container{box-shadow:none;padding:0}
+ .no-print{display:none!important}
+ .preview{
+  display:flex;flex-wrap:nowrap;
+  justify-content:center;gap:12mm;
+  margin:15mm auto
+ }
+ .card{box-shadow:none;flex-shrink:0}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="no-print">
+<h2>🏫 School ID Card Maker</h2>
+<p class="note">Seva Computer Nerad | School ID Card Design</p>
+
+<div class="actions">
+<button class="back" onclick="history.back()">← मागे जा</button>
+</div>
+
+<h3>शाळेची माहिती</h3>
+<div class="form">
+<div>
+<label>शाळेचे नाव</label>
+<input id="school" value="Z.P.U.P. SCHOOL, NERAD">
+</div>
+<div>
+<label>UDISE नंबर</label>
+<input id="udise" placeholder="UDISE Number">
+</div>
+<div>
+<label>शैक्षणिक सत्र</label>
+<input id="session" value="2026-2027">
+</div>
+<div>
+<label>शाळेचा पत्ता</label>
+<input id="schoolAddress" placeholder="गाव, तालुका, जिल्हा">
+</div>
+<div>
+<label>शाळेचा मोबाईल नंबर</label>
+<input id="schoolMobile" placeholder="मोबाईल नंबर">
+</div>
+<div>
+<label>शाळेचा Logo</label>
+<input type="file" id="logo" accept="image/*">
+</div>
+<div>
+<label>Logo ची जागा</label>
+<select id="logoPosition">
+<option value="left">डाव्या बाजूला</option>
+<option value="center">मध्यभागी</option>
+</select>
+</div>
+</div>
+
+<h3>विद्यार्थ्याची माहिती</h3>
+<div class="form">
+<div>
+<label>विद्यार्थ्याचे पूर्ण नाव</label>
+<input id="name" placeholder="विद्यार्थ्याचे नाव">
+</div>
+<div>
+<label>वर्ग</label>
+<input id="className" placeholder="उदा. 5 वी">
+</div>
+<div>
+<label>रोल नंबर</label>
+<input id="roll" placeholder="Roll Number">
+</div>
+<div>
+<label>जन्मतारीख</label>
+<input id="dob" type="date">
+</div>
+<div>
+<label>मोबाईल नंबर</label>
+<input id="mobile" placeholder="मोबाईल नंबर">
+</div>
+<div>
+<label>रक्तगट</label>
+<input id="blood" placeholder="उदा. B+">
+</div>
+<div>
+<label>विद्यार्थ्याचा पत्ता</label>
+<textarea id="address" placeholder="पूर्ण पत्ता"></textarea>
+</div>
+<div>
+<label>विद्यार्थ्याचा फोटो</label>
+<input type="file" id="photo" accept="image/*">
+</div>
+<div>
+<label>Watermark</label>
+<select id="watermarkType">
+<option value="photo">विद्यार्थ्याचा फोटो</option>
+<option value="text">विद्यार्थ्याचे नाव</option>
+<option value="none">Watermark नको</option>
+</select>
+</div>
+<div>
+<label>मुख्याध्यापकांचे नाव</label>
+<input id="headmaster" placeholder="मुख्याध्यापकांचे नाव">
+</div>
+</div>
+
+<div class="actions">
+<button onclick="updateCard()">कार्ड तयार करा</button>
+<button class="green" onclick="window.print()">PDF / Print सेव्ह करा</button>
+</div>
+</div>
+
+<h3 class="no-print" style="text-align:center">कार्ड Preview</h3>
+
+<div class="preview">
+
+<!-- FRONT SIDE -->
+<div class="card" id="front">
+<div class="watermark" id="frontWatermark"></div>
+<div class="card-header">
+<img class="school-logo logo-left" id="frontLogo" style="display:none">
+<div class="school-name" id="frontSchool">Z.P.U.P. SCHOOL, NERAD</div>
+<div class="sub" id="frontSession">Session: 2026-2027</div>
+<div class="sub" id="frontUdise">UDISE: -</div>
+</div>
+
+<img id="studentPhoto" class="student-photo" style="display:none">
+
+<div class="student-name" id="frontName">विद्यार्थ्याचे नाव</div>
+<div class="details">
+<div><b>वर्ग:</b> <span id="frontClass">-</span></div>
+<div><b>रोल नंबर:</b> <span id="frontRoll">-</span></div>
+<div><b>जन्मतारीख:</b> <span id="frontDob">-</span></div>
+<div><b>रक्तगट:</b> <span id="frontBlood">-</span></div>
+</div>
+<div class="footer">STUDENT IDENTITY CARD</div>
+</div>
+
+<!-- BACK SIDE -->
+<div class="card" id="back">
+<div class="watermark" id="backWatermark"></div>
+<div class="back-title">STUDENT INFORMATION</div>
+<div class="back-content">
+<div><b>School:</b> <span id="backSchool">-</span></div>
+<div><b>UDISE:</b> <span id="backUdise">-</span></div>
+<div><b>Student:</b> <span id="backName">-</span></div>
+<div><b>Class:</b> <span id="backClass">-</span></div>
+<div><b>Mobile:</b> <span id="backMobile">-</span></div>
+<div><b>Address:</b> <span id="backAddress">-</span></div>
+<div><b>School Contact:</b> <span id="backContact">-</span></div>
+
+<div class="signature">
+मुख्याध्यापकांची सही<br><br>
+<b id="backHeadmaster">________________</b>
+</div>
+</div>
+<div class="footer">IF FOUND, PLEASE RETURN TO SCHOOL</div>
+</div>
+
+</div>
+</div>
+
+<script>
+let logoData="",photoData="";
+
+function readImage(input,callback){
+ const file=input.files && input.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=e=>callback(e.target.result);
+ reader.readAsDataURL(file);
+}
+
+document.getElementById("logo").addEventListener("change",function(){
+ readImage(this,data=>{
+  logoData=data;
+  updateCard();
+ });
+});
+
+document.getElementById("photo").addEventListener("change",function(){
+ readImage(this,data=>{
+  photoData=data;
+  updateCard();
+ });
+});
+
+function val(id){
+ return document.getElementById(id).value.trim();
+}
+function put(id,value){
+ document.getElementById(id).textContent=value||"-";
+}
+
+function updateCard(){
+ const school=val("school");
+ const udise=val("udise");
+ const session=val("session");
+ const name=val("name");
+ const cls=val("className");
+ const roll=val("roll");
+ const dob=val("dob");
+ const mobile=val("mobile");
+ const blood=val("blood");
+ const address=val("address");
+ const contact=val("schoolMobile");
+ const headmaster=val("headmaster");
+
+ put("frontSchool",school);
+ put("frontSession","Session: "+(session||"-"));
+ put("frontUdise","UDISE: "+(udise||"-"));
+ put("frontName",name||"विद्यार्थ्याचे नाव");
+ put("frontClass",cls);
+ put("frontRoll",roll);
+ put("frontDob",dob);
+ put("frontBlood",blood);
+
+ put("backSchool",school);
+ put("backUdise",udise);
+ put("backName",name);
+ put("backClass",cls);
+ put("backMobile",mobile);
+ put("backAddress",address);
+ put("backContact",contact);
+ put("backHeadmaster",headmaster||"________________");
+
+ const logo=document.getElementById("frontLogo");
+ const position=val("logoPosition");
+
+ if(logoData){
+  logo.src=logoData;
+  logo.style.display="block";
+  logo.className="school-logo "+(position==="center"?"logo-center":"logo-left");
+ }else{
+  logo.style.display="none";
+ }
+
+ const studentPhoto=document.getElementById("studentPhoto");
+ if(photoData){
+  studentPhoto.src=photoData;
+  studentPhoto.style.display="block";
+ }else{
+  studentPhoto.style.display="none";
+ }
+
+ const type=val("watermarkType");
+ ["frontWatermark","backWatermark"].forEach(id=>{
+  const box=document.getElementById(id);
+  box.innerHTML="";
+  if(type==="photo" && photoData){
+   const img=document.createElement("img");
+   img.src=photoData;
+   box.appendChild(img);
+  }else if(type==="text" && name){
+   const div=document.createElement("div");
+   div.className="watermark-text";
+   div.textContent=name;
+   box.appendChild(div);
+  }
+ });
+}
+
+document.querySelectorAll("input,textarea,select").forEach(el=>{
+ el.addEventListener("input",updateCard);
+ el.addEventListener("change",updateCard);
+});
+updateCard();
+</script>
+</body>
+</html>
