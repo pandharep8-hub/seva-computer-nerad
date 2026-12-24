@@ -11,7 +11,7 @@ body{margin:0;font-family:Arial,sans-serif;background:#eef4ff;color:#172554}
 header{background:linear-gradient(120deg,#075985,#0e7490);color:white;text-align:center;padding:20px}
 header h2{margin:0 0 8px}
 .back-admin{display:inline-block;background:white;color:#075985;text-decoration:none;border-radius:9px;padding:10px 14px;font-weight:bold;margin-top:12px}
-.container{max-width:900px;margin:auto;padding:14px}
+.container{max-width:950px;margin:auto;padding:14px}
 .card,.doc{background:white;border-radius:12px;padding:15px;margin:12px 0;box-shadow:0 2px 10px #0001}
 .doc{background:#f8fbff;border:1px solid #dbeafe}
 .doc-head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -33,6 +33,7 @@ button:disabled{opacity:.5;cursor:wait}
 .blue{background:#2563eb}
 .orange{background:#c2410c}
 .purple{background:#6d28d9}
+.red{background:#b91c1c}
 .hint{font-size:13px;color:#475569}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row>*{flex:1;min-width:100px}
@@ -44,7 +45,10 @@ footer{text-align:center;color:#64748b;padding:15px}
 #status{white-space:pre-wrap;color:#075985;font-weight:bold}
 .auto-note{background:#eff6ff;border:1px solid #bfdbfe;padding:10px;border-radius:8px;font-size:13px}
 .convert-note{font-size:13px;color:#475569}
-.convert-preview{max-width:100%;max-height:220px}
+.doc-results{border-top:1px dashed #cbd5e1;margin-top:12px;padding-top:8px}
+.doc-results:empty{display:none}
+.result-title{font-weight:bold;overflow-wrap:anywhere}
+.result-size{font-size:12px;color:#475569;margin-top:4px}
 @media(max-width:550px){
 .doc-head{align-items:stretch}
 .doc-head label{min-width:100%}
@@ -72,9 +76,7 @@ Customer Document Folder Manager<br>
 </div>
 
 <div class="card">
-<h3>फाइल साइज व फॉरमॅट</h3>
-<p class="hint">प्रत्येक कागदपत्रासाठी PDF आणि JPG साइज स्वतंत्र निवडा.</p>
-
+<h3>फोटो सुधारणा</h3>
 <label class="check">
 <input type="checkbox" id="crop" checked>
 Automatic Crop (पांढऱ्या कडा कमी करा)
@@ -87,14 +89,13 @@ Automatic Crop (पांढऱ्या कडा कमी करा)
 <input type="checkbox" id="straighten" checked>
 तिरका फोटो सरळ करण्याचा प्रयत्न करा
 </label>
-
-<p class="auto-note">Auto Straighten लहान तिरकसपणा सुधारण्याचा प्रयत्न करते. प्रत्येक फोटोची दिशा तपासून घ्या.</p>
-<p class="hint">साइज ही कमाल मर्यादा आहे. कमी साइजमुळे स्पष्टता कमी होऊ शकते.</p>
+<p class="auto-note">Auto Straighten फोटोतील लहान तिरकसपणा सुधारण्याचा प्रयत्न करते. प्रत्येक फोटो तपासून घ्या.</p>
+<p class="hint">निवडलेली KB साइज ही कमाल मर्यादा आहे. कमी साइजमुळे स्पष्टता कमी होऊ शकते.</p>
 </div>
 
 <div class="card">
 <h3>स्वतंत्र कागदपत्रे</h3>
-<p class="hint">ज्या डॉक्युमेंटची गरज आहे, त्याच डॉक्युमेंटसमोर फोटो निवडा आणि तयार करा क्लिक करा. Front आणि Back क्रमाने निवडा.</p>
+<p class="hint">प्रत्येक कागदपत्रासाठी फोटो निवडा. PDF + JPG पर्याय निवडल्यास दोन्ही फाइल तयार होतील. Front आणि Back क्रमाने निवडा.</p>
 <div id="documents"></div>
 </div>
 
@@ -114,6 +115,7 @@ Automatic Crop (पांढऱ्या कडा कमी करा)
 <input id="wordFile" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
 <p class="convert-note">काही जटिल Word मांडणी किंवा फॉन्ट बदलू शकतात.</p>
 <button id="wordToPdfBtn" class="primary blue">Word → PDF तयार करा</button>
+<div id="wordResults"></div>
 </div>
 
 <div class="card">
@@ -124,11 +126,18 @@ Automatic Crop (पांढऱ्या कडा कमी करा)
 <p class="hint">प्रत्येक फोटो स्वतंत्र A4 पानावर येईल.</p>
 <div id="allPreview" class="thumbs"></div>
 <button id="merge" class="primary">All JPG → One PDF</button>
+<div id="mergeResults"></div>
+</div>
+
+<div class="card">
+<h3>ZIP Download</h3>
+<p class="hint">आतापर्यंत तयार केलेल्या PDF आणि JPG फाइल्स एकाच ZIP फोल्डरमध्ये डाउनलोड करा.</p>
+<button id="zipBtn" class="primary purple">सर्व तयार फाइल्स ZIP मध्ये डाउनलोड करा</button>
+<div id="zipStatus" class="hint"></div>
 </div>
 
 <div class="card">
 <div id="status" role="status"></div>
-<div id="results"></div>
 </div>
 
 </div>
@@ -139,6 +148,7 @@ Automatic Crop (पांढऱ्या कडा कमी करा)
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
 <script>
 const names=[
@@ -211,8 +221,7 @@ const scale=Math.min(1,maxW/canvas.width);
 const w=Math.max(1,Math.round(canvas.width*scale));
 const h=Math.max(1,Math.round(canvas.height*scale));
 const small=document.createElement('canvas');
-small.width=w;
-small.height=h;
+small.width=w;small.height=h;
 const sx=small.getContext('2d',{willReadFrequently:true});
 sx.drawImage(canvas,0,0,w,h);
 const data=sx.getImageData(0,0,w,h).data;
@@ -246,8 +255,7 @@ const out=document.createElement('canvas');
 out.width=Math.ceil(Math.abs(w*Math.cos(rad))+Math.abs(h*Math.sin(rad)));
 out.height=Math.ceil(Math.abs(h*Math.cos(rad))+Math.abs(w*Math.sin(rad)));
 const x=out.getContext('2d');
-x.fillStyle='white';
-x.fillRect(0,0,out.width,out.height);
+x.fillStyle='white';x.fillRect(0,0,out.width,out.height);
 x.translate(out.width/2,out.height/2);
 x.rotate(rad);
 x.drawImage(source,-w/2,-h/2);
@@ -347,19 +355,18 @@ for(let i=0;i<a.length;i++)b[i]=a.charCodeAt(i);
 resolve(new Blob([b],{type:'image/jpeg'}));
 });
 
-async function makePDF(cs,onePage,max){
+/* प्रत्येक फोटो PDF मध्ये स्वतंत्र A4 पानावर */
+async function makePDF(cs,max){
 if(!window.jspdf)throw Error('PDF library लोड झाली नाही.');
 for(const scale of [1,.8,.65,.5,.38,.28,.18,.1]){
 for(const q of [.9,.75,.6,.45,.3,.18]){
 const pdf=new window.jspdf.jsPDF('p','mm','a4',true);
 for(let i=0;i<cs.length;i++){
-if(i>0&&!onePage)pdf.addPage();
+if(i>0)pdf.addPage();
 const c=cs[i],data=jpeg(c,scale,q);
-const boxH=onePage?281/cs.length:281;
-const ratio=Math.min(194/c.width,(boxH-4)/c.height);
+const ratio=Math.min(194/c.width,281/c.height);
 const w=c.width*ratio,h=c.height*ratio;
-const y=8+(onePage?i*boxH:0)+(boxH-h)/2;
-pdf.addImage(data,'JPEG',(210-w)/2,y,w,h,undefined,'FAST');
+pdf.addImage(data,'JPEG',(210-w)/2,(297-h)/2,w,h,undefined,'FAST');
 }
 const blob=pdf.output('blob');
 if(blob.size<=max)return blob;
@@ -432,13 +439,20 @@ window.open('https://wa.me/91'+mobile+'?text='+encodeURIComponent(message),'_bla
 alert('फाईल डाउनलोड झाली आहे. WhatsApp मध्ये Attach करून Send करा.');
 }
 
-function addResult(blob,filename){
+/* प्रत्येक तयार फाइलची स्वतंत्र बटणे */
+function addResult(blob,filename,area){
 saved.push({blob,filename});
 const d=document.createElement('div');
 d.className='result';
-const t=document.createElement('strong');
-t.textContent=filename+' — '+(blob.size/1024).toFixed(1)+' KB';
-d.append(t);
+
+const title=document.createElement('div');
+title.className='result-title';
+title.textContent=filename;
+
+const size=document.createElement('div');
+size.className='result-size';
+size.textContent='फाइल साइज: '+(blob.size/1024).toFixed(1)+' KB';
+
 const r=document.createElement('div');
 r.className='row';
 
@@ -463,8 +477,9 @@ const w=document.createElement('button');
 w.className='green';w.textContent='WhatsApp';
 w.onclick=()=>share(blob,filename).catch(e=>alert(e.message));
 
-r.append(b,p,v,w);d.append(r);
-$('results').prepend(d);
+r.append(b,p,v,w);
+d.append(title,size,r);
+area.prepend(d);
 }
 
 const rows=[];
@@ -472,6 +487,7 @@ const rows=[];
 names.forEach((n,i)=>{
 const d=document.createElement('div');
 d.className='doc';
+
 const head=document.createElement('div');
 head.className='doc-head';
 
@@ -485,55 +501,80 @@ fmt.setAttribute('aria-label',n+' फॉरमॅट');
 fmt.innerHTML='<option value="both">PDF + JPG</option><option value="pdf">फक्त PDF</option><option value="jpg">फक्त JPG</option>';
 head.append(fmt);
 
-const pdfBtn=document.createElement('button');
-pdfBtn.type='button';
-pdfBtn.className='blue';
-pdfBtn.textContent='तयार करा';
-head.append(pdfBtn);
+const createBtn=document.createElement('button');
+createBtn.type='button';
+createBtn.className='blue';
+createBtn.textContent='तयार करा';
+head.append(createBtn);
 d.append(head);
 
 const sizes=document.createElement('div');
 sizes.className='size-controls';
+
 const pdfWrap=document.createElement('label');
-pdfWrap.textContent='PDF Save Size';
+pdfWrap.textContent='PDF कमाल साइज';
 const pdfSize=document.createElement('select');
-fillSizeSelect(pdfSize);pdfWrap.append(pdfSize);
+fillSizeSelect(pdfSize);
+pdfWrap.append(pdfSize);
+
 const jpgWrap=document.createElement('label');
-jpgWrap.textContent='JPG Save Size';
+jpgWrap.textContent='JPG कमाल साइज';
 const jpgSize=document.createElement('select');
-fillSizeSelect(jpgSize);jpgWrap.append(jpgSize);
-sizes.append(pdfWrap,jpgWrap);d.append(sizes);
+fillSizeSelect(jpgSize);
+jpgWrap.append(jpgSize);
+
+sizes.append(pdfWrap,jpgWrap);
+d.append(sizes);
 
 let custom=null;
 if(n==='Other Card'){
 custom=document.createElement('input');
-custom.type='text';custom.placeholder='कार्डचे नाव';
+custom.type='text';
+custom.placeholder='कार्डचे नाव';
 d.append(custom);
 }
 
 const f=document.createElement('input');
-f.type='file';f.accept='image/jpeg,image/png,image/webp';f.multiple=true;
-f.setAttribute('aria-label',n);d.append(f);
+f.type='file';
+f.accept='image/jpeg,image/png,image/webp';
+f.multiple=true;
+f.setAttribute('aria-label',n);
+d.append(f);
 
 const h=document.createElement('div');
 h.className='hint';
-h.textContent=dual.has(n)?'Front आणि Back क्रमाने निवडा (जास्तीत जास्त 2 फोटो)':'कागदपत्राचे फोटो निवडा';
+h.textContent=dual.has(n)
+?'Front आणि Back क्रमाने निवडा (जास्तीत जास्त 2 फोटो). दोन्ही एकाच PDF मध्ये स्वतंत्र पानांवर येतील.'
+:'कागदपत्राचा फोटो निवडा (एक फोटो).';
 d.append(h);
 
-const p=document.createElement('div');
-p.className='thumbs';d.append(p);
-f.onchange=()=>preview(f,p);
+const thumbs=document.createElement('div');
+thumbs.className='thumbs';
+d.append(thumbs);
 
-pdfBtn.onclick=async()=>{
+const output=document.createElement('div');
+output.className='doc-results';
+d.append(output);
+
+f.onchange=()=>preview(f,thumbs);
+
+createBtn.onclick=async()=>{
 if(busy)return;
 try{
 const customerName=customer();
 if(!f.files.length)throw Error(n+' साठी फोटो निवडा.');
-if(f.files.length>2)throw Error('प्रत्येक कागदपत्रासाठी जास्तीत जास्त 2 फोटो निवडा.');
+
+if(dual.has(n)){
+if(f.files.length>2)throw Error('Front आणि Back असे जास्तीत जास्त 2 फोटो निवडा.');
+}else if(f.files.length>1){
+throw Error('या कागदपत्रासाठी एकच फोटो निवडा.');
+}
+
 const docName=custom?custom.value.trim():n;
 if(!docName)throw Error('कार्डचे नाव लिहा.');
 
-busy=true;pdfBtn.disabled=true;
+busy=true;
+createBtn.disabled=true;
 $('status').textContent=docName+' तयार होत आहे...';
 
 const canvases=[];
@@ -543,46 +584,59 @@ const base=safe(customerName)+'_'+safe(docName);
 const format=fmt.value;
 
 if(format==='pdf'||format==='both'){
-const blob=await makePDF(canvases,dual.has(n),limit(pdfSize.value));
-addResult(blob,base+'.pdf');
+$('status').textContent=docName+' PDF तयार होत आहे...';
+const blob=await makePDF(canvases,limit(pdfSize.value));
+addResult(blob,base+'.pdf',output);
 }
 if(format==='jpg'||format==='both'){
+$('status').textContent=docName+' JPG तयार होत आहे...';
 const blob=await makeJPG(canvases,limit(jpgSize.value));
-addResult(blob,base+'.jpg');
+addResult(blob,base+'.jpg',output);
 }
-$('status').textContent=docName+' तयार झाले. Save / Print / Preview / WhatsApp निवडा.';
+
+$('status').textContent=docName+' तयार झाले. प्रत्येक फाइलची बटणे खाली दिली आहेत.';
 }catch(e){
 $('status').textContent=e.message||'फाइल तयार करता आली नाही.';
 }finally{
-busy=false;pdfBtn.disabled=false;
+busy=false;
+createBtn.disabled=false;
 }
 };
+
 $('documents').append(d);
-rows.push({n,f,custom,fmt,pdfSize,jpgSize,pdfBtn});
+rows.push({n,f,custom,fmt,pdfSize,jpgSize,createBtn});
 });
 
+/* All JPG preview */
 $('allFiles').onchange=()=>preview($('allFiles'),$('allPreview'));
 
+/* JPG to one PDF */
 async function makeMerged(){
 if(busy)return;
 try{
 customer();
 const files=[...$('allFiles').files];
 if(!files.length)throw Error('किमान एक फोटो निवडा.');
-busy=true;$('merge').disabled=true;
+
+busy=true;
+$('merge').disabled=true;
 $('status').textContent='PDF तयार होत आहे...';
+
 const cs=[];
 for(const f of files)cs.push(await read(f));
-const blob=await makePDF(cs,false,limit($('mergeSize').value));
-addResult(blob,'All_JPG_One_PDF.pdf');
-$('status').textContent='PDF तयार झाला. Save / Print / WhatsApp निवडा.';
+
+const blob=await makePDF(cs,limit($('mergeSize').value));
+addResult(blob,'All_JPG_One_PDF.pdf',$('mergeResults'));
+$('status').textContent='PDF तयार झाला.';
 }catch(e){
 $('status').textContent=e.message;
 }finally{
-busy=false;$('merge').disabled=false;
+busy=false;
+$('merge').disabled=false;
 }
 }
 
+/* PDF page to JPG */
 function canvasJpegBlob(canvas,maxBytes){
 return new Promise(async(resolve,reject)=>{
 for(const scale of [1,.85,.7,.55,.4,.3,.2,.12]){
@@ -605,11 +659,15 @@ const file=$('pdfToJpgFile').files[0];
 try{
 if(!file)throw Error('PDF फाइल निवडा.');
 if(!window.pdfjsLib)throw Error('PDF converter library लोड झाली नाही.');
-btn.disabled=true;$('status').textContent='PDF पानांचे JPG तयार होत आहेत...';
+
+btn.disabled=true;
+$('status').textContent='PDF पानांचे JPG तयार होत आहेत...';
+
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
 const max=limit($('pdfJpgSize').value);
 const base=safe(file.name.replace(/\.pdf$/i,''));
+
 for(let i=1;i<=doc.numPages;i++){
 $('status').textContent='पान '+i+' / '+doc.numPages+' तयार होत आहे...';
 const page=await doc.getPage(i);
@@ -619,37 +677,81 @@ canvas.width=Math.ceil(viewport.width);
 canvas.height=Math.ceil(viewport.height);
 await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
 const blob=await canvasJpegBlob(canvas,max);
-addResult(blob,base+'_Page_'+i+'.jpg');
+addResult(blob,base+'_Page_'+i+'.jpg',$('pdfJpgResults'));
 }
 $('status').textContent='PDF → JPG पूर्ण झाले.';
 }catch(e){
 $('status').textContent=e.message||'PDF रूपांतर करता आले नाही.';
-}finally{btn.disabled=false;}
+}finally{
+btn.disabled=false;
+}
 };
 
+/* Word DOCX to PDF */
 $('wordToPdfBtn').onclick=async()=>{
 const btn=$('wordToPdfBtn');
 const file=$('wordFile').files[0];
+let wrap=null;
 try{
 if(!file)throw Error('Word DOCX फाइल निवडा.');
 if(!window.mammoth||!window.jspdf)throw Error('Word/PDF library लोड झाली नाही.');
-btn.disabled=true;$('status').textContent='Word फाइल PDF मध्ये बदलत आहे...';
+
+btn.disabled=true;
+$('status').textContent='Word फाइल PDF मध्ये बदलत आहे...';
+
 const ab=await file.arrayBuffer();
 const converted=await mammoth.convertToHtml({arrayBuffer:ab});
-const wrap=document.createElement('div');
-wrap.style.cssText='width:180mm;padding:8mm;background:#fff;color:#111;font-family:Arial,sans-serif;font-size:11pt;line-height:1.45';
+
+wrap=document.createElement('div');
+wrap.style.cssText='position:absolute;left:-10000px;top:0;width:680px;padding:25px;background:#fff;color:#111;font-family:Arial,sans-serif;font-size:14px;line-height:1.45';
 wrap.innerHTML=converted.value||'<p>फाइलमध्ये वाचण्यायोग्य मजकूर नाही.</p>';
+document.body.append(wrap);
+
 const pdf=new window.jspdf.jsPDF('p','mm','a4');
-await pdf.html(wrap,{x:12,y:12,width:186,windowWidth:720,autoPaging:'text',html2canvas:{scale:1,useCORS:true}});
-addResult(pdf.output('blob'),safe(file.name.replace(/\.docx$/i,''))+'.pdf');
+await pdf.html(wrap,{
+x:12,y:12,width:186,windowWidth:730,
+autoPaging:'text',
+html2canvas:{scale:1,useCORS:true}
+});
+
+addResult(pdf.output('blob'),safe(file.name.replace(/\.docx$/i,''))+'.pdf',$('wordResults'));
 $('status').textContent='Word → PDF तयार झाले.';
 }catch(e){
 $('status').textContent=e.message||'Word रूपांतर करता आले नाही.';
-}finally{btn.disabled=false;}
+}finally{
+if(wrap)wrap.remove();
+btn.disabled=false;
+}
+};
+
+/* ZIP: तयार झालेल्या सर्व फाइल्स */
+$('zipBtn').onclick=async()=>{
+const btn=$('zipBtn');
+try{
+if(!saved.length)throw Error('आधी किमान एक PDF किंवा JPG तयार करा.');
+if(!window.JSZip)throw Error('ZIP library लोड झाली नाही.');
+
+btn.disabled=true;
+$('zipStatus').textContent='ZIP तयार होत आहे...';
+
+const zip=new JSZip();
+const folder=zip.folder(safe($('customerName').value||'Customer')+'_Documents');
+
+saved.forEach((item,index)=>{
+folder.file(item.filename,item.blob);
+});
+
+const blob=await zip.generateAsync({type:'blob'});
+download(blob,safe($('customerName').value||'Customer')+'_Documents.zip');
+$('zipStatus').textContent='ZIP फाइल डाउनलोड झाली.';
+}catch(e){
+$('zipStatus').textContent=e.message;
+}finally{
+btn.disabled=false;
+}
 };
 
 $('merge').onclick=makeMerged;
-
 </script>
 </body>
 </html>
