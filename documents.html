@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seva Computer Nerad | Document Manager</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eef4ff;color:#172554}
+header{background:linear-gradient(120deg,#075985,#0e7490);color:white;text-align:center;padding:20px}
+header h2{margin:0 0 8px}.back-admin{display:inline-block;background:white;color:#075985;text-decoration:none;border-radius:9px;padding:10px 14px;font-weight:bold;margin-top:12px}
+.container{max-width:950px;margin:auto;padding:14px}.card,.doc{background:white;border-radius:12px;padding:15px;margin:12px 0;box-shadow:0 2px 10px #0001}
+.doc{background:#f8fbff;border:1px solid #bfdbfe}h3{color:#075985;margin-top:0}
+label{display:block;font-weight:bold;margin:8px 0}input,select,button{font:inherit}
+input[type=text],input[type=tel],select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin:4px 0 10px}
+input[type=file]{max-width:100%;margin:8px 0}button{border:0;border-radius:8px;padding:10px 12px;background:#075985;color:white;cursor:pointer;font-weight:bold}
+button:disabled{opacity:.45;cursor:wait}.primary{width:100%}.green{background:#15803d}.blue{background:#2563eb}.orange{background:#c2410c}.purple{background:#6d28d9}
+.hint{font-size:13px;color:#475569}.doc-title{font-size:17px;font-weight:bold;color:#075985}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0 4px}.size-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.size-controls label{font-size:13px}.check{font-weight:normal}.preview{max-width:125px;max-height:110px;object-fit:contain;border:1px solid #cbd5e1;border-radius:6px}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}.status{font-size:13px;color:#15803d;font-weight:bold;margin-top:8px}.error{color:#b91c1c}
+.auto-note{background:#eff6ff;padding:10px;border-radius:8px;font-size:13px;line-height:1.6}.side-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;padding:10px;margin:10px 0}
+.side-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.side-grid>div{background:white;border:1px solid #cbd5e1;border-radius:8px;padding:8px}
+.side-grid label{font-size:14px}footer{text-align:center;color:#64748b;padding:15px}
+@media(max-width:550px){.actions{grid-template-columns:1fr 1fr}.size-controls,.side-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h2>सेवा कॉम्प्युटर नेरड</h2>Customer Document Folder Manager<br><a class="back-admin" href="./admin.html">← Admin Dashboard</a></header>
+<div class="container">
+<div class="card"><h3>ग्राहक माहिती</h3><label>ग्राहकाचे पूर्ण नाव</label><input id="customerName" type="text" placeholder="ग्राहकाचे नाव"><label>मोबाईल नंबर</label><input id="mobile" type="tel" maxlength="10" placeholder="10 अंकी नंबर"></div>
+<div class="card"><h3>Automatic Page Crop आणि फोटो सुधारणा</h3>
+<label class="check"><input type="checkbox" id="crop" checked> Automatic Crop</label>
+<label class="check"><input type="checkbox" id="clean" checked> काळसरपणा व सावली कमी करून स्वच्छ करा</label>
+<label class="check"><input type="checkbox" id="straighten" checked> तिरका फोटो सरळ करण्याचा प्रयत्न करा</label>
+<p class="auto-note">अपलोड केल्यानंतर पेजच्या कडा शोधून Crop, तिरके पान सरळ, सावली व काळसरपणा कमी आणि मजकूर अधिक स्पष्ट करण्याचा प्रयत्न होईल. मूळ अपलोड केलेला फोटो बदलला जात नाही. Crop अचूक होईलच याची हमी नाही; म्हणून प्रत्येक तयार फोटो तपासा.</p></div>
+<div class="card"><h3>स्वतंत्र कागदपत्रे</h3><p class="hint">कार्डसाठी Single Side किंवा Both Side निवडा. Front आणि Back फोटो स्वतंत्रपणे अपलोड करा.</p><div id="documents"></div></div>
+<div class="card"><h3>PDF → JPG</h3><input type="file" id="pdfFile" accept=".pdf"><label>JPG कमाल साइज</label><select id="pdfJpgSize"></select><button class="primary blue" id="pdfToJpg">PDF → JPG तयार करा</button><div id="pdfResults"></div></div>
+<div class="card"><h3>Word → PDF</h3><input type="file" id="wordFile" accept=".docx"><button class="primary blue" id="wordToPdf">Word → PDF तयार करा</button><p class="hint">जटिल Word मांडणी किंवा फॉन्ट बदलू शकतात.</p><div id="wordResults"></div></div>
+<div class="card"><h3>All JPG → One PDF</h3><input type="file" id="allFiles" accept="image/jpeg,image/png,image/webp" multiple><div id="allPreview" class="thumbs"></div><label>PDF कमाल साइज</label><select id="mergeSize"></select><button class="primary" id="merge">सर्व फोटो एक PDF करा</button><div id="mergeResults"></div></div>
+<div class="card"><h3>ZIP Download</h3><button class="primary purple" id="zipBtn">सर्व तयार फाइल्स ZIP मध्ये डाउनलोड करा</button><div id="zipStatus" class="status"></div></div>
+<div class="card"><div id="status" class="status" role="status"></div></div></div>
+<footer>© Seva Computer Nerad | Digital Services</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+<script async src="https://docs.opencv.org/4.x/opencv.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const names=['Domicile Certificate','Caste Certificate','SSC Marksheet','HSC Marksheet','Non Criminal Certificate','Non Creamy Layer','Aadhaar Card','Voting Card','Ration Card','Final Marksheet','Diploma Marksheet','ITI Marksheet','DOB Certificate','Income Certificate','TC','BA Marksheet','BSc Marksheet','BCom Marksheet','MA Marksheet','BPL Card','Bonafide College Certificate','PAN Card','Bank Passbook','e-Shram Card','Ayushman Card','Farmer ID','Other Card'];
+const dual=new Set(['Aadhaar Card','Voting Card','Ration Card','BPL Card','PAN Card','Bank Passbook','e-Shram Card','Ayushman Card','Farmer ID','Other Card']);
+const CARD_W=85.6,CARD_H=54,CARD_GAP=2,CARD_DPI=300,A4_W=210,A4_H=297,RATION_MARGIN=8,RATION_GAP=5;
+const sizes=[['75 KB',75],['100 KB',100],['150 KB',150],['200 KB',200],['300 KB',300],['500 KB',500],['750 KB',750],['1 MB',1024],['1.5 MB',1536],['2 MB',2048]];
+const saved=new Map(),rows=[];
+function fillSize(sel){sizes.forEach(([label,value])=>{const o=document.createElement('option');o.value=value;o.textContent=label;o.selected=value===500;sel.append(o);});}
+fillSize($('pdfJpgSize'));fillSize($('mergeSize'));
+function safe(s){return String(s||'Customer').trim().replace(/[^\p{L}\p{M}\p{N}_-]+/gu,'_').replace(/^_+|_+$/g,'')||'Customer'}
+function customer(){return $('customerName').value.trim()||'Customer'}
+function status(msg,error=false){$('status').textContent=msg;$('status').className='status'+(error?' error':'')}
+function preview(files,area){area.replaceChildren();for(const f of files){const im=new Image();im.className='preview';im.alt=f.name;const url=URL.createObjectURL(f);im.onload=im.onerror=()=>URL.revokeObjectURL(url);im.src=url;area.append(im)}}
+function cleanDocument(canvas){
+ const w=canvas.width,h=canvas.height,ctx=canvas.getContext('2d',{willReadFrequently:true}),src=ctx.getImageData(0,0,w,h).data;
+ const small=document.createElement('canvas');small.width=Math.max(1,Math.round(w/24));small.height=Math.max(1,Math.round(h/24));small.getContext('2d').drawImage(canvas,0,0,small.width,small.height);
+ const light=document.createElement('canvas');light.width=w;light.height=h;const lx=light.getContext('2d',{willReadFrequently:true});lx.filter='blur(18px)';lx.drawImage(small,0,0,w,h);lx.filter='none';const bg=lx.getImageData(0,0,w,h).data;
+ const out=ctx.createImageData(w,h),dst=out.data;
+ for(let i=0;i<src.length;i+=4){const original=(src[i]+src[i+1]+src[i+2])/3,illum=(bg[i]+bg[i+1]+bg[i+2])/3,gain=Math.min(1.42,235/Math.max(105,illum));let r=128+(src[i]*gain-128)*1.12,g=128+(src[i+1]*gain-128)*1.12,b=128+(src[i+2]*gain-128)*1.12;
+ if(original>165&&original>illum-24){const z=Math.min(.82,(original-165)/100);r+=(255-r)*z;g+=(255-g)*z;b+=(255-b)*z}
+ dst[i]=Math.max(0,Math.min(255,r));dst[i+1]=Math.max(0,Math.min(255,g));dst[i+2]=Math.max(0,Math.min(255,b));dst[i+3]=src[i+3]}
+ const result=document.createElement('canvas');result.width=w;result.height=h;result.getContext('2d').putImageData(out,0,0);return result;
+}
+function straighten(c){
+ const sm=document.createElement('canvas'),scale=Math.min(1,280/c.width);sm.width=Math.max(1,Math.round(c.width*scale));sm.height=Math.max(1,Math.round(c.height*scale));const x=sm.getContext('2d',{willReadFrequently:true});x.drawImage(c,0,0,sm.width,sm.height);
+ const w=sm.width,h=sm.height,d=x.getImageData(0,0,w,h).data;let best=0,bs=-Infinity;
+ for(let a=-5;a<=5;a+=.5){const rad=a*Math.PI/180,bins=new Float64Array(h*2+10);for(let y=0;y<h;y+=2)for(let xx=0;xx<w;xx+=2){const k=(y*w+xx)*4;if((d[k]+d[k+1]+d[k+2])/3<150){const yy=Math.round((y-h/2)*Math.cos(rad)+(xx-w/2)*Math.sin(rad)+h);if(yy>=0&&yy<bins.length)bins[yy]++}}
+ let score=0;for(const v of bins)score+=v*v;if(score>bs){bs=score;best=a}}
+ if(Math.abs(best)<.4)return c;const rad=best*Math.PI/180,out=document.createElement('canvas');out.width=Math.ceil(Math.abs(c.width*Math.cos(rad))+Math.abs(c.height*Math.sin(rad)));out.height=Math.ceil(Math.abs(c.height*Math.cos(rad))+Math.abs(c.width*Math.sin(rad)));const ctx=out.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,out.width,out.height);ctx.translate(out.width/2,out.height/2);ctx.rotate(rad);ctx.drawImage(c,-c.width/2,-c.height/2);return out;
+}
+async function waitForOpenCV(timeout=25000){const start=Date.now();while(Date.now()-start<timeout){if(window.cv&&cv.Mat&&cv.getPerspectiveTransform)return true;await new Promise(r=>setTimeout(r,150))}return false}
+async function autoCrop(c){
+ if(!await waitForOpenCV())return c;let mats=[];
+ try{
+ const src=cv.imread(c);mats.push(src);const small=new cv.Mat();mats.push(small);const scale=Math.min(1,1200/Math.max(c.width,c.height));
+ if(scale<1)cv.resize(src,small,new cv.Size(Math.round(src.cols*scale),Math.round(src.rows*scale)));else src.copyTo(small);
+ const gray=new cv.Mat(),blur=new cv.Mat(),edges=new cv.Mat();mats.push(gray,blur,edges);cv.cvtColor(small,gray,cv.COLOR_RGBA2GRAY);cv.GaussianBlur(gray,blur,new cv.Size(5,5),0);cv.Canny(blur,edges,45,140);
+ const kernel=cv.Mat.ones(3,3,cv.CV_8U);mats.push(kernel);cv.dilate(edges,edges,kernel);
+ const contours=new cv.MatVector(),hierarchy=new cv.Mat();mats.push(contours,hierarchy);cv.findContours(edges,contours,hierarchy,cv.RETR_LIST,cv.CHAIN_APPROX_SIMPLE);
+ let best=null,bestArea=0;const imageArea=small.cols*small.rows;
+ for(let i=0;i<contours.size();i++){const co=contours.get(i),per=cv.arcLength(co,true),approx=new cv.Mat();mats.push(approx);cv.approxPolyDP(co,approx,.02*per,true);const area=Math.abs(cv.contourArea(co));if(approx.rows===4&&area>imageArea*.18&&area>bestArea&&cv.isContourConvex(approx)){best=[];for(let j=0;j<4;j++)best.push({x:approx.intAt(j,0),y:approx.intAt(j,1)});bestArea=area}}
+ if(!best)return c;const sum=p=>p.x+p.y,diff=p=>p.x-p.y,tl=best.reduce((a,b)=>sum(a)<sum(b)?a:b),br=best.reduce((a,b)=>sum(a)>sum(b)?a:b),tr=best.reduce((a,b)=>diff(a)>diff(b)?a:b),bl=best.reduce((a,b)=>diff(a)<diff(b)?a:b),factor=c.width/small.cols,pts=[tl,tr,br,bl].map(p=>({x:p.x*factor,y:p.y*factor})),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),w=Math.round(Math.max(dist(pts[0],pts[1]),dist(pts[3],pts[2]))),h=Math.round(Math.max(dist(pts[0],pts[3]),dist(pts[1],pts[2])));
+ if(w<250||h<250)return c;const sp=cv.matFromArray(4,1,cv.CV_32FC2,pts.flatMap(p=>[p.x,p.y])),dp=cv.matFromArray(4,1,cv.CV_32FC2,[0,0,w-1,0,w-1,h-1,0,h-1]),M=cv.getPerspectiveTransform(sp,dp),warped=new cv.Mat();mats.push(sp,dp,M,warped);cv.warpPerspective(src,warped,M,new cv.Size(w,h),cv.INTER_CUBIC,cv.BORDER_CONSTANT,new cv.Scalar(255,255,255,255));const out=document.createElement('canvas');cv.imshow(out,warped);return out;
+ }catch(e){console.warn('Auto crop:',e);return c}finally{mats.forEach(m=>{try{m.delete()}catch(_){}})}
+}
+async function readImage(file,isCard=false,isRation=false){
+ if(!file||!file.type.startsWith('image/'))throw Error('फोटो निवडा.');if(file.size>15*1024*1024)throw Error('फोटो 15 MB पेक्षा लहान हवा.');
+ const url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();const scale=Math.min(1,2000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));const x=c.getContext('2d');x.fillStyle='white';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);let result=c;
+ if($('straighten').checked)result=straighten(result);if($('crop').checked)result=await autoCrop(result);
+ // कागदपत्र व रेशन कार्ड स्वच्छ करा. इतर ओळखपत्रांचे मूळ रंग जतन करा.
+ if($('clean').checked&&(!isCard||isRation))result=cleanDocument(result);
+ return result;
+ }finally{URL.revokeObjectURL(url)}
+}
+function jpgData(c,scale,q){const o=document.createElement('canvas');o.width=Math.max(1,Math.round(c.width*scale));o.height=Math.max(1,Math.round(c.height*scale));const x=o.getContext('2d');x.fillStyle='white';x.fillRect(0,0,o.width,o.height);x.drawImage(c,0,0,o.width,o.height);return o.toDataURL('image/jpeg',q)}
+function dataBlob(data){const bin=atob(data.split(',')[1]),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new Blob([bytes],{type:'image/jpeg'})}
+async function makePDF(canvases,max){if(!window.jspdf)throw Error('PDF library लोड झाली नाही.');for(const scale of [1,.85,.7,.55,.4,.3,.2,.12])for(const q of [.9,.8,.65,.5,.35,.2]){const pdf=new jspdf.jsPDF('p','mm','a4',true);for(let i=0;i<canvases.length;i++){if(i)pdf.addPage();const c=canvases[i],data=jpgData(c,scale,q),r=Math.min(194/c.width,281/c.height),w=c.width*r,h=c.height*r;pdf.addImage(data,'JPEG',(210-w)/2,(297-h)/2,w,h,undefined,'FAST')}const blob=pdf.output('blob');if(blob.size<=max)return blob}throw Error('PDF साठी जास्त KB साइज निवडा.')}
+function drawContain(ctx,c,x,y,w,h){const r=Math.min(w/c.width,h/c.height),dw=c.width*r,dh=c.height*r;ctx.drawImage(c,x+(w-dw)/2,y+(h-dh)/2,dw,dh)}
+function drawCard(ctx,c,x,y,w,h){ctx.fillStyle='white';ctx.fillRect(x,y,w,h);drawContain(ctx,c,x,y,w,h)}
+async function makeCardPDF(canvases,max,isRation){if(!window.jspdf)throw Error('PDF library लोड झाली नाही.');const landscape=!!isRation;for(const scale of [1,.85,.7,.55,.4,.3,.2,.12])for(const q of [.9,.8,.65,.5,.35,.2]){
+ const pdf=new jspdf.jsPDF({orientation:landscape?'landscape':'portrait',unit:'mm',format:'a4',compress:true});
+ canvases.forEach((c,i)=>{const data=jpgData(c,scale,q);if(isRation){const half=(297-2*RATION_MARGIN-RATION_GAP)/2,usable=210-2*RATION_MARGIN,x=RATION_MARGIN+i*(half+RATION_GAP),r=Math.min(half/c.width,usable/c.height),w=c.width*r,h=c.height*r;pdf.addImage(data,'JPEG',x+(half-w)/2,RATION_MARGIN+(usable-h)/2,w,h,undefined,'FAST')}else{const x=8+i*(CARD_W+CARD_GAP);pdf.addImage(data,'JPEG',x,8,CARD_W,CARD_H,undefined,'FAST')}});
+ const blob=pdf.output('blob');if(blob.size<=max)return blob}throw Error('कार्ड PDF साठी जास्त KB साइज निवडा.')}
+async function makeCardJPG(canvases,max,isRation){const px=CARD_DPI/25.4,land=!!isRation,c=document.createElement('canvas');c.width=Math.round((land?297:210)*px);c.height=Math.round((land?210:297)*px);const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);
+ if(land){const margin=RATION_MARGIN*px,gap=RATION_GAP*px,half=(297-2*RATION_MARGIN-RATION_GAP)/2*px,usable=(210-2*RATION_MARGIN)*px;canvases.forEach((im,i)=>drawContain(ctx,im,margin+i*(half+gap),margin,half,usable))}
+ else canvases.forEach((im,i)=>drawCard(ctx,im,(8+i*(CARD_W+CARD_GAP))*px,8*px,CARD_W*px,CARD_H*px));
+ for(const scale of [1,.85,.7,.55,.4,.3,.2,.12])for(const q of [.9,.8,.65,.5,.35,.2]){const blob=dataBlob(jpgData(c,scale,q));if(blob.size<=max)return blob}throw Error('कार्ड JPG साठी जास्त KB साइज निवडा.')}
+async function makeJPG(canvases,max){let c=document.createElement('canvas');if(canvases.length===1){c.width=canvases[0].width;c.height=canvases[0].height;c.getContext('2d').drawImage(canvases[0],0,0)}else{c.width=1400;c.height=2000;const x=c.getContext('2d');x.fillStyle='white';x.fillRect(0,0,c.width,c.height);const bh=c.height/canvases.length;canvases.forEach((im,i)=>drawContain(x,im,0,i*bh,c.width,bh))}for(const scale of [1,.85,.7,.55,.4,.3,.2,.12])for(const q of [.9,.8,.65,.5,.35,.2]){const blob=dataBlob(jpgData(c,scale,q));if(blob.size<=max)return blob}throw Error('JPG साठी जास्त KB साइज निवडा.')}
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+function printFile(blob){const url=URL.createObjectURL(blob),win=window.open('','_blank');if(!win){URL.revokeObjectURL(url);alert('Pop-up परवानगी द्या.');return}if(blob.type==='application/pdf'){win.document.write('<html><head><title>Print</title><style>@page{margin:0}html,body{margin:0;padding:0;width:100%;height:100%}iframe{width:100%;height:100%;border:0}</style></head><body><iframe src="'+url+'"></iframe></body></html>');win.document.close();win.onload=()=>{win.focus();win.print()}}else{win.document.write('<html><head><title>Print</title><style>@page{margin:0}body{margin:0}</style></head><body><img style="max-width:100%;height:auto" src="'+url+'"></body></html>');win.document.close();win.onload=()=>{win.focus();win.print()}}setTimeout(()=>URL.revokeObjectURL(url),300000)}
+async function shareFile(blob,name){const mobile=$('mobile').value.trim();if(!/^\d{10}$/.test(mobile))throw Error('ग्राहकाचा 10 अंकी मोबाईल नंबर लिहा.');const file=new File([blob],name,{type:blob.type}),message='नमस्कार '+customer()+', तुमचे '+name+' कागदपत्र पाठवत आहे.';if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name,text:message});return}catch(e){if(e.name==='AbortError')return}}download(blob,name);window.open('https://wa.me/91'+mobile+'?text='+encodeURIComponent(message),'_blank');alert('फाइल डाउनलोड केली आहे. WhatsApp मध्ये Attach करा.')}
+function button(text,cls,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.className=cls;b.onclick=async()=>{try{await fn()}catch(e){alert(e.message)}};return b}
+function addResult(blob,name,area){saved.set(name,blob);const box=document.createElement('div');box.className='doc';const title=document.createElement('div');title.className='doc-title';title.textContent=name;const size=document.createElement('div');size.className='hint';size.textContent=(blob.size/1024).toFixed(1)+' KB';const actions=document.createElement('div');actions.className='actions';actions.append(button('Print','orange',()=>printFile(blob)),button('Save','blue',()=>download(blob,name)),button('WhatsApp','green',()=>shareFile(blob,name)));box.append(title,size,actions);area.append(box)}
+names.forEach((name,index)=>{
+ const box=document.createElement('div');box.className='doc';const title=document.createElement('div');title.className='doc-title';title.textContent=(index+1)+'. '+name;box.append(title);const isCard=dual.has(name),isRation=name==='Ration Card';
+ const sizeBox=document.createElement('div');sizeBox.className='size-controls';const pLabel=document.createElement('label');pLabel.textContent='PDF साइज';const pSize=document.createElement('select');fillSize(pSize);pLabel.append(pSize);const jLabel=document.createElement('label');jLabel.textContent='JPG साइज';const jSize=document.createElement('select');fillSize(jSize);jLabel.append(jSize);sizeBox.append(pLabel,jLabel);box.append(sizeBox);
+ let custom=null;if(name==='Other Card'){custom=document.createElement('input');custom.type='text';custom.placeholder='कागदपत्राचे नाव';box.append(custom)}
+ let mode=null,frontFile=null,backFile=null,normalFile=null,backWrap=null;
+ if(isCard){const sideBox=document.createElement('div');sideBox.className='side-box';const modeLabel=document.createElement('label');modeLabel.textContent='कार्ड प्रिंट पर्याय';mode=document.createElement('select');mode.innerHTML='<option value="single">Single Side – एक बाजू</option><option value="both">Both Side – Front + Back</option>';modeLabel.append(mode);sideBox.append(modeLabel);const grid=document.createElement('div');grid.className='side-grid';const fw=document.createElement('div'),fl=document.createElement('label');fl.textContent='Front Side – पुढील बाजू';frontFile=document.createElement('input');frontFile.type='file';frontFile.accept='image/jpeg,image/png,image/webp';fl.append(frontFile);fw.append(fl);backWrap=document.createElement('div');const bl=document.createElement('label');bl.textContent='Back Side – मागील बाजू';backFile=document.createElement('input');backFile.type='file';backFile.accept='image/jpeg,image/png,image/webp';bl.append(backFile);backWrap.append(bl);grid.append(fw,backWrap);sideBox.append(grid);const hint=document.createElement('div');hint.className='hint';hint.textContent=isRation?'रेशन कार्ड: A4 Landscape वर Front डावीकडे व Back उजवीकडे.':'A4 Portrait पानाच्या वरच्या बाजूला मूळ कार्ड आकारात Front आणि Back.';sideBox.append(hint);box.append(sideBox)}
+ else{normalFile=document.createElement('input');normalFile.type='file';normalFile.accept='image/jpeg,image/png,image/webp';box.append(normalFile);const hint=document.createElement('div');hint.className='hint';hint.textContent='एक फोटो निवडा.';box.append(hint)}
+ const thumbs=document.createElement('div');thumbs.className='thumbs';box.append(thumbs);const msg=document.createElement('div');msg.className='status';box.append(msg);const actions=document.createElement('div');actions.className='actions';let pdfBlob=null,jpgBlob=null,version=0,base='';
+ function clear(){pdfBlob=null;jpgBlob=null;actions.querySelectorAll('button').forEach(b=>b.disabled=true)}
+ function getFiles(){if(isCard){if(mode.value==='single')return frontFile.files[0]?[{file:frontFile.files[0],card:true}]:[];return frontFile.files[0]&&backFile.files[0]?[{file:frontFile.files[0],card:true},{file:backFile.files[0],card:true}]:[]}return normalFile.files[0]?[{file:normalFile.files[0],card:false}]:[]}
+ async function generate(){const v=++version;clear();const selected=getFiles();if(!selected.length){msg.textContent=isCard?(mode.value==='both'?'Front आणि Back दोन्ही फोटो निवडा.':'Front फोटो निवडा.'):'';return}try{const docName=custom?custom.value.trim():name;if(!docName)throw Error('कागदपत्राचे नाव लिहा.');base=safe(customer())+'_'+safe(docName);msg.textContent='फोटो Crop आणि स्वच्छ होत आहे...';msg.className='status';const cs=[];for(const item of selected)cs.push(await readImage(item.file,item.card,isRation));if(v!==version)return;let pdf,jpg;if(isCard){pdf=await makeCardPDF(cs,Number(pSize.value)*1024,isRation);jpg=await makeCardJPG(cs,Number(jSize.value)*1024,isRation)}else{pdf=await makePDF(cs,Number(pSize.value)*1024);jpg=await makeJPG(cs,Number(jSize.value)*1024)}if(v!==version)return;pdfBlob=pdf;jpgBlob=jpg;saved.set(base+'.pdf',pdf);saved.set(base+'.jpg',jpg);actions.querySelectorAll('button').forEach(b=>b.disabled=false);msg.textContent=isRation?'रेशन कार्ड तयार: A4 Landscape, Front + Back एकाच पानावर.':isCard?'कार्ड तयार: A4 Portrait च्या वर मूळ कार्ड आकारात.':'कागदपत्र तयार झाले.';msg.textContent+=' PDF '+(pdf.size/1024).toFixed(1)+' KB | JPG '+(jpg.size/1024).toFixed(1)+' KB';}catch(e){if(v!==version)return;msg.textContent=e.message;msg.className='status error'}}
+ actions.append(button('Print','orange',()=>{if(pdfBlob)printFile(pdfBlob)}),button('Save PDF','blue',()=>{if(pdfBlob)download(pdfBlob,base+'.pdf')}),button('Save JPG','purple',()=>{if(jpgBlob)download(jpgBlob,base+'.jpg')}),button('WhatsApp','green',()=>{if(pdfBlob)return shareFile(pdfBlob,base+'.pdf')}));box.append(actions);clear();
+ if(isCard){backWrap.style.display='none';mode.onchange=()=>{backWrap.style.display=mode.value==='both'?'block':'none';preview([frontFile.files[0],...(mode.value==='both'&&backFile.files[0]?[backFile.files[0]]:[])].filter(Boolean),thumbs);generate()};frontFile.onchange=()=>{preview([frontFile.files[0],...(mode.value==='both'&&backFile.files[0]?[backFile.files[0]]:[])].filter(Boolean),thumbs);generate()};backFile.onchange=()=>{preview([frontFile.files[0],backFile.files[0]].filter(Boolean),thumbs);generate()}}
+ else normalFile.onchange=()=>{preview(normalFile.files,thumbs);generate()};
+ pSize.onchange=generate;jSize.onchange=generate;if(custom)custom.onchange=generate;$('documents').append(box);rows.push({generate,hasFiles:()=>getFiles().length>0});
+});
+$('customerName').addEventListener('change',()=>rows.forEach(r=>{if(r.hasFiles())r.generate()}));
+$('allFiles').onchange=()=>preview($('allFiles').files,$('allPreview'));
+$('merge').onclick=async()=>{const btn=$('merge');try{const files=[...$('allFiles').files];if(!files.length)throw Error('फोटो निवडा.');btn.disabled=true;status('PDF तयार होत आहे...');const cs=[];for(const f of files)cs.push(await readImage(f));const blob=await makePDF(cs,Number($('mergeSize').value)*1024);$('mergeResults').replaceChildren();addResult(blob,safe(customer())+'_All_Documents.pdf',$('mergeResults'));status('PDF तयार झाला.')}catch(e){status(e.message,true)}finally{btn.disabled=false}};
+$('pdfToJpg').onclick=async()=>{const btn=$('pdfToJpg');try{const file=$('pdfFile').files[0];if(!file)throw Error('PDF निवडा.');if(!window.pdfjsLib)throw Error('PDF library लोड झाली नाही.');btn.disabled=true;pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;$('pdfResults').replaceChildren();for(let i=1;i<=doc.numPages;i++){status('पान '+i+' तयार होत आहे...');const page=await doc.getPage(i),viewport=page.getViewport({scale:1.8}),c=document.createElement('canvas');c.width=Math.ceil(viewport.width);c.height=Math.ceil(viewport.height);await page.render({canvasContext:c.getContext('2d'),viewport}).promise;const blob=await makeJPG([c],Number($('pdfJpgSize').value)*1024);addResult(blob,safe(file.name.replace(/\.pdf$/i,''))+'_Page_'+i+'.jpg',$('pdfResults'))}status('PDF → JPG पूर्ण झाले.')}catch(e){status(e.message,true)}finally{btn.disabled=false}};
+$('wordToPdf').onclick=async()=>{const btn=$('wordToPdf');let wrap=null;try{const file=$('wordFile').files[0];if(!file)throw Error('Word DOCX फाइल निवडा.');if(!window.mammoth||!window.jspdf)throw Error('Word/PDF library लोड झाली नाही.');btn.disabled=true;status('Word → PDF तयार होत आहे...');const converted=await mammoth.convertToHtml({arrayBuffer:await file.arrayBuffer()});wrap=document.createElement('div');wrap.style.cssText='position:absolute;left:-10000px;top:0;width:700px;padding:25px;background:white;color:black;font-family:Arial';wrap.innerHTML=converted.value||'<p>Document रिकामे आहे.</p>';document.body.append(wrap);const pdf=new jspdf.jsPDF('p','mm','a4');await pdf.html(wrap,{x:12,y:12,width:186,windowWidth:700,autoPaging:'text',html2canvas:{scale:1,useCORS:true}});$('wordResults').replaceChildren();addResult(pdf.output('blob'),safe(file.name.replace(/\.docx$/i,''))+'.pdf',$('wordResults'));status('Word → PDF तयार झाला.')}catch(e){status(e.message,true)}finally{if(wrap)wrap.remove();btn.disabled=false}};
+$('zipBtn').onclick=async()=>{const btn=$('zipBtn');try{if(!saved.size)throw Error('आधी कागदपत्र तयार करा.');if(!window.JSZip)throw Error('ZIP library लोड झाली नाही.');btn.disabled=true;$('zipStatus').textContent='ZIP तयार होत आहे...';const zip=new JSZip(),folder=zip.folder(safe(customer())+'_Documents');for(const [name,blob] of saved)folder.file(name,blob);const blob=await zip.generateAsync({type:'blob'});download(blob,safe(customer())+'_Documents.zip');$('zipStatus').textContent='ZIP तयार झाली.'}catch(e){$('zipStatus').textContent=e.message}finally{btn.disabled=false}};
+</script>
+</body>
+</html>
