@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#075985">
+<title>Seva Computer Nerad | Admin</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#eef4ff;
+color:#172554;
+}
+header{
+background:linear-gradient(135deg,#071b42,#075985,#2563eb);
+color:white;
+padding:22px;
+text-align:center;
+box-shadow:0 6px 18px #0f172a44;
+}
+header h1{margin:5px 0}
+main{max-width:1150px;margin:auto;padding:14px}
+.card{
+background:white;
+border-radius:16px;
+padding:16px;
+margin:12px 0;
+box-shadow:0 5px 0 #cbd5e1,0 10px 20px #0f172a18;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:12px;
+}
+h2{font-size:21px;margin:5px 0 16px}
+input,select,textarea,button{
+font:inherit;
+width:100%;
+padding:11px;
+border-radius:9px;
+border:1px solid #cbd5e1;
+margin:5px 0;
+}
+textarea{min-height:85px}
+label{display:block;font-size:14px;font-weight:bold;margin-top:8px}
+button{
+border:0;
+background:linear-gradient(145deg,#2584c6,#075985);
+color:white;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 4px 0 #063970;
+}
+button:hover{filter:brightness(1.08)}
+button:active{transform:translateY(2px);box-shadow:none}
+button:disabled{opacity:.55;cursor:not-allowed}
+.secondary{background:#475569;box-shadow:0 4px 0 #1e293b}
+.success{background:#15803d;box-shadow:0 4px 0 #14532d}
+.danger{background:#b91c1c;box-shadow:0 4px 0 #7f1d1d}
+.hidden{display:none!important}
+.tabs{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+gap:12px;
+}
+.tabs button{min-height:55px}
+.item{
+border:1px solid #dbeafe;
+border-radius:12px;
+padding:12px;
+margin:12px 0;
+overflow-wrap:anywhere;
+background:#f8fbff;
+}
+.small{font-size:13px;color:#475569}
+.stats{font-size:23px;font-weight:bold;color:#075985}
+.badge{
+display:inline-block;
+padding:5px 9px;
+border-radius:20px;
+font-size:12px;
+margin:3px;
+}
+.green{background:#dcfce7;color:#166534}
+.orange{background:#ffedd5;color:#9a3412}
+.red{background:#fee2e2;color:#991b1b}
+.actions{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(100px,1fr));
+gap:7px;
+margin-top:10px;
+}
+.back-admin-btn{width:auto;display:block;margin:0 0 16px auto}
+hr{border:0;border-top:1px solid #cbd5e1;margin:18px 0}
+.id-preview-wrap{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+margin-top:20px;
+}
+.idcard{
+width:430px;
+height:271px;
+max-width:100%;
+border:1px solid #4b8b50;
+border-radius:10px;
+overflow:hidden;
+background:linear-gradient(135deg,#fff,#e4f5dc);
+color:#14532d;
+position:relative;
+}
+.farmer-head{
+height:60px;
+background:linear-gradient(100deg,#08752d,#159447);
+color:white;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:8px 12px;
+}
+.farmer-heading{font-size:24px;font-weight:900;text-align:center}
+.farmer-content{
+display:flex;
+gap:10px;
+align-items:center;
+padding:12px;
+position:relative;
+z-index:1;
+}
+.farmer-photo{
+width:76px;
+height:95px;
+object-fit:cover;
+border:1px solid #166534;
+}
+.farmer-details{flex:1;font-size:11px;font-weight:bold}
+.id-field{margin:5px 0;overflow-wrap:anywhere}
+.farmer-qr{
+width:64px;
+background:white;
+padding:3px;
+text-align:center;
+font-size:9px;
+}
+.farmer-qr img{width:100%}
+.farmer-notice{
+position:absolute;
+bottom:0;
+left:0;
+right:0;
+background:#16813a;
+color:white;
+font-size:9px;
+text-align:center;
+padding:7px;
+}
+.farmer-watermark{
+position:absolute;
+inset:65px 0 30px;
+display:flex;
+align-items:center;
+justify-content:center;
+pointer-events:none;
+}
+.farmer-watermark img{
+width:85%;
+height:85%;
+object-fit:contain;
+opacity:.14;
+}
+.farmer-back-content{
+padding:8px 12px;
+position:relative;
+z-index:1;
+font-size:11px;
+}
+.land-title{
+text-align:center;
+background:#ccebc9;
+padding:5px;
+font-weight:bold;
+margin:6px 0;
+}
+.land-table{width:100%;border-collapse:collapse;font-size:10px}
+.land-table td,.land-table th{
+border:1px solid #579365;
+padding:4px;
+text-align:center;
+}
+.land-table th{background:#ccebc9}
+#ppSheet{
+display:grid;
+grid-template-columns:repeat(5,35mm);
+gap:2mm;
+padding:10mm;
+background:white;
+width:210mm;
+min-height:297mm;
+margin:auto;
+}
+#ppSheet canvas{width:35mm;height:45mm}
+#ppSheet.six{grid-template-columns:repeat(6,30mm)}
+#ppSheet.six canvas{width:30mm;height:38.57mm}
+@media print{
+@page{size:A4 portrait;margin:10mm}
+header,.no-print,button,.tabs{display:none!important}
+body{background:white}
+.card{box-shadow:none}
+body:has(#passport:not(.hidden)) #app>*:not(#passport){display:none!important}
+body:has(#passport:not(.hidden)) #passport>*:not(.sheet-wrap){display:none!important}
+#ppSheet{padding:0;width:190mm;min-height:0}
+}
+</style>
+</head>
+
+<body>
+<header>
+<h1>सेवा कॉम्प्युटर नेरड</h1>
+<div>Digital Services | Admin Dashboard</div>
+</header>
+
+<main>
+
+<section id="loginBox" class="card">
+<h2>Admin Login</h2>
+<input id="email" type="email" placeholder="Admin Email">
+<input id="password" type="password" placeholder="Password">
+<button id="loginBtn">Login</button>
+<button id="resetBtn" class="secondary">Password Reset</button>
+<p id="loginMsg"></p>
+</section>
+
+<section id="app" class="hidden">
+
+<div id="dashboard" class="card">
+<h2>Admin Dashboard</h2>
+<div class="grid">
+<div class="item">
+एकूण ग्राहक
+<div id="statCustomers" class="stats">0</div>
+</div>
+<div class="item">
+एकूण जमा
+<div id="statPaid" class="stats">₹0</div>
+</div>
+<div class="item">
+एकूण बाकी
+<div id="statDue" class="stats">₹0</div>
+</div>
+<div class="item">
+एकूण खर्च
+<div id="statExpense" class="stats">₹0</div>
+</div>
+<div class="item">
+जमा - खर्च
+<div id="statBalance" class="stats">₹0</div>
+</div>
+</div>
+<button id="logoutBtn" class="danger">Logout</button>
+</div>
+
+<div id="menu" class="card tabs no-print">
+<button data-tab="customers">👤 ग्राहक नोंदणी</button>
+<button data-tab="customerFolder">📁 ग्राहक लिस्ट</button>
+<button data-tab="applications">📝 अर्ज टायपिंग</button>
+<button data-tab="marriages">💍 विवाह नोंदणी</button>
+<button data-tab="resume">📄 Resume</button>
+<button data-tab="payments">💰 पेमेंट</button>
+<button data-tab="expenses">💸 खर्च</button>
+<button data-tab="reports">📊 रिपोर्ट</button>
+<button data-tab="passport">📷 Passport Photo Maker</button>
+<button data-tab="idcards">🌾 Farmer ID Card Maker</button>
+<button id="schoolBtn">🏫 School ID Card Maker</button>
+<button id="openDocuments" class="success">📂 Document Manager</button>
+<button id="openPrintService" class="success">🖨️ QR Print Service</button>
+</div>
+
+<!-- CUSTOMER -->
+
+<section id="customers" class="tab card hidden">
+<h2>ग्राहक नोंदणी</h2>
+<input id="cId" type="hidden">
+
+<div class="grid">
+<div>
+<label>ग्राहकाचे नाव</label>
+<input id="cName" placeholder="पूर्ण नाव">
+</div>
+<div>
+<label>मोबाईल नंबर</label>
+<input id="cMobile" type="tel" maxlength="10">
+</div>
+<div>
+<label>गाव</label>
+<select id="cVillage">
+<option>नेरड</option>
+<option>पुराड</option>
+<option>इतर गाव</option>
+</select>
+</div>
+<div>
+<label>पत्ता</label>
+<input id="cAddress">
+</div>
+<div>
+<label>काम / सेवा</label>
+<input id="cWork" placeholder="PAN Card">
+</div>
+<div>
+<label>कामाची स्थिती</label>
+<select id="cWorkStatus">
+<option value="pending">काम बाकी</option>
+<option value="completed">काम पूर्ण</option>
+</select>
+</div>
+<div>
+<label>एकूण रक्कम</label>
+<input id="cAmount" type="number" min="0">
+</div>
+<div>
+<label>जमा रक्कम</label>
+<input id="cPaid" type="number" min="0">
+</div>
+<div>
+<label>पेमेंट पद्धत</label>
+<select id="cPayMethod">
+<option value="">निवडा</option>
+<option value="Cash">Cash</option>
+<option value="Online">Online / UPI</option>
+<option value="Bank">Bank</option>
+</select>
+</div>
+<div>
+<label>घरपोच सेवा</label>
+<select id="cHomeDelivery">
+<option value="no">नाही</option>
+<option value="yes">होय</option>
+</select>
+</div>
+<div>
+<label>घरपोच चार्ज</label>
+<input id="cDeliveryCharge" type="number" min="0">
+</div>
+<div>
+<label>WhatsApp परवानगी</label>
+<select id="cConsent">
+<option value="yes">परवानगी आहे</option>
+<option value="no">परवानगी नाही</option>
+</select>
+</div>
+</div>
+
+<button id="saveCustomer" class="success">ग्राहक सेव्ह करा</button>
+<button id="cancelCustomerEdit" class="secondary">नवीन नोंद</button>
+<p id="customerMsg" class="small"></p>
+</section>
+
+<!-- CUSTOMER FOLDER -->
+
+<section id="customerFolder" class="tab card hidden">
+<h2>📁 ग्राहक लिस्ट</h2>
+<input id="customerSearch" placeholder="नाव किंवा मोबाईल शोधा">
+<div id="customerList"></div>
+</section>
+
+<section id="customerDetails" class="tab card hidden">
+<h2>ग्राहकाची संपूर्ण माहिती</h2>
+<div id="customerDetailContent"></div>
+<button id="backCustomerList" class="secondary">
+← ग्राहक लिस्ट
+</button>
+</section>
+
+<!-- APPLICATION -->
+
+<section id="applications" class="tab card hidden">
+<h2>अर्ज टायपिंग</h2>
+<input id="aId" type="hidden">
+
+<div class="grid">
+<div>
+<label>अर्जाचा प्रकार</label>
+<select id="aType">
+<option>शासकीय कार्यालय अर्ज</option>
+<option>नोकरी अर्ज</option>
+<option>शाळा / कॉलेज अर्ज</option>
+<option>बँक अर्ज</option>
+<option>तक्रार अर्ज</option>
+<option>रजा अर्ज</option>
+<option>नाव / पत्ता दुरुस्ती अर्ज</option>
+<option>इतर अर्ज</option>
+</select>
+</div>
+<div>
+<label>अर्जदाराचे नाव</label>
+<input id="aName">
+</div>
+<div>
+<label>दिनांक</label>
+<input id="aDate" type="date">
+</div>
+</div>
+
+<label>प्रति</label>
+<input id="aTo">
+<label>विषय</label>
+<input id="aSubject">
+<label>अर्जाचा मजकूर</label>
+<textarea id="aBody" rows="10"></textarea>
+<label>जोडपत्रे</label>
+<textarea id="aNotes"></textarea>
+
+<button id="saveApplication">अर्ज सेव्ह करा</button>
+<button id="printApplication" class="secondary">Print / PDF</button>
+<button id="newApplication" class="secondary">नवीन अर्ज</button>
+<div id="applicationList"></div>
+</section>
+
+<!-- MARRIAGE -->
+
+<section id="marriages" class="tab card hidden">
+<h2>विवाह नोंदणी</h2>
+<input id="mId" type="hidden">
+
+<div class="grid">
+<div><label>वराचे नाव</label><input id="mGroom"></div>
+<div><label>वधूचे नाव</label><input id="mBride"></div>
+<div><label>विवाह दिनांक</label><input id="mDate" type="date"></div>
+<div><label>विवाह स्थळ</label><input id="mPlace"></div>
+<div><label>वराचा मोबाईल</label><input id="mGroomMobile" maxlength="10"></div>
+<div><label>वधूचा मोबाईल</label><input id="mBrideMobile" maxlength="10"></div>
+</div>
+
+<label>कागदपत्रे व इतर माहिती</label>
+<textarea id="mDocs"></textarea>
+
+<button id="saveMarriage">विवाह नोंद सेव्ह करा</button>
+<button id="printMarriage" class="secondary">Print / PDF</button>
+<button id="newMarriage" class="secondary">नवीन नोंद</button>
+<div id="marriageList"></div>
+</section>
+
+<!-- RESUME -->
+
+<section id="resume" class="tab card hidden">
+<h2>Resume Maker</h2>
+<input id="rId" type="hidden">
+
+<div class="grid">
+<div><label>पूर्ण नाव</label><input id="rName"></div>
+<div><label>मोबाईल</label><input id="rMobile"></div>
+<div><label>Email</label><input id="rEmail" type="email"></div>
+<div>
+<label>डिझाइन</label>
+<select id="rDesign">
+<option>Professional Blue</option>
+<option>Modern</option>
+<option>Classic</option>
+<option>Simple</option>
+</select>
+</div>
+</div>
+
+<label>पत्ता</label><textarea id="rAddress"></textarea>
+<label>शिक्षण</label><textarea id="rEducation"></textarea>
+<label>अनुभव</label><textarea id="rExperience"></textarea>
+<label>कौशल्ये</label><textarea id="rSkills"></textarea>
+
+<button id="saveResume">Resume सेव्ह करा</button>
+<button id="clearResume" class="secondary">नवीन Resume</button>
+<div id="resumeList"></div>
+</section>
+
+<!-- PAYMENT -->
+
+<section id="payments" class="tab card hidden">
+<h2>पेमेंट नोंदणी</h2>
+
+<div class="grid">
+<div>
+<label>ग्राहक निवडा</label>
+<select id="pCustomer"></select>
+</div>
+<div>
+<label>जमा रक्कम</label>
+<input id="pAmount" type="number" min="1">
+</div>
+<div>
+<label>पेमेंट पद्धत</label>
+<select id="pMethod">
+<option>Cash</option>
+<option>Online</option>
+<option>UPI</option>
+<option>Bank</option>
+</select>
+</div>
+<div>
+<label>दिनांक</label>
+<input id="pDate" type="date">
+</div>
+<div>
+<label>तपशील</label>
+<input id="pNote" placeholder="UTR / टीप">
+</div>
+</div>
+
+<button id="savePayment" class="success">पेमेंट सेव्ह करा</button>
+<div id="paymentList"></div>
+</section>
+
+<!-- EXPENSE -->
+
+<section id="expenses" class="tab card hidden">
+<h2>खर्च नोंदणी</h2>
+<input id="eId" type="hidden">
+
+<div class="grid">
+<div><label>खर्चाचे कारण</label><input id="eTitle"></div>
+<div><label>रक्कम</label><input id="eAmount" type="number" min="1"></div>
+<div><label>दिनांक</label><input id="eDate" type="date"></div>
+</div>
+
+<button id="saveExpense">खर्च सेव्ह करा</button>
+<button id="clearExpense" class="secondary">नवीन खर्च</button>
+<div id="expenseList"></div>
+</section>
+
+<!-- REPORT -->
+
+<section id="reports" class="tab card hidden">
+<h2>📊 Monthly Report</h2>
+
+<label>महिना निवडा</label>
+<input id="reportMonth" type="month">
+
+<button id="filterReport">रिपोर्ट दाखवा</button>
+<button id="exportCsv" class="secondary">CSV Export</button>
+<div id="reportContent"></div>
+<button id="printReport">Report Print / PDF</button>
+</section>
+
+<!-- PASSPORT PHOTO -->
+
+<section id="passport" class="tab card hidden">
+<h2>📷 Passport Photo Maker</h2>
+
+<label>फोटो अपलोड</label>
+<input type="file" id="ppFile" accept="image/*">
+
+<div class="grid">
+<div>
+<label>फोटो संख्या</label>
+<select id="ppCount">
+<option>5</option>
+<option>10</option>
+<option>15</option>
+<option>20</option>
+<option>25</option>
+</select>
+</div>
+<div>
+<label>6 फोटो एका ओळीत</label>
+<select id="ppCountSix">
+<option value="">निवडा</option>
+<option>6</option>
+<option>12</option>
+<option>18</option>
+<option>24</option>
+<option>30</option>
+</select>
+</div>
+<div>
+<label>फिल्टर</label>
+<select id="ppFilter">
+<option value="auto">Auto Clean</option>
+<option value="soft">Soft</option>
+<option value="original">Original</option>
+</select>
+</div>
+<div>
+<label>क्रॉप वर / खाली</label>
+<input id="ppY" type="range" min="0" max="100" value="50">
+</div>
+<div>
+<label>Zoom</label>
+<input id="ppZoom" type="range" min="100" max="180" value="100">
+</div>
+</div>
+
+<label>
+<input type="checkbox" id="ppBorder" checked style="width:auto">
+कटिंग बॉर्डर
+</label>
+
+<button id="ppReset" class="secondary">Auto Crop Reset</button>
+<button id="ppPrint" class="success" disabled>A4 Print / PDF</button>
+<p id="ppMsg" class="small"></p>
+
+<div class="sheet-wrap" style="overflow:auto">
+<div id="ppSheet"></div>
+</div>
+</section>
+
+<!-- FARMER CARD -->
+
+<section id="idcards" class="tab card hidden">
+<h2>🌾 Farmer Information Card Maker</h2>
+
+<div class="grid">
+<div>
+<label>कार्ड प्रकार</label>
+<select id="idType">
+<option value="farmer">Farmer Information Card</option>
+</select>
+</div>
+<div><label>गाव</label><input id="idVillage"></div>
+<div>
+<label>लोगो अपलोड</label>
+<input id="idLogo" type="file" accept="image/*">
+</div>
+<div>
+<label>व्यक्तीचा फोटो</label>
+<input id="idPhoto" type="file" accept="image/*">
+</div>
+<div>
+<label>वॉटरमार्क फोटो</label>
+<input id="idWatermark" type="file" accept="image/*">
+</div>
+</div>
+
+<hr>
+<h2>व्यक्तिगत माहिती</h2>
+
+<div class="grid">
+<div><label>पूर्ण नाव</label><input id="idName"></div>
+<div><label>Farmer ID Number</label><input id="idNumber"></div>
+<div><label>Enrollment Number</label><input id="idEnrollmentNumber"></div>
+<div><label>जन्मतारीख</label><input id="idDob" type="date"></div>
+<div>
+<label>लिंग</label>
+<select id="idGender">
+<option value="">निवडा</option>
+<option>पुरुष</option>
+<option>महिला</option>
+<option>इतर</option>
+</select>
+</div>
+<div><label>मोबाईल</label><input id="idMobile" maxlength="10"></div>
+<div>
+<label>आधार क्रमांक</label>
+<input id="idAadhaar" maxlength="12" inputmode="numeric">
+</div>
+<div><label>पत्ता</label><input id="idAddress"></div>
+<div><label>QR माहिती</label><input id="idQR" placeholder="ऐच्छिक"></div>
+</div>
+
+<hr>
+<h2>जमीन माहिती</h2>
+
+<div class="grid">
+<div><label>जमीन मालक</label><input id="fOwner"></div>
+<div><label>मालकी प्रकार</label><input id="fLandType"></div>
+</div>
+
+<div id="landDetailsList"></div>
+<button id="addLandDetail" class="secondary">+ जमीन तपशील</button>
+
+<label>अतिरिक्त माहिती</label>
+<textarea id="fExtra"></textarea>
+
+<button id="idPreviewBtn">कार्ड Preview</button>
+<button id="idPrintBtn" class="success">Front + Back Print / PDF</button>
+<div id="idPreviewArea" class="id-preview-wrap"></div>
+</section>
+
+</section>
+</main>
+
+<script type="module">
+import {auth,db} from "./firebase-config.js";
+
+import {
+onAuthStateChanged,
+signInWithEmailAndPassword,
+signOut,
+sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+collection,addDoc,doc,updateDoc,deleteDoc,
+getDocs,serverTimestamp,runTransaction
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const ADMIN="pandharep8@gmail.com";
+const APP_LINK="https://pandharep8-hub.github.io/seva-computer-nerad/";
+const WHATSAPP_NUMBER="8263851847";
+
+const $=id=>document.getElementById(id);
+
+let customers=[],payments=[],expenses=[];
+let applications=[],marriages=[],resumes=[];
+
+const money=n=>"₹"+(Number(n)||0).toLocaleString("en-IN");
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[c]));
+
+const balance=x=>Math.max(
+0,Number(x.amount||0)-Number(x.paid||0)
+);
+
+const today=()=>{
+const d=new Date();
+return new Date(
+d.getTime()-d.getTimezoneOffset()*60000
+).toISOString().slice(0,10);
+};
+
+function showTab(id){
+document.querySelectorAll(".tab").forEach(
+x=>x.classList.add("hidden")
+);
+if(id){
+$(id).classList.remove("hidden");
+}else{
+$("menu").scrollIntoView({behavior:"smooth"});
+}
+window.scrollTo(0,0);
+}
+
+function backDashboard(){
+showTab(null);
+}
+
+document.querySelectorAll(".tab").forEach(section=>{
+const b=document.createElement("button");
+b.type="button";
+b.className="secondary back-admin-btn no-print";
+b.textContent="← Admin Dashboard";
+b.onclick=backDashboard;
+section.prepend(b);
+});
+
+document.querySelectorAll("[data-tab]").forEach(b=>{
+b.onclick=()=>showTab(b.dataset.tab);
+});
+
+$("schoolBtn").onclick=()=>{
+location.href="./school-id-card.html";
+};
+
+$("openPrintService").onclick=()=>{
+  location.href="./print-service.html";
+};
+
+$("openDocuments").onclick=()=>{
+location.href="./documents.html";
+};
+
+$("loginBtn").onclick=async()=>{
+try{
+const email=$("email").value.trim().toLowerCase();
+
+if(email!==ADMIN){
+throw Error("फक्त Admin Email वापरा.");
+}
+
+await signInWithEmailAndPassword(
+auth,email,$("password").value
+);
+}catch(e){
+$("loginMsg").textContent=e.message;
+}
+};
+
+$("resetBtn").onclick=async()=>{
+try{
+await sendPasswordResetEmail(auth,ADMIN);
+$("loginMsg").textContent="Reset email पाठवला.";
+}catch(e){
+$("loginMsg").textContent=e.message;
+}
+};
+
+$("logoutBtn").onclick=()=>signOut(auth);
+
+onAuthStateChanged(auth,async user=>{
+if(user&&user.email?.toLowerCase()===ADMIN){
+$("loginBox").classList.add("hidden");
+$("app").classList.remove("hidden");
+
+$("aDate").value=today();
+$("eDate").value=today();
+$("pDate").value=today();
+$("reportMonth").value=today().slice(0,7);
+
+await loadAll();
+showTab(null);
+}else{
+$("app").classList.add("hidden");
+$("loginBox").classList.remove("hidden");
+}
+});
+
+async function readCol(name){
+const snap=await getDocs(collection(db,name));
+return snap.docs.map(d=>({...d.data(),id:d.id}));
+}
+
+async function loadAll(){
+try{
+[
+customers,payments,expenses,
+applications,marriages,resumes
+]=await Promise.all(
+[
+"customers","payments","expenses",
+"applications","marriages","resumes"
+].map(readCol)
+);
+
+renderCustomers();
+renderPayments();
+renderExpenses();
+renderApplications();
+renderMarriages();
+renderResume();
+renderStats();
+fillPaymentCustomers();
+
+}catch(e){
+alert("डेटा लोड झाला नाही: "+e.message);
+}
+}
+
+function renderStats(){
+const paid=payments.reduce(
+(a,x)=>a+Number(x.amount||0),0
+);
+
+const due=customers.reduce(
+(a,x)=>a+balance(x),0
+);
+
+const exp=expenses.reduce(
+(a,x)=>a+Number(x.amount||0),0
+);
+
+$("statCustomers").textContent=customers.length;
+$("statPaid").textContent=money(paid);
+$("statDue").textContent=money(due);
+$("statExpense").textContent=money(exp);
+$("statBalance").textContent=money(paid-exp);
+
+renderReport();
+}
+
+function fillPaymentCustomers(){
+$("pCustomer").innerHTML=
+'<option value="">ग्राहक निवडा</option>'+
+customers.map(x=>`
+<option value="${esc(x.id)}">
+${esc(x.name)} - ${esc(x.mobile)}
+</option>`).join("");
+}
+
+/* CUSTOMER REGISTRATION */
+
+function clearCustomer(){
+[
+"cId","cName","cMobile","cAddress",
+"cWork","cAmount","cPaid","cDeliveryCharge"
+].forEach(id=>$(id).value="");
+
+$("cVillage").value="नेरड";
+$("cWorkStatus").value="pending";
+$("cPayMethod").value="";
+$("cHomeDelivery").value="no";
+$("cConsent").value="yes";
+}
+
+$("cancelCustomerEdit").onclick=clearCustomer;
+
+$("saveCustomer").onclick=async()=>{
+const btn=$("saveCustomer");
+if(btn.disabled)return;
+btn.disabled=true;
+
+try{
+const data={
+name:$("cName").value.trim(),
+mobile:$("cMobile").value.trim(),
+village:$("cVillage").value,
+address:$("cAddress").value.trim(),
+work:$("cWork").value.trim(),
+workStatus:$("cWorkStatus").value,
+amount:Number($("cAmount").value||0),
+paid:Number($("cPaid").value||0),
+homeDelivery:$("cHomeDelivery").value,
+deliveryCharge:Number($("cDeliveryCharge").value||0),
+whatsappConsent:$("cConsent").value,
+updatedAt:serverTimestamp()
+};
+
+if(!data.name)throw Error("नाव भरा.");
+if(!/^\d{10}$/.test(data.mobile))
+throw Error("10 अंकी मोबाईल नंबर भरा.");
+
+if(
+![data.amount,data.paid,data.deliveryCharge].every(Number.isFinite)
+||data.amount<0||data.paid<0
+||data.deliveryCharge<0||data.paid>data.amount
+)throw Error("रक्कम योग्य भरा.");
+
+const id=$("cId").value;
+const cref=id?doc(db,"customers",id):
+doc(collection(db,"customers"));
+
+const pref=doc(collection(db,"payments"));
+const method=$("cPayMethod").value;
+
+await runTransaction(db,async tx=>{
+let old=0;
+
+if(id){
+const snap=await tx.get(cref);
+if(!snap.exists())throw Error("ग्राहक सापडला नाही.");
+old=Number(snap.data().paid||0);
+}
+
+if(data.paid<old)
+throw Error("जमा रक्कम कमी करण्यासाठी पेमेंट विभाग वापरा.");
+
+const delta=data.paid-old;
+
+if(delta>0&&!method)
+throw Error("पेमेंट पद्धत निवडा.");
+
+if(id)tx.update(cref,data);
+else tx.set(cref,{
+...data,createdAt:serverTimestamp()
+});
+
+if(delta>0)tx.set(pref,{
+customerId:cref.id,
+name:data.name,
+work:data.work,
+amount:delta,
+method,
+date:today(),
+note:"ग्राहक नोंद / जमा",
+createdAt:serverTimestamp()
+});
+});
+
+clearCustomer();
+$("customerMsg").textContent="ग्राहक सेव्ह झाला.";
+await loadAll();
+showTab("customerFolder");
+
+}catch(e){
+$("customerMsg").textContent=e.message;
+}finally{
+btn.disabled=false;
+}
+};
+
+function renderCustomers(){
+const term=$("customerSearch").value.trim().toLowerCase();
+
+const list=customers.filter(x=>
+String(x.name||"").toLowerCase().includes(term)||
+String(x.mobile||"").includes(term)
+);
+
+$("customerList").innerHTML=list.map(x=>`
+<div class="item">
+<b>${esc(x.name)}</b> · ${esc(x.mobile)}<br>
+गाव: ${esc(x.village)}<br>
+काम: ${esc(x.work)}<br>
+
+<span class="badge ${x.workStatus==="completed"?"green":"orange"}">
+${x.workStatus==="completed"?"काम पूर्ण":"काम बाकी"}
+</span>
+
+<span class="badge ${balance(x)===0?"green":"red"}">
+${balance(x)===0?"पेमेंट पूर्ण":"पेमेंट बाकी"}
+</span>
+
+<br>
+एकूण: ${money(x.amount)}<br>
+जमा: ${money(x.paid)}<br>
+बाकी: ${money(balance(x))}
+
+<div class="actions">
+<button onclick="editCustomer('${x.id}')">Edit</button>
+<button onclick="openCustomer('${x.id}')" class="success">माहिती</button>
+<button onclick="customerWhats('${x.id}')">WhatsApp</button>
+<button onclick="deleteCustomer('${x.id}')" class="danger">Delete</button>
+</div>
+</div>
+`).join("")||"<p>ग्राहक उपलब्ध नाहीत.</p>";
+}
+
+$("customerSearch").oninput=renderCustomers;
+
+window.editCustomer=id=>{
+const x=customers.find(a=>a.id===id);
+if(!x)return;
+
+$("cId").value=id;
+$("cName").value=x.name||"";
+$("cMobile").value=x.mobile||"";
+$("cVillage").value=x.village||"नेरड";
+$("cAddress").value=x.address||"";
+$("cWork").value=x.work||"";
+$("cWorkStatus").value=x.workStatus||"pending";
+$("cAmount").value=x.amount||0;
+$("cPaid").value=x.paid||0;
+$("cHomeDelivery").value=x.homeDelivery||"no";
+$("cDeliveryCharge").value=x.deliveryCharge||0;
+$("cConsent").value=x.whatsappConsent||"no";
+$("cPayMethod").value="";
+
+showTab("customers");
+};
+
+window.openCustomer=id=>{
+const x=customers.find(a=>a.id===id);
+if(!x)return;
+
+$("customerDetailContent").innerHTML=`
+<div class="item">
+<h3>${esc(x.name)}</h3>
+मोबाईल: ${esc(x.mobile)}<br>
+गाव: ${esc(x.village)}<br>
+पत्ता: ${esc(x.address)}<br>
+काम: ${esc(x.work)}<br>
+एकूण: ${money(x.amount)}<br>
+जमा: ${money(x.paid)}<br>
+बाकी: ${money(balance(x))}<br>
+घरपोच चार्ज: ${money(x.deliveryCharge)}
+</div>
+
+<button onclick="editCustomer('${x.id}')">Edit</button>
+<button onclick="customerWhats('${x.id}')">WhatsApp</button>
+<button class="success" onclick="location.href='./documents.html'">
+Document Manager
+</button>
+`;
+
+showTab("customerDetails");
+};
+
+$("backCustomerList").onclick=()=>showTab("customerFolder");
+
+window.customerWhats=id=>{
+const x=customers.find(a=>a.id===id);
+if(!x)return;
+
+if(x.whatsappConsent!=="yes"){
+alert("WhatsApp परवानगी नाही.");
+return;
+}
+
+const mobile=String(x.mobile||"").replace(/\D/g,"");
+
+if(!/^\d{10}$/.test(mobile)){
+alert("मोबाईल नंबर चुकीचा आहे.");
+return;
+}
+
+const text=
+`नमस्कार ${x.name},
+सेवा कॉम्प्युटर नेरड
+
+काम: ${x.work||""}
+कामाची स्थिती: ${x.workStatus==="completed"?"पूर्ण":"बाकी"}
+एकूण: ${money(x.amount)}
+जमा: ${money(x.paid)}
+बाकी: ${money(balance(x))}
+
+ॲप: ${APP_LINK}
+WhatsApp: ${WHATSAPP_NUMBER}
+कॉल नका करू, WhatsApp वर मेसेज करा.`;
+
+window.open(
+"https://wa.me/91"+mobile+"?text="+encodeURIComponent(text),
+"_blank"
+);
+};
+
+window.deleteCustomer=async id=>{
+if(!confirm("ग्राहक डिलीट करायचा? पेमेंट नोंदी कायम राहतील."))return;
+
+try{
+await deleteDoc(doc(db,"customers",id));
+await loadAll();
+}catch(e){alert(e.message)}
+};
+
+/* PAYMENT */
+
+$("savePayment").onclick=async()=>{
+const btn=$("savePayment");
+if(btn.disabled)return;
+btn.disabled=true;
+
+try{
+const customerId=$("pCustomer").value;
+const amount=Number($("pAmount").value);
+const method=$("pMethod").value;
+const date=$("pDate").value||today();
+const note=$("pNote").value.trim();
+
+if(!customerId)throw Error("ग्राहक निवडा.");
+if(!Number.isFinite(amount)||amount<=0)
+throw Error("योग्य रक्कम भरा.");
+
+const customer=customers.find(x=>x.id===customerId);
+if(!customer)throw Error("ग्राहक सापडला नाही.");
+
+const pref=doc(collection(db,"payments"));
+const cref=doc(db,"customers",customerId);
+
+await runTransaction(db,async tx=>{
+const snap=await tx.get(cref);
+
+if(!snap.exists())throw Error("ग्राहक सापडला नाही.");
+
+const paid=Number(snap.data().paid||0);
+const total=Number(snap.data().amount||0);
+
+if(paid+amount>total)
+throw Error("पेमेंट बाकी रकमेपेक्षा जास्त आहे.");
+
+tx.update(cref,{
+paid:paid+amount,
+updatedAt:serverTimestamp()
+});
+
+tx.set(pref,{
+customerId,
+name:customer.name,
+work:customer.work||"",
+amount,method,date,note,
+createdAt:serverTimestamp()
+});
+});
+
+$("pCustomer").value="";
+$("pAmount").value="";
+$("pNote").value="";
+
+await loadAll();
+alert("पेमेंट सेव्ह झाले. Monthly Income मध्ये जमा झाले.");
+
+}catch(e){alert(e.message)}
+finally{btn.disabled=false}
+};
+
+function renderPayments(){
+$("paymentList").innerHTML=payments.map(x=>`
+<div class="item">
+<b>${esc(x.name)}</b> — ${money(x.amount)}<br>
+${esc(x.method)} · ${esc(x.date)}<br>
+${esc(x.note)}
+<div class="actions">
+<button class="danger" onclick="deletePayment('${x.id}')">
+Delete
+</button>
+</div>
+</div>
+`).join("")||"<p>पेमेंट नोंदी नाहीत.</p>";
+}
+
+window.deletePayment=async id=>{
+if(!confirm("पेमेंट डिलीट करून जमा रकमेतून वजा करायचे?"))return;
+
+try{
+await runTransaction(db,async tx=>{
+const pref=doc(db,"payments",id);
+const ps=await tx.get(pref);
+if(!ps.exists())return;
+
+const p=ps.data();
+
+if(p.customerId){
+const cref=doc(db,"customers",p.customerId);
+const cs=await tx.get(cref);
+
+if(cs.exists()){
+tx.update(cref,{
+paid:Math.max(0,Number(cs.data().paid||0)-Number(p.amount||0)),
+updatedAt:serverTimestamp()
+});
+}
+}
+
+tx.delete(pref);
+});
+
+await loadAll();
+}catch(e){alert(e.message)}
+};
+
+/* EXPENSE */
+
+function clearExpense(){
+$("eId").value="";
+$("eTitle").value="";
+$("eAmount").value="";
+$("eDate").value=today();
+}
+
+$("clearExpense").onclick=clearExpense;
+
+$("saveExpense").onclick=async()=>{
+try{
+const data={
+title:$("eTitle").value.trim(),
+amount:Number($("eAmount").value),
+date:$("eDate").value||today(),
+updatedAt:serverTimestamp()
+};
+
+if(!data.title)throw Error("खर्चाचे कारण भरा.");
+if(!Number.isFinite(data.amount)||data.amount<=0)
+throw Error("योग्य रक्कम भरा.");
+
+if($("eId").value){
+await updateDoc(doc(db,"expenses",$("eId").value),data);
+}else{
+await addDoc(collection(db,"expenses"),{
+...data,createdAt:serverTimestamp()
+});
+}
+
+clearExpense();
+await loadAll();
+
+}catch(e){alert(e.message)}
+};
+
+function renderExpenses(){
+$("expenseList").innerHTML=expenses.map(x=>`
+<div class="item">
+<b>${esc(x.title)}</b> — ${money(x.amount)}<br>
+${esc(x.date)}
+<div class="actions">
+<button onclick="editExpense('${x.id}')">Edit</button>
+<button class="danger" onclick="deleteRecord('expenses','${x.id}')">
+Delete
+</button>
+</div>
+</div>
+`).join("")||"<p>खर्च नोंदी नाहीत.</p>";
+}
+
+window.editExpense=id=>{
+const x=expenses.find(a=>a.id===id);
+if(!x)return;
+
+$("eId").value=id;
+$("eTitle").value=x.title||"";
+$("eAmount").value=x.amount||0;
+$("eDate").value=x.date||today();
+showTab("expenses");
+};
+
+window.deleteRecord=async(col,id)=>{
+if(!["expenses","applications","marriages","resumes"].includes(col))return;
+if(!confirm("ही नोंद डिलीट करायची?"))return;
+
+try{
+await deleteDoc(doc(db,col,id));
+await loadAll();
+}catch(e){alert(e.message)}
+};
+
+/* APPLICATION */
+
+function applicationData(){
+return {
+type:$("aType").value,
+name:$("aName").value.trim(),
+date:$("aDate").value,
+to:$("aTo").value.trim(),
+subject:$("aSubject").value.trim(),
+body:$("aBody").value.trim(),
+notes:$("aNotes").value.trim()
+};
+}
+
+$("saveApplication").onclick=async()=>{
+try{
+const data=applicationData();
+
+if(!data.name||!data.body)
+throw Error("नाव आणि अर्जाचा मजकूर भरा.");
+
+data.updatedAt=serverTimestamp();
+
+if($("aId").value){
+await updateDoc(doc(db,"applications",$("aId").value),data);
+}else{
+await addDoc(collection(db,"applications"),{
+...data,createdAt:serverTimestamp()
+});
+}
+
+$("aId").value="";
+await loadAll();
+alert("अर्ज सेव्ह झाला.");
+
+}catch(e){alert(e.message)}
+};
+
+$("newApplication").onclick=()=>{
+["aId","aName","aTo","aSubject","aBody","aNotes"]
+.forEach(id=>$(id).value="");
+$("aDate").value=today();
+};
+
+function printPage(title,html){
+const w=window.open("","_blank");
+if(!w){alert("Popup परवानगी द्या.");return;}
+
+w.document.open();
+w.document.write(`
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<title>${esc(title)}</title>
+<style>
+body{font-family:Arial,sans-serif;margin:20mm;line-height:1.7}
+p{white-space:pre-wrap}
+@page{size:A4 portrait}
+</style>
+</head>
+<body>${html}</body>
+</html>
+`);
+w.document.close();
+w.focus();
+setTimeout(()=>w.print(),400);
+}
+
+function printApplicationData(x){
+printPage("अर्ज",`
+<p style="text-align:right">दिनांक: ${esc(x.date)}</p>
+<p>प्रति,<br>${esc(x.to)}</p>
+<p><b><u>विषय: ${esc(x.subject)}</u></b></p>
+<p>महोदय / महोदया,</p>
+<p>${esc(x.body)}</p>
+<p>${esc(x.notes)}</p>
+<p>आपला / आपली विश्वासू,<br>${esc(x.name)}</p>
+`);
+}
+
+$("printApplication").onclick=()=>
+printApplicationData(applicationData());
+
+function renderApplications(){
+$("applicationList").innerHTML=applications.map(x=>`
+<div class="item">
+<b>${esc(x.type)}</b> — ${esc(x.name)}<br>
+${esc(x.subject)}
+<div class="actions">
+<button onclick="loadApplication('${x.id}')">Edit</button>
+<button onclick="printSavedApplication('${x.id}')">Print</button>
+<button class="danger" onclick="deleteRecord('applications','${x.id}')">Delete</button>
+</div>
+</div>
+`).join("")||"<p>अर्ज नोंदी नाहीत.</p>";
+}
+
+window.loadApplication=id=>{
+const x=applications.find(a=>a.id===id);
+if(!x)return;
+
+$("aId").value=id;
+$("aType").value=x.type||"इतर अर्ज";
+$("aName").value=x.name||"";
+$("aDate").value=x.date||"";
+$("aTo").value=x.to||"";
+$("aSubject").value=x.subject||"";
+$("aBody").value=x.body||"";
+$("aNotes").value=x.notes||"";
+showTab("applications");
+};
+
+window.printSavedApplication=id=>{
+const x=applications.find(a=>a.id===id);
+if(x)printApplicationData(x);
+};
+
+/* MARRIAGE */
+
+function marriageData(){
+return {
+groom:$("mGroom").value.trim(),
+bride:$("mBride").value.trim(),
+date:$("mDate").value,
+place:$("mPlace").value.trim(),
+groomMobile:$("mGroomMobile").value.trim(),
+brideMobile:$("mBrideMobile").value.trim(),
+docs:$("mDocs").value.trim()
+};
+}
+
+$("saveMarriage").onclick=async()=>{
+try{
+const data=marriageData();
+
+if(!data.groom||!data.bride)
+throw Error("वर व वधूचे नाव भरा.");
+
+data.updatedAt=serverTimestamp();
+
+if($("mId").value){
+await updateDoc(doc(db,"marriages",$("mId").value),data);
+}else{
+await addDoc(collection(db,"marriages"),{
+...data,createdAt:serverTimestamp()
+});
+}
+
+$("mId").value="";
+await loadAll();
+alert("विवाह नोंद सेव्ह झाली.");
+
+}catch(e){alert(e.message)}
+};
+
+$("newMarriage").onclick=()=>{
+[
+"mId","mGroom","mBride","mDate","mPlace",
+"mGroomMobile","mBrideMobile","mDocs"
+].forEach(id=>$(id).value="");
+};
+
+$("printMarriage").onclick=()=>{
+const x=marriageData();
+
+printPage("विवाह नोंदणी माहिती",`
+<h2>विवाह नोंदणी माहिती</h2>
+<p>वर: ${esc(x.groom)}</p>
+<p>वधू: ${esc(x.bride)}</p>
+<p>दिनांक: ${esc(x.date)}</p>
+<p>स्थळ: ${esc(x.place)}</p>
+<p>वर मोबाईल: ${esc(x.groomMobile)}</p>
+<p>वधू मोबाईल: ${esc(x.brideMobile)}</p>
+<p>कागदपत्रे: ${esc(x.docs)}</p>
+`);
+};
+
+function renderMarriages(){
+$("marriageList").innerHTML=marriages.map(x=>`
+<div class="item">
+<b>${esc(x.groom)} + ${esc(x.bride)}</b><br>
+${esc(x.date)} · ${esc(x.place)}
+<div class="actions">
+<button onclick="editMarriage('${x.id}')">Edit</button>
+<button class="danger" onclick="deleteRecord('marriages','${x.id}')">Delete</button>
+</div>
+</div>
+`).join("")||"<p>विवाह नोंदी नाहीत.</p>";
+}
+
+window.editMarriage=id=>{
+const x=marriages.find(a=>a.id===id);
+if(!x)return;
+
+$("mId").value=id;
+$("mGroom").value=x.groom||"";
+$("mBride").value=x.bride||"";
+$("mDate").value=x.date||"";
+$("mPlace").value=x.place||"";
+$("mGroomMobile").value=x.groomMobile||"";
+$("mBrideMobile").value=x.brideMobile||"";
+$("mDocs").value=x.docs||"";
+showTab("marriages");
+};
+
+/* RESUME */
+
+$("saveResume").onclick=async()=>{
+try{
+const data={
+name:$("rName").value.trim(),
+mobile:$("rMobile").value.trim(),
+email:$("rEmail").value.trim(),
+address:$("rAddress").value.trim(),
+education:$("rEducation").value.trim(),
+experience:$("rExperience").value.trim(),
+skills:$("rSkills").value.trim(),
+design:$("rDesign").value,
+updatedAt:serverTimestamp()
+};
+
+if(!data.name)throw Error("नाव भरा.");
+
+if($("rId").value){
+await updateDoc(doc(db,"resumes",$("rId").value),data);
+}else{
+await addDoc(collection(db,"resumes"),{
+...data,createdAt:serverTimestamp()
+});
+}
+
+clearResume();
+await loadAll();
+alert("Resume सेव्ह झाला.");
+
+}catch(e){alert(e.message)}
+};
+
+function clearResume(){
+[
+"rId","rName","rMobile","rEmail",
+"rAddress","rEducation","rExperience","rSkills"
+].forEach(id=>$(id).value="");
+
+$("rDesign").value="Professional Blue";
+}
+
+$("clearResume").onclick=clearResume;
+
+function renderResume(){
+$("resumeList").innerHTML=resumes.map(x=>`
+<div class="item">
+<b>${esc(x.name)}</b> · ${esc(x.mobile)}
+<div class="actions">
+<button onclick="editResume('${x.id}')">Edit</button>
+<button onclick="printResume('${x.id}')">Print / PDF</button>
+<button class="danger" onclick="deleteRecord('resumes','${x.id}')">Delete</button>
+</div>
+</div>
+`).join("")||"<p>Resume नोंदी नाहीत.</p>";
+}
+
+window.editResume=id=>{
+const x=resumes.find(a=>a.id===id);
+if(!x)return;
+
+$("rId").value=id;
+$("rName").value=x.name||"";
+$("rMobile").value=x.mobile||"";
+$("rEmail").value=x.email||"";
+$("rAddress").value=x.address||"";
+$("rEducation").value=x.education||"";
+$("rExperience").value=x.experience||"";
+$("rSkills").value=x.skills||"";
+$("rDesign").value=x.design||"Professional Blue";
+
+showTab("resume");
+};
+
+window.printResume=id=>{
+const x=resumes.find(a=>a.id===id);
+if(!x)return;
+
+printPage("Resume",`
+<h1 style="color:#075985;border-bottom:2px solid">
+${esc(x.name)}
+</h1>
+<p>${esc(x.mobile)} | ${esc(x.email)}</p>
+<p>${esc(x.address)}</p>
+<h3>शिक्षण</h3>
+<p>${esc(x.education)}</p>
+<h3>अनुभव</h3>
+<p>${esc(x.experience)}</p>
+<h3>कौशल्ये</h3>
+<p>${esc(x.skills)}</p>
+`);
+};
+
+/* MONTHLY REPORT */
+
+function renderReport(){
+const month=$("reportMonth").value||today().slice(0,7);
+
+const mp=payments.filter(
+x=>String(x.date||"").slice(0,7)===month
+);
+
+const me=expenses.filter(
+x=>String(x.date||"").slice(0,7)===month
+);
+
+const income=mp.reduce(
+(a,x)=>a+Number(x.amount||0),0
+);
+
+const expense=me.reduce(
+(a,x)=>a+Number(x.amount||0),0
+);
+
+const due=customers.reduce(
+(a,x)=>a+balance(x),0
+);
+
+$("reportContent").innerHTML=`
+<h3>महिना: ${esc(month)}</h3>
+
+<div class="grid">
+<div class="item">
+Monthly Income
+<div class="stats">${money(income)}</div>
+</div>
+
+<div class="item">
+Monthly Expense
+<div class="stats">${money(expense)}</div>
+</div>
+
+<div class="item">
+जमा - खर्च
+<div class="stats">${money(income-expense)}</div>
+</div>
+
+<div class="item">
+एकूण ग्राहक बाकी
+<div class="stats">${money(due)}</div>
+</div>
+</div>
+
+<p>एकूण ग्राहक: ${customers.length}</p>
+<p>काम बाकी: ${customers.filter(x=>x.workStatus!=="completed").length}</p>
+<p>काम पूर्ण: ${customers.filter(x=>x.workStatus==="completed").length}</p>
+
+<h3>महिन्याचे पेमेंट</h3>
+${mp.map(x=>`
+<div class="item">
+${esc(x.name)} — ${money(x.amount)}
+<br>${esc(x.method)} · ${esc(x.date)}
+</div>`).join("")||"<p>नोंदी नाहीत.</p>"}
+
+<h3>महिन्याचा खर्च</h3>
+${me.map(x=>`
+<div class="item">
+${esc(x.title)} — ${money(x.amount)}
+<br>${esc(x.date)}
+</div>`).join("")||"<p>नोंदी नाहीत.</p>"}
+`;
+}
+
+$("filterReport").onclick=renderReport;
+$("reportMonth").onchange=renderReport;
+
+$("printReport").onclick=()=>{
+printPage("Monthly Report",$("reportContent").innerHTML);
+};
+
+$("exportCsv").onclick=()=>{
+const month=$("reportMonth").value;
+
+const rows=[
+["प्रकार","नाव / कारण","रक्कम","पद्धत","दिनांक"],
+...payments.filter(x=>String(x.date||"").slice(0,7)===month)
+.map(x=>["Income",x.name,x.amount,x.method,x.date]),
+...expenses.filter(x=>String(x.date||"").slice(0,7)===month)
+.map(x=>["Expense",x.title,x.amount,"",x.date])
+];
+
+const csv="\uFEFF"+rows.map(r=>r.map(v=>
+'"'+String(v??"").replace(/"/g,'""')+'"'
+).join(",")).join("\r\n");
+
+const url=URL.createObjectURL(
+new Blob([csv],{type:"text/csv;charset=utf-8"})
+);
+
+const a=document.createElement("a");
+a.href=url;
+a.download="seva-report-"+month+".csv";
+a.click();
+
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+
+/* FARMER ID CARD */
+
+let idLogoData="";
+let idPhotoData="";
+let idWatermarkData="";
+
+function readImage(file){
+return new Promise((resolve,reject)=>{
+if(!file){resolve("");return}
+
+const r=new FileReader();
+r.onload=()=>resolve(r.result);
+r.onerror=()=>reject(Error("फोटो वाचता आला नाही."));
+r.readAsDataURL(file);
+});
+}
+
+$("idLogo").onchange=async e=>{
+idLogoData=await readImage(e.target.files[0]);
+};
+
+$("idPhoto").onchange=async e=>{
+idPhotoData=await readImage(e.target.files[0]);
+};
+
+$("idWatermark").onchange=async e=>{
+idWatermarkData=await readImage(e.target.files[0]);
+};
+
+function addLandDetailRow(){
+const row=document.createElement("div");
+row.className="item land-row";
+
+row.innerHTML=`
+<div class="grid">
+<div>
+<label>जमिनीचे गाव</label>
+<input class="land-village">
+</div>
+<div>
+<label>सर्वे / गट नंबर</label>
+<input class="land-survey">
+</div>
+<div>
+<label>क्षेत्र</label>
+<input class="land-area">
+</div>
+</div>
+<button type="button" class="danger remove-land">
+हा तपशील काढा
+</button>
+`;
+
+row.querySelector(".remove-land").onclick=()=>row.remove();
+$("landDetailsList").appendChild(row);
+}
+
+$("addLandDetail").onclick=addLandDetailRow;
+addLandDetailRow();
+
+function idData(){
+return {
+village:$("idVillage").value.trim(),
+name:$("idName").value.trim(),
+number:$("idNumber").value.trim(),
+enrollment:$("idEnrollmentNumber").value.trim(),
+dob:$("idDob").value,
+gender:$("idGender").value,
+mobile:$("idMobile").value.trim(),
+aadhaar:$("idAadhaar").value.replace(/\D/g,""),
+address:$("idAddress").value.trim(),
+qr:$("idQR").value.trim()||$("idNumber").value.trim(),
+owner:$("fOwner").value.trim(),
+landType:$("fLandType").value.trim(),
+extra:$("fExtra").value.trim(),
+logo:idLogoData,
+photo:idPhotoData,
+watermark:idWatermarkData,
+lands:Array.from(document.querySelectorAll(".land-row")).map(r=>({
+village:r.querySelector(".land-village").value.trim(),
+survey:r.querySelector(".land-survey").value.trim(),
+area:r.querySelector(".land-area").value.trim()
+})).filter(x=>x.village||x.survey||x.area)
+};
+}
+
+function validateId(x){
+if(!x.name)throw Error("पूर्ण नाव भरा.");
+if(!x.village)throw Error("गाव भरा.");
+if(!x.number)throw Error("Farmer ID Number भरा.");
+if(!x.enrollment)throw Error("Enrollment Number भरा.");
+if(!x.photo)throw Error("फोटो अपलोड करा.");
+if(x.aadhaar&&x.aadhaar.length!==12)
+throw Error("आधार क्रमांक 12 अंकी असावा.");
+}
+
+async function makeQr(text){
+if(!window.QRCode){
+await new Promise((resolve,reject)=>{
+const s=document.createElement("script");
+s.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+s.onload=resolve;
+s.onerror=()=>reject(Error("QR लायब्ररी लोड झाली नाही."));
+document.head.appendChild(s);
+});
+}
+
+const holder=document.createElement("div");
+
+new window.QRCode(holder,{
+text:text||"Farmer Information",
+width:120,
+height:120
+});
+
+const canvas=holder.querySelector("canvas");
+if(canvas)return canvas.toDataURL("image/png");
+
+const img=holder.querySelector("img");
+if(img)return img.src;
+
+throw Error("QR तयार झाला नाही.");
+}
+
+const disclaimer=
+"हे कार्ड फक्त शेतकऱ्यांच्या वैयक्तिक माहितीसाठी आहे. हे अधिकृत शासकीय ओळखपत्र नाही.";
+
+function watermarkHtml(x){
+return x.watermark?`
+<div class="farmer-watermark">
+<img src="${x.watermark}" alt="Watermark">
+</div>`:"";
+}
+
+function logoHtml(x){
+return x.logo?
+`<img src="${x.logo}" style="width:36px;height:36px;object-fit:contain">`:
+"🌾";
+}
+
+function makeFront(x,qr){
+return `
+<div class="idcard">
+${watermarkHtml(x)}
+
+<div class="farmer-head">
+<div>${logoHtml(x)}</div>
+<div class="farmer-heading">FARMER ID</div>
+<div>🌾</div>
+</div>
+
+<div class="farmer-content">
+<img class="farmer-photo" src="${x.photo}">
+
+<div class="farmer-details">
+<div class="id-field">Farmer ID: ${esc(x.number)}</div>
+<div class="id-field">नाव: ${esc(x.name)}</div>
+<div class="id-field">गाव: ${esc(x.village)}</div>
+<div class="id-field">जन्म: ${esc(x.dob)}</div>
+<div class="id-field">लिंग: ${esc(x.gender)}</div>
+<div class="id-field">मोबाईल: ${esc(x.mobile)}</div>
+<div class="id-field">आधार: ${x.aadhaar?"XXXX-"+esc(x.aadhaar.slice(-4)):""}</div>
+</div>
+
+<div class="farmer-qr">
+<img src="${qr}">
+QR
+</div>
+</div>
+
+<div class="farmer-notice">${disclaimer}</div>
+</div>`;
+}
+
+function makeBack(x){
+const rows=x.lands.map(a=>`
+<tr>
+<td>${esc(a.village)}</td>
+<td>${esc(a.survey)}</td>
+<td>${esc(a.area)}</td>
+</tr>`).join("");
+
+return `
+<div class="idcard">
+${watermarkHtml(x)}
+
+<div class="farmer-head">
+<div>${logoHtml(x)}</div>
+<div class="farmer-heading" style="font-size:17px">
+FARMER ENROLLMENT ID
+</div>
+<div>🌾</div>
+</div>
+
+<div class="farmer-back-content">
+<b>Enrollment No.: ${esc(x.enrollment)}</b>
+<p>जमीन मालक: ${esc(x.owner)}<br>
+मालकी प्रकार: ${esc(x.landType)}<br>
+पत्ता: ${esc(x.address)}</p>
+
+<div class="land-title">जमिनीचे तपशील</div>
+
+<table class="land-table">
+<thead>
+<tr>
+<th>गाव</th>
+<th>सर्वे / गट नं.</th>
+<th>क्षेत्र</th>
+</tr>
+</thead>
+<tbody>
+${rows||'<tr><td colspan="3">माहिती उपलब्ध नाही</td></tr>'}
+</tbody>
+</table>
+
+<p>${esc(x.extra)}</p>
+</div>
+
+<div style="position:absolute;bottom:25px;right:8px;font-size:8px">
+Seva Computer Nerad
+</div>
+
+<div class="farmer-notice">${disclaimer}</div>
+</div>`;
+}
+
+async function prepareId(){
+const x=idData();
+validateId(x);
+const qr=await makeQr(x.qr);
+return {x,qr};
+}
+
+$("idPreviewBtn").onclick=async()=>{
+try{
+const {x,qr}=await prepareId();
+
+$("idPreviewArea").innerHTML=
+makeFront(x,qr)+makeBack(x);
+
+$("idPreviewArea").scrollIntoView({
+behavior:"smooth",block:"center"
+});
+
+}catch(e){alert(e.message)}
+};
+
+$("idPrintBtn").onclick=async()=>{
+const w=window.open("","_blank");
+
+if(!w){alert("Popup परवानगी द्या.");return;}
+
+try{
+const {x,qr}=await prepareId();
+
+const styles=Array.from(
+document.querySelectorAll("style")
+).map(s=>s.textContent).join("\n");
+
+w.document.open();
+w.document.write(`
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<title>Farmer Information Card</title>
+<style>
+${styles}
+@page{size:A4 portrait;margin:0}
+html,body{
+width:210mm;
+height:297mm;
+margin:0;
+padding:0;
+background:white;
+}
+.print-page{
+width:210mm;
+height:297mm;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:8mm;
+}
+.idcard{
+width:85.6mm;
+height:54mm;
+max-width:none;
+flex-shrink:0;
+border-radius:2mm;
+print-color-adjust:exact;
+-webkit-print-color-adjust:exact;
+}
+.farmer-head{height:12mm;padding:1.5mm 2mm}
+.farmer-heading{font-size:14pt}
+.farmer-content{padding:2mm;gap:2mm}
+.farmer-photo{width:19mm;height:24mm}
+.farmer-details{font-size:6pt}
+.id-field{margin:1mm 0}
+.farmer-qr{width:14mm}
+.farmer-notice{font-size:5pt;padding:1.5mm}
+.farmer-back-content{padding:1.5mm 2mm;font-size:6pt}
+.land-table{font-size:5.5pt}
+.land-table td,.land-table th{padding:.7mm}
+.land-title{padding:1mm;margin:1mm 0}
+</style>
+</head>
+<body>
+<div class="print-page">
+${makeFront(x,qr)}
+${makeBack(x)}
+</div>
+</body>
+</html>
+`);
+w.document.close();
+
+setTimeout(()=>{
+w.focus();
+w.print();
+},700);
+
+}catch(e){
+w.close();
+alert(e.message);
+}
+};
+
+/* PASSPORT PHOTO MAKER */
+
+let ppImage=null;
+let ppFocus={x:.5,y:.5};
+let ppLayout="normal";
+let ppVersion=0;
+
+const ppCanvas=document.createElement("canvas");
+ppCanvas.width=413;
+ppCanvas.height=531;
+
+function ppRender(){
+if(!ppImage)return;
+
+const img=ppImage;
+const ctx=ppCanvas.getContext("2d");
+const ratio=35/45;
+const zoom=Number($("ppZoom").value)/100;
+
+const w=Math.min(
+img.naturalWidth,img.naturalHeight*ratio
+)/zoom;
+
+const h=w/ratio;
+
+const x=Math.max(
+0,Math.min(img.naturalWidth-w,ppFocus.x*img.naturalWidth-w/2)
+);
+
+const y=Math.max(
+0,Math.min(
+img.naturalHeight-h,
+ppFocus.y*img.naturalHeight-h/2+
+(Number($("ppY").value)-50)/100*h
+)
+);
+
+const mode=$("ppFilter").value;
+
+ctx.fillStyle="white";
+ctx.fillRect(0,0,413,531);
+
+ctx.filter=mode==="auto"?
+"brightness(1.06) contrast(1.04) saturate(1.02)":
+mode==="soft"?
+"brightness(1.03) contrast(.98)":"none";
+
+ctx.drawImage(img,x,y,w,h,0,0,413,531);
+ctx.filter="none";
+
+const sheet=$("ppSheet");
+sheet.replaceChildren();
+sheet.classList.toggle("six",ppLayout==="six");
+
+const count=Number(
+ppLayout==="six"?$("ppCountSix").value:$("ppCount").value
+)||5;
+
+for(let i=0;i<count;i++){
+const c=document.createElement("canvas");
+c.width=413;
+c.height=531;
+
+c.getContext("2d").drawImage(ppCanvas,0,0);
+
+if($("ppBorder").checked)
+c.style.border=".2mm solid #777";
+
+sheet.appendChild(c);
+}
+
+$("ppPrint").disabled=false;
+}
+
+$("ppFile").onchange=async()=>{
+const file=$("ppFile").files[0];
+const version=++ppVersion;
+
+ppImage=null;
+$("ppSheet").replaceChildren();
+$("ppPrint").disabled=true;
+
+if(!file)return;
+
+const url=URL.createObjectURL(file);
+
+try{
+const img=new Image();
+img.src=url;
+await img.decode();
+
+if(version!==ppVersion)return;
+
+ppImage=img;
+ppFocus={x:.5,y:.5};
+
+$("ppY").value=50;
+$("ppZoom").value=100;
+
+$("ppMsg").textContent=
+"फोटो तयार आहे. प्रिंटपूर्वी क्रॉप तपासा.";
+
+if("FaceDetector" in window){
+try{
+const faces=await new FaceDetector({
+fastMode:false,maxDetectedFaces:1
+}).detect(img);
+
+if(version!==ppVersion)return;
+
+if(faces.length){
+const b=faces[0].boundingBox;
+
+ppFocus={
+x:(b.x+b.width/2)/img.naturalWidth,
+y:(b.y+b.height*.65)/img.naturalHeight
+};
+
+$("ppMsg").textContent="चेहऱ्यानुसार क्रॉप केले.";
+}
+}catch(e){}
+}
+
+ppRender();
+
+}catch(e){
+$("ppMsg").textContent="फोटो उघडता आला नाही.";
+}finally{
+URL.revokeObjectURL(url);
+}
+};
+
+$("ppCount").onchange=()=>{
+ppLayout="normal";
+$("ppCountSix").value="";
+ppRender();
+};
+
+$("ppCountSix").onchange=()=>{
+ppLayout=$("ppCountSix").value?"six":"normal";
+ppRender();
+};
+
+["ppFilter","ppY","ppZoom","ppBorder"].forEach(id=>{
+$(id).addEventListener("input",ppRender);
+});
+
+$("ppReset").onclick=()=>{
+$("ppY").value=50;
+$("ppZoom").value=100;
+ppRender();
+};
+
+$("ppPrint").onclick=()=>{
+if(ppImage)window.print();
+};
+
+</script>
+</body>
+</html>
