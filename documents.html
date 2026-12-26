@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="mr">
 <head>
@@ -7,278 +8,113 @@
 
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#eef4ff;
-color:#172554;
-}
-header{
-background:linear-gradient(120deg,#075985,#0e7490);
-color:white;
-text-align:center;
-padding:20px;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#eef4ff;color:#172554}
+header{background:linear-gradient(120deg,#075985,#0e7490);color:white;text-align:center;padding:20px}
 header h2{margin:0 0 8px}
-.back-admin{
-display:inline-block;
-background:white;
-color:#075985;
-text-decoration:none;
-border-radius:9px;
-padding:10px 14px;
-font-weight:bold;
-margin-top:12px;
-}
-.container{
-max-width:950px;
-margin:auto;
-padding:14px;
-}
-.card,.doc{
-background:white;
-border-radius:12px;
-padding:15px;
-margin:12px 0;
-box-shadow:0 2px 10px #0001;
-}
-.doc{
-background:#f8fbff;
-border:1px solid #bfdbfe;
-}
+.back-admin{display:inline-block;background:white;color:#075985;text-decoration:none;border-radius:9px;padding:10px 14px;font-weight:bold;margin-top:12px}
+.container{max-width:950px;margin:auto;padding:14px}
+.card,.doc{background:white;border-radius:12px;padding:15px;margin:12px 0;box-shadow:0 2px 10px #0001}
+.doc{background:#f8fbff;border:1px solid #bfdbfe}
 h3{color:#075985;margin-top:0}
-label{
-display:block;
-font-weight:bold;
-margin:8px 0;
-}
+label{display:block;font-weight:bold;margin:8px 0}
 input,select,button{font:inherit}
-input[type=text],input[type=tel],select{
-width:100%;
-padding:10px;
-border:1px solid #cbd5e1;
-border-radius:8px;
-margin:4px 0 10px;
-}
-input[type=file]{
-max-width:100%;
-margin:8px 0;
-}
-button{
-border:0;
-border-radius:8px;
-padding:10px 12px;
-background:#075985;
-color:white;
-cursor:pointer;
-font-weight:bold;
-}
-button:disabled{
-opacity:.45;
-cursor:wait;
-}
+input[type=text],input[type=tel],select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin:4px 0 10px}
+input[type=file]{max-width:100%;margin:8px 0}
+button{border:0;border-radius:8px;padding:10px 12px;background:#075985;color:white;cursor:pointer;font-weight:bold}
+button:disabled{opacity:.45;cursor:wait}
 .primary{width:100%}
-.green{background:#15803d}
-.blue{background:#2563eb}
-.orange{background:#c2410c}
-.purple{background:#6d28d9}
-.red{background:#b91c1c}
-.hint{
-font-size:13px;
-color:#475569;
-}
-.doc-head{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:8px;
-flex-wrap:wrap;
-}
-.doc-title{
-font-size:17px;
-font-weight:bold;
-color:#075985;
-}
-.actions{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:7px;
-margin:12px 0 4px;
-}
-.size-controls{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:10px;
-}
-.size-controls label{
-font-size:13px;
-}
+.green{background:#15803d}.blue{background:#2563eb}.orange{background:#c2410c}.purple{background:#6d28d9}.red{background:#b91c1c}
+.hint{font-size:13px;color:#475569}
+.doc-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.doc-title{font-size:17px;font-weight:bold;color:#075985}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0 4px}
+.size-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.size-controls label{font-size:13px}
 .check{font-weight:normal}
-.preview{
-max-width:125px;
-max-height:110px;
-object-fit:contain;
-border:1px solid #cbd5e1;
-border-radius:6px;
-}
-.thumbs{
-display:flex;
-gap:6px;
-flex-wrap:wrap;
-}
-.status{
-font-size:13px;
-color:#15803d;
-font-weight:bold;
-margin-top:8px;
-}
+.preview{max-width:125px;max-height:110px;object-fit:contain;border:1px solid #cbd5e1;border-radius:6px}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}
+.status{font-size:13px;color:#15803d;font-weight:bold;margin-top:8px}
 .error{color:#b91c1c}
-.auto-note{
-background:#eff6ff;
-padding:10px;
-border-radius:8px;
-font-size:13px;
-}
-.row{
-display:flex;
-gap:8px;
-flex-wrap:wrap;
-}
+.auto-note{background:#eff6ff;padding:10px;border-radius:8px;font-size:13px;line-height:1.6}
+.row{display:flex;gap:8px;flex-wrap:wrap}
 .row button{flex:1}
-footer{
-text-align:center;
-color:#64748b;
-padding:15px;
-}
-@media(max-width:550px){
-.actions{grid-template-columns:1fr 1fr}
-.size-controls{grid-template-columns:1fr}
-}
+footer{text-align:center;color:#64748b;padding:15px}
+@media(max-width:550px){.actions{grid-template-columns:1fr 1fr}.size-controls{grid-template-columns:1fr}}
 </style>
 </head>
 
 <body>
-
 <header>
 <h2>सेवा कॉम्प्युटर नेरड</h2>
 Customer Document Folder Manager<br>
-<a class="back-admin" href="./admin.html">
-← Admin Dashboard
-</a>
+<a class="back-admin" href="./admin.html">← Admin Dashboard</a>
 </header>
 
 <div class="container">
 
 <div class="card">
 <h3>ग्राहक माहिती</h3>
-
 <label>ग्राहकाचे पूर्ण नाव</label>
-<input id="customerName" type="text"
-placeholder="ग्राहकाचे नाव">
-
+<input id="customerName" type="text" placeholder="ग्राहकाचे नाव">
 <label>मोबाईल नंबर</label>
-<input id="mobile" type="tel"
-maxlength="10" placeholder="10 अंकी नंबर">
+<input id="mobile" type="tel" maxlength="10" placeholder="10 अंकी नंबर">
 </div>
 
 <div class="card">
 <h3>Automatic Page Crop आणि फोटो सुधारणा</h3>
 
-<label class="check">
-<input type="checkbox" id="crop" checked>
-Automatic Crop
-</label>
-
-<label class="check">
-<input type="checkbox" id="clean" checked>
-फोटो हलका व स्पष्ट करा
-</label>
-
-<label class="check">
-<input type="checkbox" id="straighten">
-तिरका फोटो सरळ करण्याचा प्रयत्न करा
-</label>
+<label class="check"><input type="checkbox" id="crop" checked> Automatic Crop</label>
+<label class="check"><input type="checkbox" id="clean" checked> काळसरपणा व सावली कमी करून स्वच्छ करा</label>
+<label class="check"><input type="checkbox" id="straighten"> तिरका फोटो सरळ करण्याचा प्रयत्न करा</label>
 
 <p class="auto-note">
-फोटो निवडल्यानंतर पानाच्या चार कडा शोधून पूर्ण कागदपत्र Crop व सरळ करण्याचा प्रयत्न होईल.
-प्रकाश, कॉन्ट्रास्ट आणि वाचनीयता हलकी सुधारली जाईल. कडा स्पष्ट दिसत नसल्यास मूळ फोटो सुरक्षित ठेवला जाईल.
-प्रत्येक कागदपत्रासमोर Print, Save आणि WhatsApp पर्याय उपलब्ध आहेत.
+फोटो निवडल्यानंतर पानाच्या चार कडा शोधून Crop करण्याचा प्रयत्न होईल.
+कागदपत्रावरील सावली, काळसरपणा आणि असमान प्रकाश कमी केला जाईल.
+पार्श्वभाग स्वच्छ करून अक्षरे वाचण्यायोग्य ठेवण्याचा प्रयत्न केला जाईल.
+मूळ फोटो बदलला जाणार नाही. कडा सापडल्या नाहीत तर मूळ फोटो वापरला जाईल.
 </p>
 </div>
 
 <div class="card">
 <h3>स्वतंत्र कागदपत्रे</h3>
-<p class="hint">
-प्रत्येक कागदपत्रासाठी फोटो निवडा.
-PDF आणि JPG आपोआप तयार होतील.
-</p>
-
+<p class="hint">प्रत्येक कागदपत्रासाठी फोटो निवडा. PDF आणि JPG तयार होतील.</p>
 <div id="documents"></div>
 </div>
 
 <div class="card">
 <h3>PDF → JPG</h3>
-
 <input type="file" id="pdfFile" accept=".pdf">
-
 <label>JPG कमाल साइज</label>
 <select id="pdfJpgSize"></select>
-
-<button class="primary blue" id="pdfToJpg">
-PDF → JPG तयार करा
-</button>
-
+<button class="primary blue" id="pdfToJpg">PDF → JPG तयार करा</button>
 <div id="pdfResults"></div>
 </div>
 
 <div class="card">
 <h3>Word → PDF</h3>
-
 <input type="file" id="wordFile" accept=".docx">
-
-<button class="primary blue" id="wordToPdf">
-Word → PDF तयार करा
-</button>
-
-<p class="hint">
-जटिल Word मांडणी किंवा फॉन्ट बदलू शकतात.
-</p>
-
+<button class="primary blue" id="wordToPdf">Word → PDF तयार करा</button>
+<p class="hint">जटिल Word मांडणी किंवा फॉन्ट बदलू शकतात.</p>
 <div id="wordResults"></div>
 </div>
 
 <div class="card">
 <h3>All JPG → One PDF</h3>
-
-<input type="file" id="allFiles"
-accept="image/jpeg,image/png,image/webp" multiple>
-
+<input type="file" id="allFiles" accept="image/jpeg,image/png,image/webp" multiple>
 <div id="allPreview" class="thumbs"></div>
-
 <label>PDF कमाल साइज</label>
 <select id="mergeSize"></select>
-
-<button class="primary" id="merge">
-सर्व फोटो एक PDF करा
-</button>
-
+<button class="primary" id="merge">सर्व फोटो एक PDF करा</button>
 <div id="mergeResults"></div>
 </div>
 
 <div class="card">
 <h3>ZIP Download</h3>
-
-<button class="primary purple" id="zipBtn">
-सर्व तयार फाइल्स ZIP मध्ये डाउनलोड करा
-</button>
-
+<button class="primary purple" id="zipBtn">सर्व तयार फाइल्स ZIP मध्ये डाउनलोड करा</button>
 <div id="zipStatus" class="status"></div>
 </div>
 
-<div class="card">
-<div id="status" class="status" role="status"></div>
-</div>
-
+<div class="card"><div id="status" class="status" role="status"></div></div>
 </div>
 
 <footer>© Seva Computer Nerad | Digital Services</footer>
@@ -287,55 +123,28 @@ accept="image/jpeg,image/png,image/webp" multiple>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<!-- कागदपत्राच्या चार कडा शोधणे व Perspective Crop -->
 <script async src="https://docs.opencv.org/4.x/opencv.js"></script>
 
 <script>
 const $=id=>document.getElementById(id);
 
 const names=[
-'Domicile Certificate',
-'Caste Certificate',
-'SSC Marksheet',
-'HSC Marksheet',
-'Non Criminal Certificate',
-'Non Creamy Layer',
-'Aadhaar Card',
-'Voting Card',
-'Ration Card',
-'Final Marksheet',
-'Diploma Marksheet',
-'ITI Marksheet',
-'DOB Certificate',
-'Income Certificate',
-'TC',
-'BA Marksheet',
-'BSc Marksheet',
-'BCom Marksheet',
-'MA Marksheet',
-'BPL Card',
-'Bonafide College Certificate',
-'PAN Card',
-'Bank Passbook',
-'e-Shram Card',
-'Ayushman Card',
-'Farmer ID',
-'Other Card'
+'Domicile Certificate','Caste Certificate','SSC Marksheet','HSC Marksheet',
+'Non Criminal Certificate','Non Creamy Layer','Aadhaar Card','Voting Card',
+'Ration Card','Final Marksheet','Diploma Marksheet','ITI Marksheet',
+'DOB Certificate','Income Certificate','TC','BA Marksheet','BSc Marksheet',
+'BCom Marksheet','MA Marksheet','BPL Card','Bonafide College Certificate',
+'PAN Card','Bank Passbook','e-Shram Card','Ayushman Card','Farmer ID','Other Card'
 ];
 
 const dual=new Set([
-'Aadhaar Card','Voting Card','Ration Card',
-'BPL Card','PAN Card','Bank Passbook',
-'e-Shram Card','Ayushman Card',
-'Farmer ID','Other Card'
+'Aadhaar Card','Voting Card','Ration Card','BPL Card','PAN Card',
+'Bank Passbook','e-Shram Card','Ayushman Card','Farmer ID','Other Card'
 ]);
 
 const sizes=[
-['75 KB',75],['100 KB',100],
-['150 KB',150],['200 KB',200],
-['300 KB',300],['500 KB',500],
-['750 KB',750],['1 MB',1024],
+['75 KB',75],['100 KB',100],['150 KB',150],['200 KB',200],
+['300 KB',300],['500 KB',500],['750 KB',750],['1 MB',1024],
 ['1.5 MB',1536],['2 MB',2048]
 ];
 
@@ -345,13 +154,10 @@ const rows=[];
 function fillSize(sel){
 sizes.forEach(([label,value])=>{
 const o=document.createElement('option');
-o.value=value;
-o.textContent=label;
-o.selected=value===500;
+o.value=value;o.textContent=label;o.selected=value===500;
 sel.append(o);
 });
 }
-
 fillSize($('pdfJpgSize'));
 fillSize($('mergeSize'));
 
@@ -360,11 +166,7 @@ return String(s||'Customer').trim()
 .replace(/[^\p{L}\p{M}\p{N}_-]+/gu,'_')
 .replace(/^_+|_+$/g,'')||'Customer';
 }
-
-function customer(){
-return $('customerName').value.trim()||'Customer';
-}
-
+function customer(){return $('customerName').value.trim()||'Customer'}
 function status(msg,error=false){
 $('status').textContent=msg;
 $('status').className='status'+(error?' error':'');
@@ -372,63 +174,77 @@ $('status').className='status'+(error?' error':'');
 
 function preview(files,area){
 area.replaceChildren();
-
 for(const f of files){
 const im=new Image();
-im.className='preview';
-im.alt=f.name;
+im.className='preview';im.alt=f.name;
 const url=URL.createObjectURL(f);
 im.onload=()=>URL.revokeObjectURL(url);
 im.onerror=()=>URL.revokeObjectURL(url);
-im.src=url;
-area.append(im);
+im.src=url;area.append(im);
 }
 }
 
-async function readImage(file){
-if(!file.type.startsWith('image/'))
-throw Error('फोटो निवडा.');
+/* सावली आणि असमान प्रकाश कमी करणे */
+function cleanDocument(canvas){
+const w=canvas.width,h=canvas.height;
+const ctx=canvas.getContext('2d',{willReadFrequently:true});
+const source=ctx.getImageData(0,0,w,h);
+const src=source.data;
 
-if(file.size>15*1024*1024)
-throw Error('फोटो 15 MB पेक्षा लहान हवा.');
+const small=document.createElement('canvas');
+small.width=Math.max(1,Math.round(w/24));
+small.height=Math.max(1,Math.round(h/24));
 
-const url=URL.createObjectURL(file);
+const sm=small.getContext('2d');
+sm.drawImage(canvas,0,0,small.width,small.height);
 
-try{
-const im=new Image();
-im.src=url;
-await im.decode();
+const light=document.createElement('canvas');
+light.width=w;light.height=h;
+const lx=light.getContext('2d',{willReadFrequently:true});
+lx.filter='blur(18px)';
+lx.drawImage(small,0,0,w,h);
+lx.filter='none';
 
-const scale=Math.min(
-1,2000/Math.max(im.width,im.height)
-);
+const bg=lx.getImageData(0,0,w,h).data;
+const out=ctx.createImageData(w,h);
+const dst=out.data;
 
-let c=document.createElement('canvas');
-c.width=Math.max(1,Math.round(im.width*scale));
-c.height=Math.max(1,Math.round(im.height*scale));
+for(let i=0;i<src.length;i+=4){
+ const r=src[i],g=src[i+1],b=src[i+2];
+ const original=(r+g+b)/3;
+ const illumination=(bg[i]+bg[i+1]+bg[i+2])/3;
 
-let x=c.getContext('2d');
-x.fillStyle='white';
-x.fillRect(0,0,c.width,c.height);
+ // सावलीच्या भागाला मर्यादित प्रकाश सुधारणा
+ const safeLight=Math.max(105,illumination);
+ const gain=Math.min(1.42,235/safeLight);
 
-if($('clean').checked)
-x.filter='brightness(1.04) contrast(1.05)';
+ let nr=r*gain;
+ let ng=g*gain;
+ let nb=b*gain;
 
-x.drawImage(im,0,0,c.width,c.height);
-x.filter='none';
+ // अक्षरे काळी ठेवून कॉन्ट्रास्ट सुधारणे
+ nr=128+(nr-128)*1.12;
+ ng=128+(ng-128)*1.12;
+ nb=128+(nb-128)*1.12;
 
-if($('straighten').checked){
-c=straighten(c);
+ // कागदाचा फिकट भाग स्वच्छ पांढरा करणे
+ if(original>165 && original>illumination-24){
+   const whiten=Math.min(0.82,(original-165)/100);
+   nr=nr+(255-nr)*whiten;
+   ng=ng+(255-ng)*whiten;
+   nb=nb+(255-nb)*whiten;
+ }
+
+ dst[i]=Math.max(0,Math.min(255,nr));
+ dst[i+1]=Math.max(0,Math.min(255,ng));
+ dst[i+2]=Math.max(0,Math.min(255,nb));
+ dst[i+3]=src[i+3];
 }
 
-if($('crop').checked){
-c=await autoCrop(c);
-}
-
-return c;
-}finally{
-URL.revokeObjectURL(url);
-}
+const result=document.createElement('canvas');
+result.width=w;result.height=h;
+result.getContext('2d').putImageData(out,0,0);
+return result;
 }
 
 function straighten(c){
@@ -436,834 +252,419 @@ const small=document.createElement('canvas');
 const scale=Math.min(1,280/c.width);
 small.width=Math.max(1,Math.round(c.width*scale));
 small.height=Math.max(1,Math.round(c.height*scale));
-
 const x=small.getContext('2d',{willReadFrequently:true});
 x.drawImage(c,0,0,small.width,small.height);
 
 const w=small.width,h=small.height;
 const data=x.getImageData(0,0,w,h).data;
-
 let best=0,bestScore=-Infinity;
 
 for(let a=-5;a<=5;a+=0.5){
 const rad=a*Math.PI/180;
 const bins=new Float64Array(h*2+10);
-
 for(let y=0;y<h;y+=2){
 for(let xx=0;xx<w;xx+=2){
 const k=(y*w+xx)*4;
 const gray=(data[k]+data[k+1]+data[k+2])/3;
-
 if(gray<150){
-const yy=Math.round(
-(y-h/2)*Math.cos(rad)+
-(xx-w/2)*Math.sin(rad)+h
-);
+const yy=Math.round((y-h/2)*Math.cos(rad)+(xx-w/2)*Math.sin(rad)+h);
 if(yy>=0&&yy<bins.length)bins[yy]++;
 }
 }
 }
-
 let score=0;
 for(const v of bins)score+=v*v;
-
-if(score>bestScore){
-bestScore=score;
-best=a;
+if(score>bestScore){bestScore=score;best=a}
 }
-}
-
 if(Math.abs(best)<0.4)return c;
 
 const rad=best*Math.PI/180;
 const out=document.createElement('canvas');
-
-out.width=Math.ceil(
-Math.abs(c.width*Math.cos(rad))+
-Math.abs(c.height*Math.sin(rad))
-);
-
-out.height=Math.ceil(
-Math.abs(c.height*Math.cos(rad))+
-Math.abs(c.width*Math.sin(rad))
-);
-
+out.width=Math.ceil(Math.abs(c.width*Math.cos(rad))+Math.abs(c.height*Math.sin(rad)));
+out.height=Math.ceil(Math.abs(c.height*Math.cos(rad))+Math.abs(c.width*Math.sin(rad)));
 const ctx=out.getContext('2d');
-ctx.fillStyle='white';
-ctx.fillRect(0,0,out.width,out.height);
+ctx.fillStyle='white';ctx.fillRect(0,0,out.width,out.height);
 ctx.translate(out.width/2,out.height/2);
 ctx.rotate(rad);
 ctx.drawImage(c,-c.width/2,-c.height/2);
-
 return out;
 }
 
-async function waitForOpenCV(timeout=15000){
- const started=Date.now();
- while(Date.now()-started<timeout){
-  if(window.cv && cv.Mat && cv.getPerspectiveTransform) return true;
-  await new Promise(resolve=>setTimeout(resolve,100));
- }
- return false;
+async function waitForOpenCV(timeout=20000){
+const started=Date.now();
+while(Date.now()-started<timeout){
+if(window.cv&&cv.Mat&&cv.getPerspectiveTransform)return true;
+await new Promise(r=>setTimeout(r,100));
+}
+return false;
 }
 
-/* पूर्ण पानाच्या चार कडा शोधून perspective correction */
+/* कागदपत्राच्या चार कडा शोधून Crop */
 async function autoCrop(c){
- const ready=await waitForOpenCV();
- if(!ready) return c; // OpenCV उपलब्ध नसेल तर चुकीचा crop न करता मूळ फोटो ठेवा
+if(!await waitForOpenCV())return c;
+let mats=[];
+try{
+const src=cv.imread(c);mats.push(src);
+const small=new cv.Mat();mats.push(small);
+const scale=Math.min(1,1200/Math.max(c.width,c.height));
+if(scale<1)cv.resize(src,small,new cv.Size(
+Math.round(src.cols*scale),Math.round(src.rows*scale)));
+else src.copyTo(small);
 
- let src=null,small=null,gray=null,blur=null,edges=null,
-     kernel=null,contours=null,hierarchy=null,approx=null,
-     srcPts=null,dstPts=null,M=null,warped=null;
- try{
-  src=cv.imread(c);
+const gray=new cv.Mat();mats.push(gray);
+const blur=new cv.Mat();mats.push(blur);
+const edges=new cv.Mat();mats.push(edges);
+cv.cvtColor(small,gray,cv.COLOR_RGBA2GRAY);
+cv.GaussianBlur(gray,blur,new cv.Size(5,5),0);
+cv.Canny(blur,edges,45,140);
 
-  // कडा शोधण्यासाठी लहान प्रतिमा वापरल्याने प्रक्रिया जलद होते
-  const detectScale=Math.min(1,1200/Math.max(c.width,c.height));
-  small=new cv.Mat();
-  if(detectScale<1){
-   cv.resize(src,small,new cv.Size(
-    Math.max(1,Math.round(src.cols*detectScale)),
-    Math.max(1,Math.round(src.rows*detectScale))
-   ));
-  }else{
-   src.copyTo(small);
-  }
+const kernel=cv.Mat.ones(3,3,cv.CV_8U);mats.push(kernel);
+cv.dilate(edges,edges,kernel);
 
-  gray=new cv.Mat();
-  blur=new cv.Mat();
-  edges=new cv.Mat();
-  cv.cvtColor(small,gray,cv.COLOR_RGBA2GRAY);
-  cv.GaussianBlur(gray,blur,new cv.Size(5,5),0);
-  cv.Canny(blur,edges,45,140);
+const contours=new cv.MatVector();mats.push(contours);
+const hierarchy=new cv.Mat();mats.push(hierarchy);
+cv.findContours(edges,contours,hierarchy,cv.RETR_LIST,cv.CHAIN_APPROX_SIMPLE);
 
-  kernel=cv.Mat.ones(3,3,cv.CV_8U);
-  cv.dilate(edges,edges,kernel);
+let bestPoints=null,bestArea=0;
+const imageArea=small.cols*small.rows;
 
-  contours=new cv.MatVector();
-  hierarchy=new cv.Mat();
-  cv.findContours(edges,contours,hierarchy,cv.RETR_LIST,cv.CHAIN_APPROX_SIMPLE);
+for(let i=0;i<contours.size();i++){
+const contour=contours.get(i);
+const perimeter=cv.arcLength(contour,true);
+const approx=new cv.Mat();mats.push(approx);
+cv.approxPolyDP(contour,approx,0.02*perimeter,true);
+const area=Math.abs(cv.contourArea(contour));
 
-  let bestPoints=null;
-  let bestArea=0;
-  const imageArea=small.cols*small.rows;
+if(approx.rows===4&&area>imageArea*0.18&&area>bestArea&&cv.isContourConvex(approx)){
+bestPoints=[];
+for(let j=0;j<4;j++)bestPoints.push({x:approx.intAt(j,0),y:approx.intAt(j,1)});
+bestArea=area;
+}
+}
+if(!bestPoints)return c;
 
-  for(let i=0;i<contours.size();i++){
-   const contour=contours.get(i);
-   const perimeter=cv.arcLength(contour,true);
-   approx=new cv.Mat();
-   cv.approxPolyDP(contour,approx,0.02*perimeter,true);
+const sum=p=>p.x+p.y,diff=p=>p.x-p.y;
+const tl=bestPoints.reduce((a,b)=>sum(a)<sum(b)?a:b);
+const br=bestPoints.reduce((a,b)=>sum(a)>sum(b)?a:b);
+const tr=bestPoints.reduce((a,b)=>diff(a)>diff(b)?a:b);
+const bl=bestPoints.reduce((a,b)=>diff(a)<diff(b)?a:b);
+const factor=c.width/small.cols;
+const pts=[tl,tr,br,bl].map(p=>({x:p.x*factor,y:p.y*factor}));
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const width=Math.round(Math.max(dist(pts[0],pts[1]),dist(pts[3],pts[2])));
+const height=Math.round(Math.max(dist(pts[0],pts[3]),dist(pts[1],pts[2])));
+if(width<250||height<250)return c;
 
-   const area=Math.abs(cv.contourArea(contour));
-   if(approx.rows===4 && area>imageArea*0.18 &&
-      area>bestArea && cv.isContourConvex(approx)){
-    const pts=[];
-    for(let j=0;j<4;j++){
-     pts.push({
-      x:approx.intAt(j,0),
-      y:approx.intAt(j,1)
-     });
-    }
-    bestPoints=pts;
-    bestArea=area;
-   }
-   approx.delete();
-   approx=null;
-   contour.delete();
-  }
+const srcPts=cv.matFromArray(4,1,cv.CV_32FC2,pts.flatMap(p=>[p.x,p.y]));mats.push(srcPts);
+const dstPts=cv.matFromArray(4,1,cv.CV_32FC2,[0,0,width-1,0,width-1,height-1,0,height-1]);mats.push(dstPts);
+const M=cv.getPerspectiveTransform(srcPts,dstPts);mats.push(M);
+const warped=new cv.Mat();mats.push(warped);
+cv.warpPerspective(src,warped,M,new cv.Size(width,height),cv.INTER_CUBIC,cv.BORDER_CONSTANT,new cv.Scalar(255,255,255,255));
+const out=document.createElement('canvas');
+cv.imshow(out,warped);
+return out;
+}catch(e){
+console.warn('Crop error',e);
+return c;
+}finally{
+mats.forEach(m=>{try{m.delete()}catch(e){}});
+}
+}
 
-  if(!bestPoints) return c;
+async function readImage(file){
+if(!file.type.startsWith('image/'))throw Error('फोटो निवडा.');
+if(file.size>15*1024*1024)throw Error('फोटो 15 MB पेक्षा लहान हवा.');
+const url=URL.createObjectURL(file);
+try{
+const im=new Image();im.src=url;await im.decode();
+const scale=Math.min(1,2000/Math.max(im.width,im.height));
+let c=document.createElement('canvas');
+c.width=Math.max(1,Math.round(im.width*scale));
+c.height=Math.max(1,Math.round(im.height*scale));
+const x=c.getContext('2d');
+x.fillStyle='white';x.fillRect(0,0,c.width,c.height);
+x.drawImage(im,0,0,c.width,c.height);
 
-  // चार कोपरे: वर-डावे, वर-उजवे, खाली-उजवे, खाली-डावे
-  const sum=p=>p.x+p.y;
-  const diff=p=>p.x-p.y;
-  const tl=bestPoints.reduce((a,b)=>sum(a)<sum(b)?a:b);
-  const br=bestPoints.reduce((a,b)=>sum(a)>sum(b)?a:b);
-  const tr=bestPoints.reduce((a,b)=>diff(a)>diff(b)?a:b);
-  const bl=bestPoints.reduce((a,b)=>diff(a)<diff(b)?a:b);
-
-  const factor=c.width/small.cols;
-  const points=[tl,tr,br,bl].map(p=>({
-   x:p.x*factor,y:p.y*factor
-  }));
-
-  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-  const width=Math.round(Math.max(
-   distance(points[0],points[1]),
-   distance(points[3],points[2])
-  ));
-  const height=Math.round(Math.max(
-   distance(points[0],points[3]),
-   distance(points[1],points[2])
-  ));
-
-  if(width<250 || height<250) return c;
-
-  // पूर्ण आकाराच्या मूळ प्रतिमेवर perspective warp
-  srcPts=cv.matFromArray(4,1,cv.CV_32FC2,[
-   points[0].x,points[0].y,
-   points[1].x,points[1].y,
-   points[2].x,points[2].y,
-   points[3].x,points[3].y
-  ]);
-  dstPts=cv.matFromArray(4,1,cv.CV_32FC2,[
-   0,0,width-1,0,width-1,height-1,0,height-1
-  ]);
-  M=cv.getPerspectiveTransform(srcPts,dstPts);
-  warped=new cv.Mat();
-  cv.warpPerspective(src,warped,M,new cv.Size(width,height),
-   cv.INTER_CUBIC,cv.BORDER_CONSTANT,new cv.Scalar(255,255,255,255));
-
-  const out=document.createElement('canvas');
-  cv.imshow(out,warped);
-  return out;
- }catch(err){
-  console.warn('Automatic page crop:',err);
-  return c; // ओळख अयशस्वी झाल्यास मूळ फोटो सुरक्षित
- }finally{
-  [src,small,gray,blur,edges,kernel,contours,hierarchy,
-   approx,srcPts,dstPts,M,warped].forEach(mat=>{
-    if(mat){try{mat.delete();}catch(e){}}
-   });
- }
+if($('straighten').checked)c=straighten(c);
+if($('crop').checked)c=await autoCrop(c);
+if($('clean').checked)c=cleanDocument(c);
+return c;
+}finally{URL.revokeObjectURL(url)}
 }
 
 function jpgData(c,scale,q){
 const out=document.createElement('canvas');
 out.width=Math.max(1,Math.round(c.width*scale));
 out.height=Math.max(1,Math.round(c.height*scale));
-
 const x=out.getContext('2d');
-x.fillStyle='white';
-x.fillRect(0,0,out.width,out.height);
+x.fillStyle='white';x.fillRect(0,0,out.width,out.height);
 x.drawImage(c,0,0,out.width,out.height);
-
 return out.toDataURL('image/jpeg',q);
 }
 
 function dataBlob(data){
 const binary=atob(data.split(',')[1]);
 const bytes=new Uint8Array(binary.length);
-
-for(let i=0;i<binary.length;i++){
-bytes[i]=binary.charCodeAt(i);
-}
-
+for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
 return new Blob([bytes],{type:'image/jpeg'});
 }
 
 async function makePDF(canvases,max){
-if(!window.jspdf)
-throw Error('PDF library लोड झाली नाही.');
-
+if(!window.jspdf)throw Error('PDF library लोड झाली नाही.');
 for(const scale of [1,.85,.7,.55,.4,.3,.2,.12]){
 for(const q of [.9,.8,.65,.5,.35,.2]){
-const pdf=new window.jspdf.jsPDF(
-'p','mm','a4',true
-);
-
+const pdf=new window.jspdf.jsPDF('p','mm','a4',true);
 for(let i=0;i<canvases.length;i++){
 if(i>0)pdf.addPage();
-
-const c=canvases[i];
-const data=jpgData(c,scale,q);
+const c=canvases[i],data=jpgData(c,scale,q);
 const ratio=Math.min(194/c.width,281/c.height);
-const w=c.width*ratio;
-const h=c.height*ratio;
-
-pdf.addImage(
-data,'JPEG',
-(210-w)/2,(297-h)/2,w,h,
-undefined,'FAST'
-);
+const w=c.width*ratio,h=c.height*ratio;
+pdf.addImage(data,'JPEG',(210-w)/2,(297-h)/2,w,h,undefined,'FAST');
 }
-
 const blob=pdf.output('blob');
-
 if(blob.size<=max)return blob;
 }
 }
-
 throw Error('PDF साठी जास्त KB साइज निवडा.');
 }
 
 async function makeJPG(canvases,max){
-const c=document.createElement('canvas');
-
+let c=document.createElement('canvas');
 if(canvases.length===1){
-c.width=canvases[0].width;
-c.height=canvases[0].height;
+c.width=canvases[0].width;c.height=canvases[0].height;
 c.getContext('2d').drawImage(canvases[0],0,0);
 }else{
-c.width=1400;
-c.height=2000;
-
-const x=c.getContext('2d');
-x.fillStyle='white';
-x.fillRect(0,0,c.width,c.height);
-
+c.width=1400;c.height=2000;
+const x=c.getContext('2d');x.fillStyle='white';x.fillRect(0,0,c.width,c.height);
 const bh=c.height/canvases.length;
-
 canvases.forEach((im,i)=>{
-const ratio=Math.min(
-c.width/im.width,bh/im.height
-);
-const w=im.width*ratio;
-const h=im.height*ratio;
-
-x.drawImage(
-im,(c.width-w)/2,
-i*bh+(bh-h)/2,w,h
-);
+const ratio=Math.min(c.width/im.width,bh/im.height);
+const w=im.width*ratio,h=im.height*ratio;
+x.drawImage(im,(c.width-w)/2,i*bh+(bh-h)/2,w,h);
 });
 }
-
 for(const scale of [1,.85,.7,.55,.4,.3,.2,.12]){
 for(const q of [.9,.8,.65,.5,.35,.2]){
 const blob=dataBlob(jpgData(c,scale,q));
 if(blob.size<=max)return blob;
 }
 }
-
 throw Error('JPG साठी जास्त KB साइज निवडा.');
 }
 
 function download(blob,name){
 const url=URL.createObjectURL(blob);
-const a=document.createElement('a');
-a.href=url;
-a.download=name;
-document.body.append(a);
-a.click();
-a.remove();
-
+const a=document.createElement('a');a.href=url;a.download=name;
+document.body.append(a);a.click();a.remove();
 setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
 
 function printFile(blob){
 const url=URL.createObjectURL(blob);
 const win=window.open('','_blank');
-
-if(!win){
-URL.revokeObjectURL(url);
-alert('Pop-up परवानगी द्या.');
-return;
-}
-
-win.document.open();
-win.document.write(`
-<!DOCTYPE html>
-<html>
-<head>
-<title>Document Print</title>
-<style>
-body{margin:0;text-align:center}
-img{max-width:100%;max-height:95vh}
-iframe{width:100%;height:95vh;border:0}
-@media print{
-button{display:none}
-}
-</style>
-</head>
-<body>
-<button id="printBtn">Print</button>
-<div id="view"></div>
-</body>
-</html>
-`);
-win.document.close();
-
-const view=win.document.getElementById('view');
-
+if(!win){URL.revokeObjectURL(url);alert('Pop-up परवानगी द्या.');return}
 if(blob.type==='application/pdf'){
-const frame=win.document.createElement('iframe');
-frame.src=url;
-view.append(frame);
-
-win.document.getElementById('printBtn').onclick=()=>{
-try{
-frame.contentWindow.focus();
-frame.contentWindow.print();
-}catch(e){
-win.open(url,'_blank');
-}
-};
+win.document.write('<iframe style="width:100%;height:100vh;border:0" src="'+url+'"></iframe>');
+win.document.close();
+win.onload=()=>{win.focus();win.print()};
 }else{
-const im=win.document.createElement('img');
-im.src=url;
-view.append(im);
-
-win.document.getElementById('printBtn').onclick=()=>{
-win.focus();
-win.print();
-};
-
-im.onload=()=>setTimeout(()=>{
-win.focus();
-win.print();
-},300);
+win.document.write('<img style="max-width:100%;max-height:95vh" src="'+url+'">');
+win.document.close();
+win.onload=()=>{win.focus();win.print()};
 }
-
 setTimeout(()=>URL.revokeObjectURL(url),300000);
 }
 
 async function shareFile(blob,name){
 const mobile=$('mobile').value.trim();
-
-if(!/^\d{10}$/.test(mobile))
-throw Error('ग्राहकाचा 10 अंकी मोबाईल नंबर लिहा.');
-
+if(!/^\d{10}$/.test(mobile))throw Error('ग्राहकाचा 10 अंकी मोबाईल नंबर लिहा.');
 const file=new File([blob],name,{type:blob.type});
-
-const message=
-'नमस्कार '+customer()+
-', तुमचे '+name+' कागदपत्र पाठवत आहे.';
-
+const message='नमस्कार '+customer()+', तुमचे '+name+' कागदपत्र पाठवत आहे.';
 if(navigator.canShare&&navigator.canShare({files:[file]})){
-try{
-await navigator.share({
-files:[file],
-title:name,
-text:message
-});
-return;
-}catch(e){
-if(e.name==='AbortError')return;
+try{await navigator.share({files:[file],title:name,text:message});return}
+catch(e){if(e.name==='AbortError')return}
 }
-}
-
 download(blob,name);
-
-window.open(
-'https://wa.me/91'+mobile+
-'?text='+encodeURIComponent(message),
-'_blank'
-);
-
+window.open('https://wa.me/91'+mobile+'?text='+encodeURIComponent(message),'_blank');
 alert('फाइल डाउनलोड केली आहे. WhatsApp मध्ये Attach करा.');
 }
 
 function button(text,cls,fn){
-const b=document.createElement('button');
-b.type='button';
-b.textContent=text;
-b.className=cls;
-
-b.onclick=async()=>{
-try{
-await fn();
-}catch(e){
-alert(e.message);
-}
-};
-
+const b=document.createElement('button');b.type='button';b.textContent=text;b.className=cls;
+b.onclick=async()=>{try{await fn()}catch(e){alert(e.message)}};
 return b;
 }
 
 function addResult(blob,name,area){
 saved.set(name,blob);
-
-const box=document.createElement('div');
-box.className='doc';
-
-const title=document.createElement('div');
-title.className='doc-title';
-title.textContent=name;
-
-const size=document.createElement('div');
-size.className='hint';
-size.textContent=(blob.size/1024).toFixed(1)+' KB';
-
-const actions=document.createElement('div');
-actions.className='actions';
-
-actions.append(
-button('Print','orange',()=>printFile(blob)),
-button('Save','blue',()=>download(blob,name)),
-button('WhatsApp','green',()=>shareFile(blob,name))
-);
-
-box.append(title,size,actions);
-area.append(box);
+const box=document.createElement('div');box.className='doc';
+const title=document.createElement('div');title.className='doc-title';title.textContent=name;
+const size=document.createElement('div');size.className='hint';size.textContent=(blob.size/1024).toFixed(1)+' KB';
+const actions=document.createElement('div');actions.className='actions';
+actions.append(button('Print','orange',()=>printFile(blob)),button('Save','blue',()=>download(blob,name)),button('WhatsApp','green',()=>shareFile(blob,name)));
+box.append(title,size,actions);area.append(box);
 }
 
-/* प्रत्येक Document चे स्वतंत्र बटण */
-
+/* स्वतंत्र कागदपत्रे */
 names.forEach((name,index)=>{
-const box=document.createElement('div');
-box.className='doc';
+const box=document.createElement('div');box.className='doc';
+const title=document.createElement('div');title.className='doc-title';title.textContent=(index+1)+'. '+name;box.append(title);
 
-const title=document.createElement('div');
-title.className='doc-title';
-title.textContent=(index+1)+'. '+name;
-
-box.append(title);
-
-const sizeBox=document.createElement('div');
-sizeBox.className='size-controls';
-
-const pLabel=document.createElement('label');
-pLabel.textContent='PDF साइज';
-
-const pSize=document.createElement('select');
-fillSize(pSize);
-pLabel.append(pSize);
-
-const jLabel=document.createElement('label');
-jLabel.textContent='JPG साइज';
-
-const jSize=document.createElement('select');
-fillSize(jSize);
-jLabel.append(jSize);
-
-sizeBox.append(pLabel,jLabel);
-box.append(sizeBox);
+const sizeBox=document.createElement('div');sizeBox.className='size-controls';
+const pLabel=document.createElement('label');pLabel.textContent='PDF साइज';
+const pSize=document.createElement('select');fillSize(pSize);pLabel.append(pSize);
+const jLabel=document.createElement('label');jLabel.textContent='JPG साइज';
+const jSize=document.createElement('select');fillSize(jSize);jLabel.append(jSize);
+sizeBox.append(pLabel,jLabel);box.append(sizeBox);
 
 let custom=null;
-
-if(name==='Other Card'){
-custom=document.createElement('input');
-custom.type='text';
-custom.placeholder='कागदपत्राचे नाव';
-box.append(custom);
-}
+if(name==='Other Card'){custom=document.createElement('input');custom.type='text';custom.placeholder='कागदपत्राचे नाव';box.append(custom)}
 
 const file=document.createElement('input');
-file.type='file';
-file.accept='image/jpeg,image/png,image/webp';
-file.multiple=dual.has(name);
-box.append(file);
+file.type='file';file.accept='image/jpeg,image/png,image/webp';file.multiple=dual.has(name);box.append(file);
 
-const hint=document.createElement('div');
-hint.className='hint';
-
-hint.textContent=dual.has(name)
-?'Front आणि Back क्रमाने निवडा. जास्तीत जास्त 2 फोटो.'
-:'एक फोटो निवडा.';
-
+const hint=document.createElement('div');hint.className='hint';
+hint.textContent=dual.has(name)?'Front आणि Back क्रमाने निवडा. जास्तीत जास्त 2 फोटो.':'एक फोटो निवडा.';
 box.append(hint);
 
-const thumbs=document.createElement('div');
-thumbs.className='thumbs';
-box.append(thumbs);
+const thumbs=document.createElement('div');thumbs.className='thumbs';box.append(thumbs);
+const msg=document.createElement('div');msg.className='status';box.append(msg);
+const actions=document.createElement('div');actions.className='actions';
 
-const msg=document.createElement('div');
-msg.className='status';
-box.append(msg);
-
-const actions=document.createElement('div');
-actions.className='actions';
-
-let pdfBlob=null,jpgBlob=null;
-let version=0;
-let base='';
-let pending=null;
+let pdfBlob=null,jpgBlob=null,version=0,base='';
 
 function clear(){
-pdfBlob=null;
-jpgBlob=null;
-
-actions.querySelectorAll('button').forEach(b=>{
-b.disabled=true;
-});
+pdfBlob=null;jpgBlob=null;
+actions.querySelectorAll('button').forEach(b=>b.disabled=true);
 }
 
 async function generate(){
-const v=++version;
-clear();
-
-if(!file.files.length){
-msg.textContent='';
-return;
-}
-
+const v=++version;clear();
+if(!file.files.length){msg.textContent='';return}
 try{
 const files=[...file.files];
-
-if(files.length>(dual.has(name)?2:1))
-throw Error('योग्य फोटो संख्या निवडा.');
-
+if(files.length>(dual.has(name)?2:1))throw Error('योग्य फोटो संख्या निवडा.');
 const docName=custom?custom.value.trim():name;
-
-if(!docName)
-throw Error('कागदपत्राचे नाव लिहा.');
-
+if(!docName)throw Error('कागदपत्राचे नाव लिहा.');
 base=safe(customer())+'_'+safe(docName);
-
-msg.textContent='PDF आणि JPG तयार होत आहेत...';
+msg.textContent='फोटो Crop व Clean होत आहे...';
 msg.className='status';
-
 const cs=[];
-
-for(const f of files){
-cs.push(await readImage(f));
-}
-
+for(const f of files)cs.push(await readImage(f));
 const pdf=await makePDF(cs,Number(pSize.value)*1024);
 const jpg=await makeJPG(cs,Number(jSize.value)*1024);
-
 if(v!==version)return;
-
-pdfBlob=pdf;
-jpgBlob=jpg;
-
-saved.set(base+'.pdf',pdf);
-saved.set(base+'.jpg',jpg);
-
-actions.querySelectorAll('button').forEach(b=>{
-b.disabled=false;
-});
-
-msg.textContent=
-'तयार! PDF: '+(pdf.size/1024).toFixed(1)+
-' KB | JPG: '+(jpg.size/1024).toFixed(1)+' KB';
-
+pdfBlob=pdf;jpgBlob=jpg;
+saved.set(base+'.pdf',pdf);saved.set(base+'.jpg',jpg);
+actions.querySelectorAll('button').forEach(b=>b.disabled=false);
+msg.textContent='तयार! PDF: '+(pdf.size/1024).toFixed(1)+' KB | JPG: '+(jpg.size/1024).toFixed(1)+' KB';
 }catch(e){
 if(v!==version)return;
-msg.textContent=e.message;
-msg.className='status error';
+msg.textContent=e.message;msg.className='status error';
 }
 }
 
-const printBtn=button('Print','orange',()=>{
-if(pdfBlob)printFile(pdfBlob);
-});
+actions.append(
+button('Print','orange',()=>{if(pdfBlob)printFile(pdfBlob)}),
+button('Save PDF','blue',()=>{if(pdfBlob)download(pdfBlob,base+'.pdf')}),
+button('Save JPG','purple',()=>{if(jpgBlob)download(jpgBlob,base+'.jpg')}),
+button('WhatsApp','green',()=>{if(pdfBlob)return shareFile(pdfBlob,base+'.pdf')})
+);
+box.append(actions);clear();
 
-const pdfBtn=button('Save PDF','blue',()=>{
-if(pdfBlob)download(pdfBlob,base+'.pdf');
-});
-
-const jpgBtn=button('Save JPG','purple',()=>{
-if(jpgBlob)download(jpgBlob,base+'.jpg');
-});
-
-const waBtn=button('WhatsApp','green',()=>{
-if(pdfBlob)return shareFile(pdfBlob,base+'.pdf');
-});
-
-actions.append(printBtn,pdfBtn,jpgBtn,waBtn);
-box.append(actions);
-
-clear();
-
-file.onchange=()=>{
-preview(file.files,thumbs);
-generate();
-};
-
-pSize.onchange=generate;
-jSize.onchange=generate;
-
+file.onchange=()=>{preview(file.files,thumbs);generate()};
+pSize.onchange=generate;jSize.onchange=generate;
 if(custom)custom.onchange=generate;
-
 $('documents').append(box);
-
 rows.push({file,generate});
 });
 
-$('customerName').addEventListener('change',()=>{
-rows.forEach(r=>{
-if(r.file.files.length)r.generate();
-});
-});
+$('customerName').addEventListener('change',()=>rows.forEach(r=>{if(r.file.files.length)r.generate()}));
 
 /* All JPG to One PDF */
-
-$('allFiles').onchange=()=>{
-preview($('allFiles').files,$('allPreview'));
-};
+$('allFiles').onchange=()=>preview($('allFiles').files,$('allPreview'));
 
 $('merge').onclick=async()=>{
 const btn=$('merge');
-
 try{
 const files=[...$('allFiles').files];
-
-if(!files.length)
-throw Error('फोटो निवडा.');
-
-btn.disabled=true;
-status('PDF तयार होत आहे...');
-
+if(!files.length)throw Error('फोटो निवडा.');
+btn.disabled=true;status('PDF तयार होत आहे...');
 const cs=[];
-
-for(const f of files){
-cs.push(await readImage(f));
-}
-
-const blob=await makePDF(
-cs,Number($('mergeSize').value)*1024
-);
-
+for(const f of files)cs.push(await readImage(f));
+const blob=await makePDF(cs,Number($('mergeSize').value)*1024);
 $('mergeResults').replaceChildren();
-
-addResult(
-blob,safe(customer())+'_All_Documents.pdf',
-$('mergeResults')
-);
-
+addResult(blob,safe(customer())+'_All_Documents.pdf',$('mergeResults'));
 status('PDF तयार झाला.');
-
-}catch(e){
-status(e.message,true);
-}finally{
-btn.disabled=false;
-}
+}catch(e){status(e.message,true)}
+finally{btn.disabled=false}
 };
 
 /* PDF to JPG */
-
 $('pdfToJpg').onclick=async()=>{
 const btn=$('pdfToJpg');
-
 try{
 const file=$('pdfFile').files[0];
-
 if(!file)throw Error('PDF निवडा.');
-
-if(!window.pdfjsLib)
-throw Error('PDF library लोड झाली नाही.');
-
+if(!window.pdfjsLib)throw Error('PDF library लोड झाली नाही.');
 btn.disabled=true;
-
-pdfjsLib.GlobalWorkerOptions.workerSrc=
-'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-
-const doc=await pdfjsLib.getDocument({
-data:await file.arrayBuffer()
-}).promise;
-
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
 $('pdfResults').replaceChildren();
-
 for(let i=1;i<=doc.numPages;i++){
 status('पान '+i+' तयार होत आहे...');
-
 const page=await doc.getPage(i);
 const viewport=page.getViewport({scale:1.8});
-
 const c=document.createElement('canvas');
-c.width=Math.ceil(viewport.width);
-c.height=Math.ceil(viewport.height);
-
-await page.render({
-canvasContext:c.getContext('2d'),
-viewport
-}).promise;
-
-const blob=await makeJPG(
-[c],Number($('pdfJpgSize').value)*1024
-);
-
-const name=safe(file.name.replace(/\.pdf$/i,''))+
-'_Page_'+i+'.jpg';
-
+c.width=Math.ceil(viewport.width);c.height=Math.ceil(viewport.height);
+await page.render({canvasContext:c.getContext('2d'),viewport}).promise;
+const blob=await makeJPG([c],Number($('pdfJpgSize').value)*1024);
+const name=safe(file.name.replace(/\.pdf$/i,''))+'_Page_'+i+'.jpg';
 addResult(blob,name,$('pdfResults'));
 }
-
 status('PDF → JPG पूर्ण झाले.');
-
-}catch(e){
-status(e.message,true);
-}finally{
-btn.disabled=false;
-}
+}catch(e){status(e.message,true)}
+finally{btn.disabled=false}
 };
 
 /* Word to PDF */
-
 $('wordToPdf').onclick=async()=>{
-const btn=$('wordToPdf');
-let wrap=null;
-
+const btn=$('wordToPdf');let wrap=null;
 try{
 const file=$('wordFile').files[0];
-
 if(!file)throw Error('Word DOCX फाइल निवडा.');
-
-if(!window.mammoth||!window.jspdf)
-throw Error('Word/PDF library लोड झाली नाही.');
-
-btn.disabled=true;
-status('Word → PDF तयार होत आहे...');
-
-const converted=await mammoth.convertToHtml({
-arrayBuffer:await file.arrayBuffer()
-});
-
+if(!window.mammoth||!window.jspdf)throw Error('Word/PDF library लोड झाली नाही.');
+btn.disabled=true;status('Word → PDF तयार होत आहे...');
+const converted=await mammoth.convertToHtml({arrayBuffer:await file.arrayBuffer()});
 wrap=document.createElement('div');
-wrap.style.cssText=
-'position:absolute;left:-10000px;top:0;'+
-'width:700px;padding:25px;background:white;'+
-'color:black;font-family:Arial;';
-
-wrap.innerHTML=converted.value||
-'<p>Document रिकामे आहे.</p>';
-
+wrap.style.cssText='position:absolute;left:-10000px;top:0;width:700px;padding:25px;background:white;color:black;font-family:Arial;';
+wrap.innerHTML=converted.value||'<p>Document रिकामे आहे.</p>';
 document.body.append(wrap);
-
 const pdf=new window.jspdf.jsPDF('p','mm','a4');
-
-await pdf.html(wrap,{
-x:12,y:12,width:186,windowWidth:700,
-autoPaging:'text',
-html2canvas:{scale:1,useCORS:true}
-});
-
+await pdf.html(wrap,{x:12,y:12,width:186,windowWidth:700,autoPaging:'text',html2canvas:{scale:1,useCORS:true}});
 $('wordResults').replaceChildren();
-
-addResult(
-pdf.output('blob'),
-safe(file.name.replace(/\.docx$/i,''))+'.pdf',
-$('wordResults')
-);
-
+addResult(pdf.output('blob'),safe(file.name.replace(/\.docx$/i,''))+'.pdf',$('wordResults'));
 status('Word → PDF तयार झाला.');
-
-}catch(e){
-status(e.message,true);
-}finally{
-if(wrap)wrap.remove();
-btn.disabled=false;
-}
+}catch(e){status(e.message,true)}
+finally{if(wrap)wrap.remove();btn.disabled=false}
 };
 
 /* ZIP Download */
-
 $('zipBtn').onclick=async()=>{
 const btn=$('zipBtn');
-
 try{
-if(!saved.size)
-throw Error('आधी कागदपत्र तयार करा.');
-
-if(!window.JSZip)
-throw Error('ZIP library लोड झाली नाही.');
-
-btn.disabled=true;
-$('zipStatus').textContent='ZIP तयार होत आहे...';
-
+if(!saved.size)throw Error('आधी कागदपत्र तयार करा.');
+if(!window.JSZip)throw Error('ZIP library लोड झाली नाही.');
+btn.disabled=true;$('zipStatus').textContent='ZIP तयार होत आहे...';
 const zip=new JSZip();
 const folder=zip.folder(safe(customer())+'_Documents');
-
-for(const [name,blob] of saved){
-folder.file(name,blob);
-}
-
+for(const [name,blob] of saved)folder.file(name,blob);
 const blob=await zip.generateAsync({type:'blob'});
-
-download(
-blob,safe(customer())+'_Documents.zip'
-);
-
+download(blob,safe(customer())+'_Documents.zip');
 $('zipStatus').textContent='ZIP तयार झाली.';
-
-}catch(e){
-$('zipStatus').textContent=e.message;
-}finally{
-btn.disabled=false;
-}
+}catch(e){$('zipStatus').textContent=e.message}
+finally{btn.disabled=false}
 };
 </script>
-
 </body>
 </html>
