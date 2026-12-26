@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="mr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QR Print Service | Seva Computer</title>
+<style>body{margin:0;font-family:Arial,sans-serif;background:#eef4ff;color:#172554}header{background:linear-gradient(120deg,#075985,#0e7490);color:white;padding:22px;text-align:center}main{max-width:850px;margin:auto;padding:16px}section{background:white;padding:18px;border-radius:16px;margin-bottom:16px;box-shadow:0 3px 14px #0001}button,.btn{background:#075985;color:white;border:0;border-radius:9px;padding:12px 16px;cursor:pointer;margin:5px 2px;font-size:16px}input,select{width:100%;box-sizing:border-box;padding:12px;border:1px solid #94a3b8;border-radius:8px;margin:6px 0 12px;font-size:16px}label{font-weight:bold}small{color:#475569}.item{border:1px solid #cbd5e1;border-radius:10px;padding:12px;margin:10px 0;overflow-wrap:anywhere}.hidden{display:none}#status{white-space:pre-wrap}a{color:#075985}#preview{max-width:100%;max-height:65vh} .danger{background:#b91c1c}</style></head>
+<body><header><h1>🖨️ QR Print Service</h1><b>Seva Computer Nerad</b></header><main>
+<section><button id="customerTab">ग्राहक</button><button id="adminTab">Admin</button><a href="admin.html">Admin पेज</a></section>
+<section id="customer"><h2>फाईल प्रिंटसाठी पाठवा</h2><p>PDF, JPG किंवा PNG फाईल निवडा.</p><label>ग्राहकाचे नाव</label><input id="name" placeholder="नाव"><label>फाईल (कमाल 5 MB)</label><input id="file" type="file" accept="application/pdf,image/jpeg,image/png"><label>प्रिंट प्रती</label><input id="copies" type="number" min="1" max="100" value="1"><label>प्रिंट प्रकार</label><select id="type"><option>Black & White</option><option>Colour</option></select><button id="send">फाईल पाठवा</button></section>
+<section id="admin" class="hidden"><h2>Admin – आलेल्या फाईल्स</h2><div id="login"><label>Admin Email</label><input id="email" type="email"><label>Password</label><input id="pass" type="password"><button id="loginBtn">Login</button></div><div id="inbox" class="hidden"><button id="refresh">Refresh</button><button id="logout">Logout</button><div id="jobs"></div><div id="previewArea" class="hidden"><h3>Preview</h3><div id="preview"></div><button id="print">Print / Save</button></div></div></section>
+<section><b>स्थिती</b><p id="status" role="status">Firebase जोडणी आवश्यक आहे.</p></section>
+</main><script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {getAuth,signInAnonymously,signInWithEmailAndPassword,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getFirestore,collection,addDoc,getDocs,deleteDoc,doc,serverTimestamp,query,orderBy,limit} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import {getStorage,ref,uploadBytes,getBlob,deleteObject} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js';
+// तुमच्या Firebase project मधील Web app config येथे भरा.
+const config={apiKey:'YOUR_API_KEY',authDomain:'YOUR_PROJECT.firebaseapp.com',projectId:'YOUR_PROJECT',storageBucket:'YOUR_STORAGE_BUCKET',appId:'YOUR_APP_ID'};
+// Firebase Authentication मध्ये तयार केलेल्या Admin चा email येथे भरा.
+const ADMIN_EMAIL='YOUR_ADMIN_EMAIL';
+const $=id=>document.getElementById(id); const msg=t=>$('status').textContent=t;
+function tab(a){$('customer').classList.toggle('hidden',a);$('admin').classList.toggle('hidden',!a);}
+$('customerTab').onclick=()=>tab(false);$('adminTab').onclick=()=>tab(true);
+if(new URLSearchParams(location.search).get('mode')==='admin')tab(true);
+let auth,db,storage,previewURL=null,previewType='';
+function isAdmin(){return auth?.currentUser?.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase() && !auth?.currentUser?.isAnonymous;}
+function clearPreview(){if(previewURL)URL.revokeObjectURL(previewURL);previewURL=null;$('preview').replaceChildren();$('previewArea').classList.add('hidden');}
+function err(e){msg('त्रुटी: '+(e.code||e.message||e));}
+if(config.apiKey!=='YOUR_API_KEY' && ADMIN_EMAIL!=='YOUR_ADMIN_EMAIL'){
+try{
+const app=initializeApp(config);auth=getAuth(app);db=getFirestore(app);storage=getStorage(app);
+onAuthStateChanged(auth,u=>{const ok=isAdmin();$('login').classList.toggle('hidden',ok);$('inbox').classList.toggle('hidden',!ok);if(ok)load();else{clearPreview();$('jobs').replaceChildren();}});msg('जोडणी तयार.');
+}catch(e){err(e);}
+}
+function ready(){if(!auth){msg('आधी Firebase config आणि ADMIN_EMAIL भरा.');return false;}return true;}
+$('loginBtn').onclick=async()=>{if(!ready())return;try{const email=$('email').value.trim();if(email.toLowerCase()!==ADMIN_EMAIL.toLowerCase())throw Error('Admin email चुकीचा आहे.');await signInWithEmailAndPassword(auth,email,$('pass').value);$('pass').value='';msg('Admin login झाले.');}catch(e){err(e);}};
+$('logout').onclick=async()=>{try{await signOut(auth);msg('Logout झाले.');}catch(e){err(e);}};
+$('send').onclick=async()=>{if(!ready())return;const f=$('file').files[0],name=$('name').value.trim(),copies=Number($('copies').value);if(!name||!f||!Number.isInteger(copies)||copies<1||copies>100){msg('नाव, फाईल व योग्य प्रती भरा.');return;}if(!['application/pdf','image/jpeg','image/png'].includes(f.type)||f.size>5*1024*1024){msg('फक्त PDF/JPG/PNG, कमाल 5 MB.');return;}if(isAdmin()){msg('ग्राहक फाईल पाठवण्यासाठी आधी Admin logout करा.');return;}
+$('send').disabled=true;try{if(!auth.currentUser)await signInAnonymously(auth);const uid=auth.currentUser.uid;const id=crypto.randomUUID();const path='printUploads/'+uid+'/'+id;await uploadBytes(ref(storage,path),f,{contentType:f.type});await addDoc(collection(db,'printJobs'),{uid,path,name,fileName:f.name,mime:f.type,copies,type:$('type').value,createdAt:serverTimestamp()});$('file').value='';msg('फाईल पाठवली. Admin कडे प्रिंटसाठी उपलब्ध आहे.');}catch(e){err(e);}finally{$('send').disabled=false;}};
+async function load(){if(!isAdmin())return;try{const snap=await getDocs(query(collection(db,'printJobs'),orderBy('createdAt','desc'),limit(100)));const jobs=$('jobs');jobs.replaceChildren();if(snap.empty){jobs.textContent='फाईल नाही.';return;}snap.forEach(d=>{const j=d.data(),el=document.createElement('div');el.className='item';const info=document.createElement('p');info.textContent=j.name+' | '+j.fileName+' | '+j.copies+' प्रती | '+j.type;el.append(info);const open=document.createElement('button');open.textContent='फाईल उघडा';open.onclick=()=>show(j);el.append(open);const del=document.createElement('button');del.className='danger';del.textContent='प्रिंटनंतर Delete';del.onclick=async()=>{if(!confirm('ही फाईल कायमची delete करायची?'))return;try{await deleteObject(ref(storage,j.path));await deleteDoc(doc(db,'printJobs',d.id));clearPreview();msg('फाईल delete झाली.');await load();}catch(e){err(e);}};el.append(del);jobs.append(el);});}catch(e){err(e);}}
+$('refresh').onclick=load;
+async function show(j){if(!isAdmin())return;try{clearPreview();const blob=await getBlob(ref(storage,j.path));previewURL=URL.createObjectURL(blob);previewType=j.mime;const el=document.createElement(j.mime==='application/pdf'?'iframe':'img');el.src=previewURL;el.style.cssText='width:100%;height:'+(j.mime==='application/pdf'?'60vh':'auto');$('preview').append(el);$('previewArea').classList.remove('hidden');msg('Preview तयार. Print / Save दाबा.');}catch(e){err(e);}}
+$('print').onclick=()=>{if(!previewURL)return;if(previewType==='application/pdf'){window.open(previewURL,'_blank');msg('PDF उघडल्यावर Print निवडा.');return;}const w=window.open('','_blank');if(!w){msg('Popup परवानगी द्या.');return;}const img=w.document.createElement('img');img.src=previewURL;img.style.maxWidth='100%';img.onload=()=>w.print();w.document.body.append(img);};
+</script></body></html>
