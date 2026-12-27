@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Seva Computer Nerad",
-  "short_name": "Seva Computer",
-  "description": "Seva Computer Nerad Online Services",
+  "name": "सेवा कॉम्प्युटर नेरड",
+  "short_name": "सेवा",
+  "description": "सेवा कॉम्प्युटर नेरड - ऑनलाइन डिजिटल सेवा",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -11,9 +11,9 @@
   "theme_color": "#075985",
   "icons": [
     {
-      "src": "./icon.svg",
+      "src": "./icon.png",
       "sizes": "any",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
