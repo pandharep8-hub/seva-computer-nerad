@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
+<title>PAN Card | Seva Computer Nerad</title>
+
+<style>
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#eef5ff;
+color:#172554;
+}
+
+header{
+background:linear-gradient(135deg,#075985,#2563eb);
+color:white;
+text-align:center;
+padding:22px 12px;
+}
+
+.container{
+max-width:650px;
+margin:auto;
+padding:14px;
+}
+
+.card{
+background:white;
+border-radius:16px;
+padding:18px;
+margin-bottom:15px;
+box-shadow:0 4px 15px #0002;
+}
+
+h2,h3{
+margin:5px 0 15px;
+}
+
+.fee{
+background:#dcfce7;
+color:#166534;
+padding:14px;
+border-radius:12px;
+font-size:19px;
+font-weight:bold;
+margin:10px 0;
+}
+
+label{
+display:block;
+margin-top:12px;
+font-weight:bold;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin-top:6px;
+border:1px solid #94a3b8;
+border-radius:9px;
+font-size:16px;
+background:white;
+}
+
+.doc{
+border:1px solid #bfdbfe;
+background:#eff6ff;
+padding:12px;
+border-radius:10px;
+margin:10px 0;
+}
+
+.check{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.check input{
+width:22px;
+height:22px;
+margin:0;
+}
+
+button{
+width:100%;
+padding:15px;
+background:#16a34a;
+color:white;
+border:0;
+border-radius:12px;
+font-size:18px;
+font-weight:bold;
+margin-top:15px;
+cursor:pointer;
+}
+
+.note{
+background:#fff7ed;
+color:#9a3412;
+padding:12px;
+border-radius:10px;
+margin-top:12px;
+}
+
+footer{
+text-align:center;
+padding:18px;
+}
+
+[hidden]{
+display:none !important;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>सेवा कॉम्प्युटर नेरड</h2>
+<h3>💳 PAN कार्ड सेवा</h3>
+WhatsApp : 9623557142
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>💰 सेवा फी</h3>
+
+<div class="fee">
+नवीन PAN कार्ड – ₹250
+</div>
+
+<div class="fee">
+PAN कार्ड दुरुस्ती – ₹300
+</div>
+</div>
+
+<form id="panForm">
+
+<div class="card">
+
+<h3>📝 ग्राहकाची माहिती</h3>
+
+<label>सेवा निवडा</label>
+
+<select id="service">
+<option value="new">नवीन PAN कार्ड</option>
+<option value="edit">PAN कार्ड दुरुस्ती</option>
+</select>
+
+<div class="fee" id="amount">
+एकूण फी : ₹250
+</div>
+
+<label>ग्राहकाचे पूर्ण नाव</label>
+<input id="name" required>
+
+<label>मोबाईल नंबर</label>
+<input id="mobile" type="tel"
+pattern="[0-9]{10}" maxlength="10" required>
+
+<label>गावाचे नाव</label>
+<input id="village" required>
+
+<label>पुरुष / महिला / इतर</label>
+
+<select id="gender" required>
+<option value="">निवडा</option>
+<option>पुरुष</option>
+<option>महिला</option>
+<option>इतर</option>
+</select>
+
+<label>वडिलांचे पूर्ण नाव</label>
+<input id="father" required>
+
+<label>आईचे पूर्ण नाव</label>
+<input id="mother" required>
+
+<div id="femaleFields" hidden>
+
+<label>लग्नाआधीचे पूर्ण नाव</label>
+<input id="maiden">
+
+<label>पतीचे पूर्ण नाव (लागू असल्यास)</label>
+<input id="husband">
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>📱 आधार मोबाईल लिंक</h3>
+
+<label>आधार कार्डला मोबाईल लिंक आहे का?</label>
+
+<select id="linked" required>
+<option value="">निवडा</option>
+<option>होय</option>
+<option>नाही</option>
+<option>माहिती नाही</option>
+</select>
+
+<div class="note" id="linkNote" hidden>
+आधारला मोबाईल लिंक नसल्यास
+OTP आधारित प्रक्रिया करता येणार नाही.
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>📂 आवश्यक कागदपत्रे</h3>
+
+<p>तयार असलेली कागदपत्रे टिक करा.</p>
+
+<div class="doc">
+<label class="check">
+<input type="checkbox" class="document"
+value="पासपोर्ट फोटो">
+📷 पासपोर्ट साईज फोटो
+</label>
+</div>
+
+<div class="doc">
+<label class="check">
+<input type="checkbox" class="document"
+value="सही">
+✍️ सही
+</label>
+</div>
+
+<div class="doc">
+<label class="check">
+<input type="checkbox" class="document"
+value="आधार पुढील बाजू">
+🪪 आधार कार्ड पुढील बाजू
+</label>
+</div>
+
+<div class="doc">
+<label class="check">
+<input type="checkbox" class="document"
+value="आधार मागील बाजू">
+🪪 आधार कार्ड मागील बाजू
+</label>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>🎂 जन्मतारखेचा पुरावा</h3>
+
+<p>खालीलपैकी कोणतेही एक मान्य कागदपत्र निवडा.</p>
+
+<select id="dob" required>
+
+<option value="">-- जन्म पुरावा निवडा --</option>
+
+<option>जन्म दाखला</option>
+
+<option>10 वीची मार्कशीट</option>
+
+<option>10 वीचे प्रमाणपत्र</option>
+
+<option>TC - शाळा सोडल्याचा दाखला</option>
+
+<option>पासपोर्ट</option>
+
+<option>ड्रायव्हिंग लायसन्स</option>
+
+<option>मतदान कार्ड - मान्य असल्यास</option>
+
+<option>विवाह नोंदणी प्रमाणपत्र - मान्य असल्यास</option>
+
+<option>पेन्शन पेमेंट ऑर्डर</option>
+
+<option>CGHS / ECHS कार्ड</option>
+
+<option>इतर मान्य जन्म पुरावा</option>
+
+</select>
+
+<div class="note">
+TC व इतर कागदपत्रांवर पूर्ण जन्मतारीख
+असावी. संबंधित PAN पोर्टलवर कागदपत्र
+मान्य आहे का ते तपासावे.
+</div>
+
+</div>
+
+<div class="card" id="oldPan" hidden>
+
+<h3>जुने PAN कार्ड</h3>
+
+<label class="check">
+<input type="checkbox" id="oldReady">
+जुने PAN कार्ड उपलब्ध आहे
+</label>
+
+</div>
+
+<div class="card">
+
+<h3>📲 WhatsApp वर पाठवा</h3>
+
+<button type="submit">
+WhatsApp वर माहिती पाठवा
+</button>
+
+<div class="note">
+WhatsApp उघडल्यानंतर ग्राहकाने
+कागदपत्रे स्वतः जोडून पाठवावीत.
+
+OTP, आधारचा पूर्ण नंबर,
+बँक PIN किंवा पासवर्ड पाठवू नका.
+</div>
+
+</div>
+
+</form>
+</div>
+
+<footer>
+<b>सेवा कॉम्प्युटर नेरड</b><br>
+कॉल नका करू, WhatsApp ला मेसेज करा.<br>
+<b>9623557142</b>
+</footer>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+$("service").addEventListener("change",function(){
+
+const correction=this.value==="edit";
+
+$("amount").textContent=
+"एकूण फी : ₹"+(correction?300:250);
+
+$("oldPan").hidden=!correction;
+
+});
+
+$("gender").addEventListener("change",function(){
+
+$("femaleFields").hidden=this.value!=="महिला";
+
+});
+
+$("linked").addEventListener("change",function(){
+
+$("linkNote").hidden=this.value!=="नाही";
+
+});
+
+$("panForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const service=$("service").value==="new"
+?"नवीन PAN कार्ड":"PAN कार्ड दुरुस्ती";
+
+const fee=$("service").value==="new"?250:300;
+
+const docs=Array.from(
+document.querySelectorAll(".document:checked")
+).map(el=>el.value).join(", ");
+
+let msg=
+"सेवा कॉम्प्युटर नेरड\n"+
+"━━━━━━━━━━━━━━\n"+
+"PAN कार्ड अर्ज\n\n"+
+"सेवा : "+service+"\n"+
+"फी : ₹"+fee+"\n\n"+
+"नाव : "+$("name").value+"\n"+
+"मोबाईल : "+$("mobile").value+"\n"+
+"गाव : "+$("village").value+"\n"+
+"लिंग : "+$("gender").value+"\n"+
+"वडिलांचे नाव : "+$("father").value+"\n"+
+"आईचे नाव : "+$("mother").value+"\n";
+
+if($("gender").value==="महिला"){
+
+msg+="लग्नाआधीचे नाव : "+
+$("maiden").value+"\n";
+
+msg+="पतीचे नाव : "+
+$("husband").value+"\n";
+
+}
+
+msg+=
+"\nआधार मोबाईल लिंक : "+$("linked").value+"\n"+
+"जन्म पुरावा : "+$("dob").value+"\n"+
+"तयार कागदपत्रे : "+(docs||"निवडलेली नाहीत")+"\n";
+
+if($("service").value==="edit"){
+
+msg+="जुने PAN उपलब्ध : "+
+($("oldReady").checked?"होय":"नाही")+"\n";
+
+}
+
+msg+="\nमला PAN कार्डचे काम करायचे आहे.";
+
+window.location.href=
+"https://wa.me/919623557142?text="+
+encodeURIComponent(msg);
+
+});
+
+</script>
+
+</body>
+</html>
