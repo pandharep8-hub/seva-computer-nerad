@@ -3,396 +3,584 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#7e22ce">
-<title>विवाह बायोडाटा - Seva Computer Nerad</title>
+<title>Vivah Biodata Maker | Seva Computer</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5f9;color:#172554;font-family:Arial,sans-serif}
-header{background:linear-gradient(135deg,#7e22ce,#db2777);color:white;text-align:center;padding:18px 12px}
-header h2{margin:0;font-size:22px}
-.container{max-width:750px;margin:auto;padding:12px}
-.card{background:white;padding:16px;border-radius:15px;margin:13px 0;box-shadow:0 4px 15px #0001}
-input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #cbd5e1;border-radius:9px;font-size:15px}
-label{display:block;margin-top:10px;font-weight:bold}
-button{border:0;padding:13px 18px;border-radius:10px;background:#9333ea;color:white;font-weight:bold;font-size:15px;width:100%;margin-top:12px}
-button:disabled{opacity:.5}
-.designs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.design{border:2px solid #ddd;border-radius:12px;padding:10px;text-align:center;cursor:pointer;min-height:110px}
-.design.active{border:3px solid #9333ea;background:#faf5ff}
-.sample{height:65px;border-radius:8px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:bold}
-.d1{background:#fff1f2;color:#be123c}.d2{background:#fef3c7;color:#92400e}
-.d3{background:#dcfce7;color:#166534}.d4{background:#ede9fe;color:#5b21b6}
-.d5{background:#dbeafe;color:#1e40af}.d6{background:#fce7f3;color:#9d174d}
-.d7{background:#ffedd5;color:#9a3412}.d8{background:#ecfccb;color:#3f6212}
-.d9{background:#f3e8ff;color:#6b21a8}.d10{background:#e0f2fe;color:#075985}
-.small{font-size:13px;color:#64748b;line-height:1.6}
-#photoPreview{max-width:130px;max-height:150px;display:none;margin:10px auto;border-radius:10px}
-.notice{background:#fff7ed;padding:12px;border-radius:10px;color:#9a3412}
-.siblingBox{background:#f8fafc;border:1px solid #cbd5e1;padding:10px;border-radius:10px;margin:10px 0}
-.success{color:#166534;font-weight:bold}
+body{
+margin:0;
+font-family:Arial,"Noto Sans Devanagari",sans-serif;
+background:#eef2f7;
+color:#172554;
+}
+header{
+background:linear-gradient(135deg,#7f1d1d,#b91c1c);
+color:white;
+padding:20px;
+text-align:center;
+}
+header h1{margin:8px;font-size:26px}
+header p{margin:5px}
+.container{max-width:1200px;margin:auto;padding:15px}
+.panel{
+background:white;
+border-radius:16px;
+padding:18px;
+margin-bottom:15px;
+box-shadow:0 3px 12px #0001;
+}
+h2{font-size:20px;color:#991b1b}
+label{
+display:block;
+font-weight:bold;
+font-size:14px;
+margin-bottom:5px;
+}
+input,select,textarea{
+width:100%;
+padding:11px;
+border:1px solid #cbd5e1;
+border-radius:8px;
+font-size:16px;
+font-family:inherit;
+background:white;
+color:#111827;
+}
+textarea{resize:vertical}
+.fields{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+}
+.designs{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:8px;
+}
+.design{
+padding:12px 5px;
+border:3px solid transparent;
+border-radius:10px;
+color:white;
+font-weight:bold;
+cursor:pointer;
+text-align:center;
+}
+.design.active{border-color:#111827}
+.d1{background:#991b1b}
+.d2{background:#166534}
+.d3{background:#1e40af}
+.d4{background:#be185d}
+.d5{background:#854d0e}
+button{
+border:0;
+border-radius:9px;
+padding:12px 18px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+.actions{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-top:15px;
+}
+.print{background:#15803d;color:white}
+.pdf{background:#b91c1c;color:white}
+.reset{background:#475569;color:white}
+.back{background:#fff;color:#991b1b}
+.preview-area{
+overflow:auto;
+background:#cbd5e1;
+padding:12px;
+border-radius:12px;
+}
+#paper{
+width:210mm;
+min-height:297mm;
+background:white;
+margin:auto;
+padding:8mm;
+color:#171717;
+--main:#991b1b;
+--accent:#d4a017;
+--light:#fff5e6;
+border:5px double var(--main);
+position:relative;
+}
+.inner{
+border:2px solid var(--accent);
+min-height:274mm;
+padding:7mm;
+}
+.invocation{
+text-align:center;
+font-size:26px;
+font-weight:bold;
+color:var(--main);
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+}
+#ganeshPreview{
+display:none;
+width:90px;
+height:90px;
+object-fit:contain;
+margin:0 auto 8px;
+}
+.heading{
+text-align:center;
+color:var(--main);
+font-size:32px;
+font-weight:bold;
+border-top:2px solid var(--accent);
+border-bottom:2px solid var(--accent);
+padding:8px;
+margin:12px 0;
+background:var(--light);
+}
+.photo-wrap{text-align:center;margin:12px 0}
+#personPreview{
+display:none;
+max-width:100%;
+object-fit:contain;
+border:2px solid var(--accent);
+padding:3px;
+}
+.person-name{
+font-size:27px;
+font-weight:bold;
+color:var(--main);
+text-align:center;
+overflow-wrap:anywhere;
+margin:10px 0;
+}
+.section-title{
+background:var(--main);
+color:white;
+padding:7px 12px;
+font-weight:bold;
+font-size:18px;
+margin-top:14px;
+}
+.info-row{
+display:grid;
+grid-template-columns:35% 65%;
+border-bottom:1px solid #d1d5db;
+padding:7px 3px;
+font-size:16px;
+break-inside:avoid;
+}
+.info-label{font-weight:bold;color:var(--main)}
+.info-value{
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+}
+.footer{
+text-align:center;
+color:var(--main);
+margin-top:18px;
+border-top:2px solid var(--accent);
+padding-top:8px;
+}
+small{color:#475569}
+@media(max-width:650px){
+.fields{grid-template-columns:1fr}
+.designs{grid-template-columns:repeat(3,1fr)}
+.container{padding:8px}
+.panel{padding:12px}
+}
+@media print{
+@page{size:A4 portrait;margin:5mm}
+body{background:white;margin:0}
+header,.editor,.preview-title{display:none!important}
+.container{padding:0;margin:0;max-width:none}
+.preview-area{
+overflow:visible;
+padding:0;
+background:white;
+}
+#paper{
+width:100%;
+min-height:280mm;
+margin:0;
+print-color-adjust:exact;
+-webkit-print-color-adjust:exact;
+}
+.inner{min-height:265mm}
+.section-title{break-after:avoid}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h2>विवाह बायोडाटा सेवा</h2>
-<p>सेवा कॉम्पुटर नेरड</p>
+<button class="back" onclick="history.back()">⬅ मागे</button>
+<h1>💍 Vivah Biodata Maker</h1>
+<p>Seva Computer Nerad</p>
 </header>
 
 <div class="container">
 
-<div class="card">
-<h3>1. भाषा निवडा</h3>
-<select id="language">
-<option value="मराठी">मराठी</option>
-<option value="English">English</option>
+<div class="editor">
+
+<div class="panel">
+<h2>🎨 Design निवडा</h2>
+
+<div class="designs">
+<button class="design d1 active" onclick="setDesign(1,this)">Design 1</button>
+<button class="design d2" onclick="setDesign(2,this)">Design 2</button>
+<button class="design d3" onclick="setDesign(3,this)">Design 3</button>
+<button class="design d4" onclick="setDesign(4,this)">Design 4</button>
+<button class="design d5" onclick="setDesign(5,this)">Design 5</button>
+</div>
+</div>
+
+<div class="panel">
+<h2>🌐 भाषा आणि शीर्षक</h2>
+
+<div class="fields">
+
+<div>
+<label>Language / भाषा</label>
+<select id="lang" onchange="changeLanguage()">
+<option value="mr">मराठी</option>
+<option value="en">English</option>
 </select>
 </div>
 
-<div class="card">
-<h3>2. बायोडाटा डिझाइन निवडा</h3>
-<div class="designs" id="designs">
-<div class="design active" data-id="1"><div class="sample d1">शुभ विवाह</div>डिझाइन 1</div>
-<div class="design" data-id="2"><div class="sample d2">॥ श्री ॥</div>डिझाइन 2</div>
-<div class="design" data-id="3"><div class="sample d3">विवाह परिचय</div>डिझाइन 3</div>
-<div class="design" data-id="4"><div class="sample d4">शुभमंगल</div>डिझाइन 4</div>
-<div class="design" data-id="5"><div class="sample d5">वधू / वर</div>डिझाइन 5</div>
-<div class="design" data-id="6"><div class="sample d6">मंगल परिणय</div>डिझाइन 6</div>
-<div class="design" data-id="7"><div class="sample d7">शुभ विवाह</div>डिझाइन 7</div>
-<div class="design" data-id="8"><div class="sample d8">विवाह बायोडाटा</div>डिझाइन 8</div>
-<div class="design" data-id="9"><div class="sample d9">॥ मंगलम् ॥</div>डिझाइन 9</div>
-<div class="design" data-id="10"><div class="sample d10">विवाह परिचय</div>डिझाइन 10</div>
-</div>
-<p class="small">आवडलेले डिझाइन निवडा. तुमची निवड Admin ला दिसेल.</p>
-</div>
-
-<div class="card">
-<h3>3. वैयक्तिक माहिती</h3>
-<label>पूर्ण नाव</label>
-<input id="name" placeholder="पूर्ण नाव">
-
+<div>
 <label>वधू / वर</label>
-<select id="person">
-<option value="वर">वर</option>
-<option value="वधू">वधू</option>
-</select>
-
-<label>जन्मतारीख</label>
-<input id="dob" type="date">
-
-<label>उंची</label>
-<input id="height" placeholder="उदा. 5 फूट 6 इंच">
-
-<label>शिक्षण</label>
-<input id="education" placeholder="शिक्षण">
-
-<label>व्यवसाय / नोकरी</label>
-<input id="job" placeholder="व्यवसाय">
-
-<label>जात प्रवर्ग</label>
-<select id="caste">
-<option value="">निवडा</option>
-<option>SC</option>
-<option>ST</option>
-<option>OBC</option>
-<option>VJNT</option>
-<option>SBC</option>
-<option>Open</option>
-<option>इतर</option>
-</select>
-
-<div id="devaBox" class="hidden">
-<label>देव (फक्त ST साठी)</label>
-<input id="deva" placeholder="देवाचे नाव">
-</div>
-
-<label>जात / पोटजात</label>
-<input id="subcaste" placeholder="जात / पोटजात">
-
-<label>गोत्र</label>
-<input id="gotra" placeholder="गोत्र">
-
-<label>रक्तगट</label>
-<input id="blood" placeholder="रक्तगट">
-
-<label>मूळ गाव</label>
-<input id="village" placeholder="गाव, तालुका, जिल्हा">
-
-<label>वडिलांचे नाव</label>
-<input id="father" placeholder="वडिलांचे पूर्ण नाव">
-
-<label>आईचे नाव</label>
-<input id="mother" placeholder="आईचे पूर्ण नाव">
-</div>
-
-<div class="card">
-<h3>4. भाऊ-बहीण माहिती</h3>
-<label>भाऊ किती?</label>
-<input id="brothers" type="number" min="0" max="30" value="0">
-
-<label>बहिणी किती?</label>
-<input id="sisters" type="number" min="0" max="30" value="0">
-
-<div id="siblingsFields"></div>
-
-<label>मामेकुळ</label>
-<textarea id="mamekul" placeholder="मामेकुळाची माहिती"></textarea>
-
-<label>इतर कुटुंब माहिती</label>
-<textarea id="familyOther" placeholder="कुटुंबातील इतर माहिती"></textarea>
-
-<label>नाते / संदर्भ</label>
-<select id="relation">
-<option value="">निवडा</option>
-<option>बहीण</option>
-<option>भाऊ</option>
-<option>मामेकुळ</option>
-<option>इतर</option>
+<select id="type" onchange="updatePreview()">
+<option value="groom">वर</option>
+<option value="bride">वधू</option>
 </select>
 </div>
 
-<div class="card">
-<h3>5. संपर्क माहिती</h3>
-<label>मोबाईल नंबर</label>
-<input id="mobile" type="tel" maxlength="10" placeholder="10 अंकी मोबाईल नंबर">
+<div>
+<label>श्री गणेशाय नमः</label>
+<input id="mantra" value="॥ श्री गणेशाय नमः ॥"
+oninput="updatePreview()">
+</div>
+
+<div>
+<label>शीर्षक</label>
+<input id="headingInput" value="विवाह बायोडाटा"
+oninput="updatePreview()">
+</div>
+
+<div>
+<label>गणपतीचा फोटो</label>
+<input type="file" accept="image/*"
+onchange="loadPhoto(this,'ganeshPreview')">
+</div>
+
+<div>
+<label>उमेदवाराचा पूर्ण फोटो</label>
+<input type="file" accept="image/*"
+onchange="loadPhoto(this,'personPreview')">
+</div>
+
+<div>
+<label>फोटो आकार</label>
+<select id="photoSize" onchange="updatePreview()">
+<option value="45">Small</option>
+<option value="65" selected>Medium</option>
+<option value="90">Large</option>
+<option value="150">Full Photo</option>
+<option value="190">Extra Large</option>
+</select>
+</div>
+
+<div>
+<label>गणेश मंत्र अक्षर आकार</label>
+<input type="number" id="mantraSize"
+value="26" min="12" max="60"
+oninput="updatePreview()">
+</div>
+
+</div>
+</div>
+
+<div class="panel">
+<h2>👤 वैयक्तिक माहिती</h2>
+<div class="fields" id="personalFields"></div>
+</div>
+
+<div class="panel">
+<h2>👨‍👩‍👧‍👦 कौटुंबिक माहिती</h2>
+<div class="fields" id="familyFields"></div>
+</div>
+
+<div class="panel">
+<h2>📞 संपर्क माहिती</h2>
+<div class="fields" id="contactFields"></div>
+</div>
+
+<div class="panel">
+<h2>📝 इतर माहिती</h2>
 
 <label>अतिरिक्त माहिती</label>
-<textarea id="extra" placeholder="इतर माहिती"></textarea>
+<textarea id="extra" rows="3"
+oninput="updatePreview()"></textarea>
+
+<label style="margin-top:10px">खालील संदेश</label>
+<input id="footerText" value=""
+oninput="updatePreview()">
+
+<div class="actions">
+<button class="pdf" onclick="savePDF()">📄 PDF Save</button>
+<button class="print" onclick="window.print()">🖨️ Print</button>
+<button class="reset" onclick="resetForm()">🔄 Reset</button>
 </div>
 
-<div class="card">
-<h3>6. फोटो निवडा</h3>
-<input type="file" id="photo" accept="image/*">
-<img id="photoPreview" alt="फोटो Preview">
-<p class="small">फोटो Firebase मध्ये सेव्ह होणार नाही. तो WhatsApp द्वारे Admin कडे पाठवायचा आहे.</p>
-</div>
+<small>
+PDF Save वर क्लिक केल्यानंतर Save as PDF निवडा.
+</small>
 
-<div class="card">
-<h3>7. बायोडाटा शुल्क</h3>
-<select id="price">
-<option value="20">₹20</option>
-<option value="30">₹30</option>
-<option value="40">₹40</option>
-<option value="50">₹50</option>
-<option value="60">₹60</option>
-</select>
-</div>
-
-<div class="card">
-<div class="notice">
-<strong>वयाची अट:</strong> ही सेवा फक्त 18 वर्षे किंवा त्याहून अधिक वयाच्या व्यक्तींसाठी आहे.
-</div>
-
-<label><input type="checkbox" id="adult" style="width:auto"> मी 18 वर्षे किंवा त्याहून अधिक वयाचा/वयाची आहे.</label>
-<label><input type="checkbox" id="consent" style="width:auto"> माझी माहिती सेवा तयार करण्यासाठी Admin कडे पाठवण्यास माझी संमती आहे.</label>
-
-<button id="send">बायोडाटा अर्ज सबमिट करा</button>
-<p id="status" class="small"></p>
 </div>
 </div>
 
-<script type="module">
-import {db} from "./firebase-config.js";
-import {collection,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+<h2 class="preview-title">👁️ Live Preview</h2>
+
+<div class="preview-area">
+
+<div id="paper">
+<div class="inner">
+
+<img id="ganeshPreview" alt="Ganesh">
+
+<div class="invocation" id="mantraPreview"></div>
+
+<div class="heading" id="headingPreview"></div>
+
+<div class="photo-wrap">
+<img id="personPreview" alt="Photo">
+</div>
+
+<div class="person-name" id="namePreview"></div>
+
+<div id="detailsPreview"></div>
+
+<div class="footer" id="footerPreview"></div>
+
+</div>
+</div>
+
+</div>
+</div>
+
+<script>
+const fields=[
+["name","पूर्ण नाव","Full Name","personal"],
+["dob","जन्मतारीख","Date of Birth","personal"],
+["time","जन्मवेळ","Birth Time","personal"],
+["place","जन्मस्थळ","Birth Place","personal"],
+["height","उंची","Height","personal"],
+["weight","वजन","Weight","personal"],
+["blood","रक्तगट","Blood Group","personal"],
+["complexion","वर्ण","Complexion","personal"],
+["rashi","रास","Rashi","personal"],
+["nakshatra","नक्षत्र","Nakshatra","personal"],
+["gotra","गोत्र","Gotra","personal"],
+["religion","धर्म","Religion","personal"],
+["caste","जात","Caste","personal"],
+["subcaste","पोटजात","Subcaste","personal"],
+["education","शिक्षण","Education","personal"],
+["job","व्यवसाय","Occupation","personal"],
+["income","वार्षिक उत्पन्न","Annual Income","personal"],
+["father","वडिलांचे नाव","Father's Name","family"],
+["fatherJob","वडिलांचा व्यवसाय","Father's Occupation","family"],
+["mother","आईचे नाव","Mother's Name","family"],
+["motherJob","आईचा व्यवसाय","Mother's Occupation","family"],
+["brother","भाऊ","Brother","family"],
+["sister","बहीण","Sister","family"],
+["family","कुटुंबाची माहिती","Family Details","family"],
+["relative","नातेवाईक","Relatives","family"],
+["address","पूर्ण पत्ता","Full Address","contact"],
+["mobile","मोबाईल नंबर","Mobile Number","contact"],
+["mobile2","दुसरा मोबाईल","Alternate Mobile","contact"]
+];
 
 const $=id=>document.getElementById(id);
-let selectedDesign="1";
+let language="mr";
 
-document.querySelectorAll(".design").forEach(el=>{
-el.addEventListener("click",()=>{
-document.querySelectorAll(".design").forEach(x=>x.classList.remove("active"));
-el.classList.add("active");
-selectedDesign=el.dataset.id;
-});
-});
-
-$("caste").addEventListener("change",()=>{
-$("devaBox").style.display=$("caste").value==="ST"?"block":"none";
-});
-
-function makeSiblingFields(){
-const brothers=Math.max(0,Math.min(30,Number($("brothers").value||0)));
-const sisters=Math.max(0,Math.min(30,Number($("sisters").value||0)));
-const root=$("siblingsFields");
-root.innerHTML="";
-
-function addFields(type,count){
-for(let i=1;i<=count;i++){
+function buildFields(){
+fields.forEach(([id,mr,en,group])=>{
 const box=document.createElement("div");
-box.className="siblingBox";
-const title=document.createElement("strong");
-title.textContent=type+" "+i;
-box.append(title);
+const label=document.createElement("label");
+label.htmlFor=id;
+label.textContent=language==="mr"?mr:en;
+label.dataset.field=id;
 
-const name=document.createElement("input");
-name.className="siblingName";
-name.placeholder=type+" "+i+" - नाव";
+const input=document.createElement("input");
+input.id=id;
+input.type="text";
+input.placeholder=language==="mr"?mr:en;
+input.addEventListener("input",updatePreview);
 
-const education=document.createElement("input");
-education.className="siblingEducation";
-education.placeholder="शिक्षण";
-
-const job=document.createElement("input");
-job.className="siblingJob";
-job.placeholder="व्यवसाय";
-
-const status=document.createElement("select");
-status.className="siblingStatus";
-status.innerHTML='<option value="">विवाह स्थिती निवडा</option><option>विवाहित</option><option>अविवाहित</option>';
-
-box.append(name,education,job,status);
-root.append(box);
-}
-}
-addFields("भाऊ",brothers);
-addFields("बहीण",sisters);
+box.append(label,input);
+$(group+"Fields").appendChild(box);
+});
 }
 
-$("brothers").addEventListener("input",makeSiblingFields);
-$("sisters").addEventListener("input",makeSiblingFields);
-makeSiblingFields();
+function changeLanguage(){
+language=$("lang").value;
 
-$("photo").addEventListener("change",()=>{
-const f=$("photo").files[0];
-if(!f)return;
-if(!f.type.startsWith("image/")||f.size>8*1024*1024){
-alert("योग्य फोटो निवडा. 8 MB पेक्षा कमी असावा.");
-$("photo").value="";
-return;
-}
-$("photoPreview").src=URL.createObjectURL(f);
-$("photoPreview").style.display="block";
+fields.forEach(([id,mr,en])=>{
+const label=document.querySelector('[data-field="'+id+'"]');
+label.textContent=language==="mr"?mr:en;
+$(id).placeholder=language==="mr"?mr:en;
 });
 
-function getSiblingDetails(){
-const result=[];
-document.querySelectorAll(".siblingBox").forEach((box,i)=>{
-const title=box.querySelector("strong").textContent;
-const name=box.querySelector(".siblingName").value.trim();
-const education=box.querySelector(".siblingEducation").value.trim();
-const job=box.querySelector(".siblingJob").value.trim();
-const status=box.querySelector(".siblingStatus").value;
-if(name||education||job||status){
-result.push(title+" : नाव - "+name+" | शिक्षण - "+education+" | व्यवसाय - "+job+" | विवाह स्थिती - "+status);
-}
-});
-return result.join("\n");
+$("type").options[0].text=language==="mr"?"वर":"Groom";
+$("type").options[1].text=language==="mr"?"वधू":"Bride";
+
+$("headingInput").value=language==="mr"
+?"विवाह बायोडाटा":"Marriage Biodata";
+
+$("mantra").value=language==="mr"
+?"॥ श्री गणेशाय नमः ॥":"॥ Shri Ganeshaya Namah ॥";
+
+updatePreview();
 }
 
-function calculateAge(dob){
-if(!dob)return 0;
-const birth=new Date(dob+"T00:00:00");
-if(Number.isNaN(birth.getTime()))return 0;
-const now=new Date();
-let age=now.getFullYear()-birth.getFullYear();
-const month=now.getMonth()-birth.getMonth();
-if(month<0||(month===0&&now.getDate()<birth.getDate()))age--;
-return age;
+const colors=[
+["#991b1b","#d4a017","#fff5e6"],
+["#166534","#a3a03b","#f0fdf4"],
+["#1e40af","#d4a017","#eff6ff"],
+["#be185d","#db8eaa","#fdf2f8"],
+["#854d0e","#ca8a04","#fefce8"]
+];
+
+function setDesign(n,btn){
+const c=colors[n-1];
+$("paper").style.setProperty("--main",c[0]);
+$("paper").style.setProperty("--accent",c[1]);
+$("paper").style.setProperty("--light",c[2]);
+
+document.querySelectorAll(".design").forEach(b=>
+b.classList.remove("active"));
+btn.classList.add("active");
+
+$("paper").style.borderStyle=n===2?"ridge":
+n===3?"double":n===4?"groove":"double";
+
+$("paper").style.borderWidth=n===5?"9px":"5px";
 }
 
-function getData(){
-return {
-name:$("name").value.trim(),
-person:$("person").value,
-language:$("language").value,
-dob:$("dob").value,
-height:$("height").value.trim(),
-education:$("education").value.trim(),
-job:$("job").value.trim(),
-caste:$("caste").value,
-dev:$("caste").value==="ST"?$("deva").value.trim():"",
-subcaste:$("subcaste").value.trim(),
-gotra:$("gotra").value.trim(),
-blood:$("blood").value.trim(),
-village:$("village").value.trim(),
-father:$("father").value.trim(),
-mother:$("mother").value.trim(),
-brothers:Number($("brothers").value||0),
-sisters:Number($("sisters").value||0),
-siblings:getSiblingDetails(),
-mamekul:$("mamekul").value.trim(),
-familyOther:$("familyOther").value.trim(),
-relation:$("relation").value,
-mobile:$("mobile").value.replace(/\D/g,""),
-extra:$("extra").value.trim(),
-design:selectedDesign,
-price:Number($("price").value),
-adultConfirmed:true,
-consent:true,
-status:"new",
-createdAt:serverTimestamp()
+function loadPhoto(input,target){
+const file=input.files[0];
+if(!file)return;
+
+const reader=new FileReader();
+
+reader.onload=e=>{
+$(target).src=e.target.result;
+$(target).style.display="block";
+$(target).style.margin="auto";
+updatePreview();
 };
+
+reader.readAsDataURL(file);
 }
 
-$("send").addEventListener("click",async()=>{
-const photo=$("photo").files[0];
-const data=getData();
+function updatePreview(){
+$("mantraPreview").textContent=$("mantra").value;
+$("mantraPreview").style.fontSize=
+($("mantraSize").value||26)+"px";
 
-if(!data.name||data.mobile.length!==10){
-alert("पूर्ण नाव आणि योग्य 10 अंकी मोबाईल नंबर भरा.");
-return;
-}
-if(!data.dob||calculateAge(data.dob)<18){
-alert("ही सेवा फक्त 18 वर्षे पूर्ण झालेल्या व्यक्तींसाठी आहे. जन्मतारीख तपासा.");
-return;
-}
-if(!$("adult").checked){
-alert("18 वर्षे पूर्ण असल्याची खात्री करा.");
-return;
-}
-if(!$("consent").checked){
-alert("माहिती पाठवण्यासाठी संमती द्या.");
-return;
-}
-if(!photo){
-alert("फोटो निवडा.");
-return;
-}
-if(data.brothers<0||data.sisters<0||data.brothers>30||data.sisters>30){
-alert("भाऊ-बहीणींची संख्या तपासा.");
-return;
-}
+$("headingPreview").textContent=$("headingInput").value;
+$("namePreview").textContent=$("name").value;
 
-$("send").disabled=true;
-$("status").textContent="माहिती सेव्ह होत आहे...";
+$("personPreview").style.width=$("photoSize").value+"mm";
+$("personPreview").style.maxHeight=
+(Number($("photoSize").value)*1.5)+"mm";
 
-try{
-const docRef=await addDoc(collection(db,"biodataApplications"),data);
+const output=$("detailsPreview");
+output.innerHTML="";
 
-const message=
-"नवीन विवाह बायोडाटा अर्ज\n"+
-"अर्ज क्रमांक: "+docRef.id+
-"\nनाव: "+data.name+
-"\nमोबाईल: "+data.mobile+
-"\nनिवडलेले डिझाइन: "+data.design+
-"\n\nकृपया हा फोटो या अर्जासाठी वापरा.";
+const groups=[
+["personal","वैयक्तिक माहिती","Personal Details"],
+["family","कौटुंबिक माहिती","Family Details"],
+["contact","संपर्क माहिती","Contact Details"]
+];
 
-try{
-if(navigator.share&&navigator.canShare&&navigator.canShare({files:[photo]})){
-await navigator.share({
-title:"बायोडाटा फोटो",
-text:message,
-files:[photo]
+groups.forEach(([group,mr,en])=>{
+const filled=fields.filter(f=>
+f[3]===group&&f[0]!=="name"&&$(f[0]).value.trim()
+);
+
+if(!filled.length)return;
+
+const title=document.createElement("div");
+title.className="section-title";
+title.textContent=language==="mr"?mr:en;
+output.appendChild(title);
+
+filled.forEach(([id,m,e])=>{
+const row=document.createElement("div");
+row.className="info-row";
+
+const label=document.createElement("div");
+label.className="info-label";
+label.textContent=(language==="mr"?m:e)+" :";
+
+const value=document.createElement("div");
+value.className="info-value";
+value.textContent=$(id).value;
+
+row.append(label,value);
+output.appendChild(row);
 });
-$("status").textContent="माहिती सेव्ह झाली. Share शीटमधून WhatsApp निवडून फोटो पाठवा. अर्ज क्रमांक: "+docRef.id;
-}else{
-window.open("https://wa.me/919623557142?text="+encodeURIComponent(message),"_blank");
-$("status").textContent="माहिती सेव्ह झाली. WhatsApp मध्ये फोटो Attach करून पाठवा. अर्ज क्रमांक: "+docRef.id;
-}
-}catch(shareError){
-if(shareError.name==="AbortError"){
-$("status").textContent="माहिती सेव्ह झाली. फोटो पाठवणे बाकी आहे. अर्ज क्रमांक: "+docRef.id;
-}else{
-$("status").textContent="माहिती सेव्ह झाली; फोटो WhatsApp वर स्वतंत्रपणे पाठवा. अर्ज क्रमांक: "+docRef.id;
-}
-}
-}catch(e){
-console.error(e);
-$("status").textContent="माहिती सेव्ह झाली नाही: "+e.message;
-alert("Firebase मध्ये माहिती सेव्ह झाली नाही. Firestore Rules तपासा.");
-}finally{
-$("send").disabled=false;
-}
 });
+
+if($("extra").value.trim()){
+const title=document.createElement("div");
+title.className="section-title";
+title.textContent=language==="mr"
+?"इतर माहिती":"Additional Information";
+
+const value=document.createElement("div");
+value.className="info-value";
+value.textContent=$("extra").value;
+
+output.append(title,value);
+}
+
+$("footerPreview").textContent=$("footerText").value;
+}
+
+function savePDF(){
+alert(language==="mr"
+?"पुढील स्क्रीनवर Save as PDF निवडा आणि Save करा."
+:"Select Save as PDF in the print window.");
+window.print();
+}
+
+function resetForm(){
+if(!confirm("सर्व माहिती रिकामी करायची आहे का?"))return;
+
+fields.forEach(f=>$(f[0]).value="");
+$("extra").value="";
+$("footerText").value="";
+
+["ganeshPreview","personPreview"].forEach(id=>{
+$(id).removeAttribute("src");
+$(id).style.display="none";
+});
+
+document.querySelectorAll('input[type="file"]')
+.forEach(i=>i.value="");
+
+updatePreview();
+}
+
+buildFields();
+updatePreview();
 </script>
+
 </body>
 </html>
